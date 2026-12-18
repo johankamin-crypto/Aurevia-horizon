@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { requireUser } from "@/lib/auth/session";
+import { getI18n } from "@/lib/i18n/server";
+
+/** Toute la zone membre exige une session valide (vérifiée côté serveur). */
+export default async function MemberLayout({ children }: { children: React.ReactNode }) {
+  const { profile } = await requireUser();
+  const { t } = await getI18n();
+  const B = t.common.memberBanners;
+  return (
+    <>
+      {profile.subscription_status === "past_due" && (
+        <p role="alert" className="mb-6 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          {B.pastDue}{" "}
+          <Link href="/account" className="font-semibold underline">
+            {B.pastDueLink}
+          </Link>
+        </p>
+      )}
+      {!profile.onboarding_path && (
+        <div role="note" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gold/40 bg-gold-soft px-4 py-3">
+          <p className="text-sm text-ink">
+            <strong>{B.welcomeStrong}</strong> {B.welcome}
+          </p>
+          <Link href="/onboarding" className="btn">
+            {B.choose}
+          </Link>
+        </div>
+      )}
+      {children}
+    </>
+  );
+}

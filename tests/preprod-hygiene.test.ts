@@ -1,0 +1,94 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+/**
+ * Hygiène avant le premier push et le déploiement de préproduction :
+ * variables d'environnement, .gitignore, absence de secrets, ordre des migrations.
+ */
+
+function walk(dir: string, skip = new Set(["node_modules", ".next", ".git"])): string[] {
+  return readdirSync(dir).flatMap((n) => {
+    if (skip.has(n)) return [];
+    const p = join(dir, n);
+    return statSync(p).isDirectory() ? walk(p, skip) : [p];
+  });
+}
+
+const exampleVars = new Set(
+  readFileSync(".env.example", "utf8")
+    .split("\n")
+    .map((l) => l.match(/^([A-Z][A-Z0-9_]*)=/)?.[1])
+    .filter((v): v is string => Boolean(v)),
+);
+
+test(".env.example liste toutes les variables lues par le code", () => {
+  const read = new Set<string>();
+  for (const f of walk("src").filter((f) => /\.(ts|tsx)$/.test(f))) {
+    const src = readFileSync(f, "utf8");
+    for (const m of src.matchAll(/process\.env\.([A-Z][A-Z0-9_]*)/g)) read.add(m[1]!);
+    for (const m of src.matchAll(/(?:optionalServerEnv|requireServerEnv|intEnv)\(\s*"([A-Z][A-Z0-9_]*)"/g)) read.add(m[1]!);
+    for (const m of src.matchAll(/providerVar: "([A-Z][A-Z0-9_]*)"/g)) read.add(m[1]!);
+  }
+  // Liste blanche des noms autorisés côté serveur
+  const union = readFileSync("src/lib/env.server.ts", "utf8").match(/type ServerEnvName =([\s\S]*?);/)![1]!;
+  for (const m of union.matchAll(/"([A-Z][A-Z0-9_]*)"/g)) read.add(m[1]!);
+  read.delete("NODE_ENV"); // fourni par Next.js / Vercel
+  assert.ok(read.size >= 25, `extraction trop faible (${read.size})`);
+  for (const v of read) assert.ok(exampleVars.has(v), `${v} est lue par le code mais absente de .env.example`);
+});
+
+test(".env.example : aucune vraie clé, aucun secret public, secrets sensibles vides", () => {
+  const example = readFileSync(".env.example", "utf8");
+  assert.doesNotMatch(example, /sk_(live|test)_[A-Za-z0-9]{16,}|whsec_[A-Za-z0-9]{16,}|re_[A-Za-z0-9]{20,}|eyJhbGciOi[A-Za-z0-9_-]{30,}|sb_secret_/);
+  for (const v of exampleVars) {
+    if (v.startsWith("NEXT_PUBLIC_")) assert.doesNotMatch(v, /SERVICE_ROLE|SECRET|WEBHOOK|API_KEY|TOKEN/, v);
+  }
+  // Un gabarit recopié tel quel ne doit jamais ouvrir les crons ni signer des liens
+  for (const v of ["CRON_SECRET", "EMAIL_UNSUBSCRIBE_SECRET", "EMAIL_WEBHOOK_SECRET", "SUPABASE_SERVICE_ROLE_KEY", "UPSTASH_REDIS_REST_TOKEN"]) {
+    assert.match(example, new RegExp(`^${v}=\\s*$`, "m"), `${v} doit être vide dans le modèle`);
+  }
+});
+
+test(".gitignore : environnement, clés, dumps, builds et archives ignorés ; modèle conservé", () => {
+  const gi = readFileSync(".gitignore", "utf8").split("\n").map((l) => l.trim());
+  for (const pattern of [".env*", "!.env.example", "node_modules/", ".next/", "*.pem", "*.key", "*.dump", "*.sql.gz", "*.zip", "*.log", "supabase/.temp/", ".vercel"]) {
+    assert.ok(gi.includes(pattern), `motif manquant : ${pattern}`);
+  }
+  assert.ok(gi.indexOf("!.env.example") > gi.indexOf(".env*"), "!.env.example doit suivre .env*");
+});
+
+test("arborescence : aucun fichier sensible ni secret en dur avant le premier push", () => {
+  const files = walk(".");
+  const forbidden = files.filter((f) => /(^|\/)\.env(?!\.example$)|\.(pem|key|p12|pfx|dump|backup)$|\.sql\.gz$|(^|\/)id_(rsa|ed25519)/.test(f));
+  assert.deepEqual(forbidden, []);
+  const secret = /sk_(live|test)_[A-Za-z0-9]{16,}|rk_(live|test)_[A-Za-z0-9]{16,}|whsec_[A-Za-z0-9]{16,}|re_[A-Za-z0-9]{20,}|sb_secret_[A-Za-z0-9_]{10,}|eyJhbGciOi[A-Za-z0-9_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}/;
+  for (const f of files.filter((f) => /\.(ts|tsx|js|mjs|json|sql|md|ya?ml|sh|example)$/.test(f) && !f.endsWith("package-lock.json"))) {
+    assert.doesNotMatch(readFileSync(f, "utf8"), secret, f);
+  }
+});
+
+test("migrations : 7 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
+  const migrations = readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql")).sort();
+  assert.deepEqual(migrations, [
+    "20261217000001_brique1_init.sql",
+    "20261217000002_brique2_catalog.sql",
+    "20261217000003_brique3_learning.sql",
+    "20261217000004_brique4_alerts.sql",
+    "20261217000005_brique5_overlap.sql",
+    "20261217000006_step6_paid_access.sql",
+    "20261217000007_step7_i18n.sql",
+  ]);
+  const seed = readFileSync("supabase/seed.sql", "utf8");
+  assert.doesNotMatch(seed, /auth\.users/, "le seed ne crée aucun compte");
+  assert.match(seed, /is_demo/);
+});
+
+test("promotion du premier admin : script sûr (refus si admin existant) et tracé dans le journal d'audit", () => {
+  const sql = readFileSync("supabase/scripts/promote-first-admin.sql", "utf8");
+  assert.match(sql, /if exists \(select 1 from public\.profiles where role = 'admin'\)/);
+  assert.match(sql, /insert into public\.admin_audit_logs/);
+  assert.match(sql, /'user\.role_bootstrap'/);
+  assert.doesNotMatch(sql, /update public\.profiles set role = 'admin'\s*;/, "jamais de mise à jour sans cible");
+});

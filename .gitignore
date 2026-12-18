@@ -1,0 +1,59 @@
+# --- Dépendances et builds ----------------------------------------------------
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.turbo
+
+# --- Secrets : tous les fichiers d'environnement sauf le modèle ----------------
+.env*
+!.env.example
+
+# --- Clés et certificats -----------------------------------------------------
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+service-account*.json
+*credentials*.json
+
+# --- Supabase local (CLI) ----------------------------------------------------
+supabase/.temp/
+supabase/.branches/
+supabase/.env*
+
+# --- Dumps et sauvegardes de base (données réelles possibles) -----------------
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.tar.gz
+dump*.sql
+backup*.sql
+pgdata/
+
+# --- Archives de livraison -----------------------------------------------------
+*.zip
+
+# --- Journaux, temporaires et système ----------------------------------------
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+.tmp/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
