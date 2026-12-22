@@ -1,0 +1,37 @@
+import { fmt, INTL_TAG } from "@/lib/i18n/config";
+import { getI18n } from "@/lib/i18n/server";
+import { getLegalDoc, type LegalDocId } from "@/lib/legal/documents";
+import { LEGAL_UPDATED_AT, MEDIATOR } from "@/lib/legal/identity";
+
+/** Page légale (mentions, CGV, confidentialité) : contenu statique, fr / en / es, sans requête base. */
+export async function LegalPage({ id }: { id: LegalDocId }) {
+  const { t, locale } = await getI18n();
+  const doc = getLegalDoc(locale, id);
+  const updated = new Intl.DateTimeFormat(INTL_TAG[locale], { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${LEGAL_UPDATED_AT}T00:00:00Z`));
+
+  return (
+    <article className="mx-auto max-w-3xl space-y-6">
+      <header className="space-y-2">
+        <h1 className="text-2xl font-semibold">{doc.title}</h1>
+        <p className="text-xs text-slate-500">{fmt(t.common.legal.updated, { date: updated })}</p>
+        <p className="text-sm text-ink-soft">{doc.intro}</p>
+        {MEDIATOR === null && <p className="text-xs text-slate-500">{t.common.legal.toComplete}</p>}
+      </header>
+      {doc.sections.map((s) => (
+        <section key={s.title} className="card space-y-2">
+          <h2 className="font-semibold">{s.title}</h2>
+          {s.paragraphs.map((p) => (
+            <p key={p} className="text-sm text-ink-soft">
+              {p}
+            </p>
+          ))}
+        </section>
+      ))}
+    </article>
+  );
+}
+
+export async function legalMetadata(id: LegalDocId) {
+  const { locale } = await getI18n();
+  return { title: getLegalDoc(locale, id).title };
+}

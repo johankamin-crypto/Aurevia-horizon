@@ -33,6 +33,14 @@ export const common = defineMessages({
         "Les montants du journal sont des déclarations personnelles, non des positions réelles. Les totaux sont présentés séparément par devise. Repère XOF indicatif et non contractuel : 1 EUR = 655,957 XOF.",
       footer2: "Données de démonstration signalées « [DÉMO] ». Aucune performance passée ou future n'est garantie.",
     },
+    legal: {
+      nav: "Informations légales",
+      mentions: "Mentions légales",
+      cgv: "CGV",
+      privacy: "Confidentialité",
+      updated: "Dernière mise à jour : {date}",
+      toComplete: "Les mentions entre crochets sont en cours de finalisation.",
+    },
     data: {
       pendingPublication: "En attente de publication",
       indicative: "Donnée indicative",
@@ -141,6 +149,14 @@ export const common = defineMessages({
         "Journal amounts are personal declarations, not actual positions. Totals are shown separately for each currency. Indicative, non-contractual XOF reference: 1 EUR = 655.957 XOF.",
       footer2: "Demonstration data is marked “[DEMO]”. No past or future performance is guaranteed.",
     },
+    legal: {
+      nav: "Legal information",
+      mentions: "Legal notice",
+      cgv: "Terms of sale",
+      privacy: "Privacy",
+      updated: "Last updated: {date}",
+      toComplete: "Items in square brackets are being finalised.",
+    },
     data: {
       pendingPublication: "Awaiting publication",
       indicative: "Indicative data",
@@ -248,6 +264,14 @@ export const common = defineMessages({
       footer1:
         "Los importes del diario son declaraciones personales, no posiciones reales. Los totales se presentan por separado para cada divisa. Referencia XOF indicativa y no contractual: 1 EUR = 655,957 XOF.",
       footer2: "Los datos de demostración se indican con «[DEMO]». No se garantiza ninguna rentabilidad pasada ni futura.",
+    },
+    legal: {
+      nav: "Información legal",
+      mentions: "Aviso legal",
+      cgv: "Condiciones de venta",
+      privacy: "Privacidad",
+      updated: "Última actualización: {date}",
+      toComplete: "Los datos entre corchetes están en proceso de finalización.",
     },
     data: {
       pendingPublication: "Pendiente de publicación",

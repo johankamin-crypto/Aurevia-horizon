@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
+import { LEGAL_ROUTES } from "@/lib/legal/documents";
 
 /** Rappel permanent : outil informatif, aucun conseil en investissement personnalisé (fr, en, es). */
 export async function DisclaimerBanner() {
@@ -16,6 +18,17 @@ export async function DisclaimerFooter() {
     <footer className="mt-16 border-t border-slate-200 px-4 py-6 text-center text-xs text-slate-500">
       <p>{t.common.disclaimer.footer1}</p>
       <p className="mt-1">{t.common.disclaimer.footer2}</p>
+      <nav aria-label={t.common.legal.nav} className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
+        <Link href={LEGAL_ROUTES.mentions} className="underline hover:text-ink">
+          {t.common.legal.mentions}
+        </Link>
+        <Link href={LEGAL_ROUTES.cgv} className="underline hover:text-ink">
+          {t.common.legal.cgv}
+        </Link>
+        <Link href={LEGAL_ROUTES.privacy} className="underline hover:text-ink">
+          {t.common.legal.privacy}
+        </Link>
+      </nav>
     </footer>
   );
 }
