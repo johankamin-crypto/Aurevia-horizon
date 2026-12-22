@@ -1,25 +1,3 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [
-    {
-      "path": "/api/cron/cleanup",
-      "schedule": "17 3 * * *"
-    },
-    {
-      "path": "/api/cron/stripe-reconcile",
-      "schedule": "7 * * * *"
-    },
-    {
-      "path": "/api/cron/market-sync",
-      "schedule": "23 */6 * * *"
-    },
-    {
-      "path": "/api/cron/alerts-plan",
-      "schedule": "41 * * * *"
-    },
-    {
-      "path": "/api/cron/alerts-dispatch",
-      "schedule": "*/5 * * * *"
-    }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }

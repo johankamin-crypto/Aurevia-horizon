@@ -92,3 +92,14 @@ test("promotion du premier admin : script sûr (refus si admin existant) et trac
   assert.match(sql, /'user\.role_bootstrap'/);
   assert.doesNotMatch(sql, /update public\.profiles set role = 'admin'\s*;/, "jamais de mise à jour sans cible");
 });
+
+test("vercel.json : déployable sur l'offre Hobby (aucune tâche planifiée plus fréquente qu'une fois par jour)", () => {
+  const config = JSON.parse(readFileSync("vercel.json", "utf8")) as { crons?: Array<{ path: string; schedule: string }> };
+  for (const c of config.crons ?? []) {
+    const [minute = "", hour = ""] = c.schedule.trim().split(/\s+/);
+    assert.ok(/^\d+$/.test(minute) && /^\d+$/.test(hour), `${c.path} (${c.schedule}) tourne plus d'une fois par jour : refusé sur Hobby`);
+  }
+  // Les 5 tâches restent documentées pour le planificateur externe
+  const doc = readFileSync("docs/planificateur-externe.md", "utf8");
+  for (const job of ["alerts-dispatch", "alerts-plan", "stripe-reconcile", "market-sync", "cleanup"]) assert.match(doc, new RegExp(`/api/cron/${job}`));
+});

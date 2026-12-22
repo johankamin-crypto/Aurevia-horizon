@@ -12,7 +12,7 @@ Ordre conseillé : **0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8**. Rien n
 
 | Point | Pourquoi c'est bloquant |
 |---|---|
-| **Offre Vercel** | `vercel.json` contient 4 tâches planifiées plus fréquentes qu'une fois par jour (toutes les 5 min, toutes les heures, toutes les 6 h). Sur l'offre gratuite Hobby, Vercel refuse le déploiement d'une telle configuration. Il faut soit l'offre **Pro**, soit un planificateur externe (voir §7). |
+| **Tâches planifiées** | Choix retenu : **planificateur externe** (cron-job.org). `vercel.json` ne déclare plus de tâches ; le projet se déploie donc sur l'offre gratuite Hobby. Voir §7 et `docs/planificateur-externe.md`. |
 | **Projets Supabase** | L'offre gratuite limite chaque compte à 2 projets actifs. Mettre en pause ou supprimer un projet inutile, ou réutiliser un projet existant **vide**. |
 | **Domaine d'envoi** | Resend exige un domaine vérifié (SPF, DKIM) pour écrire à de vraies adresses. Prévoir un sous-domaine, par exemple `mail.votre-domaine.fr`. |
 
@@ -269,24 +269,14 @@ Sans `EMAIL_PROVIDER`, l'application utilise un adaptateur « console » : aucun
 
 ---
 
-## 7. Tâches planifiées (`vercel.json`)
-| Route | Planification (UTC) | Rôle |
-|---|---|---|
-| `/api/cron/alerts-dispatch` | `*/5 * * * *` | envoi des alertes en file (débit limité) |
-| `/api/cron/alerts-plan` | `41 * * * *` | récapitulatifs mensuels (fenêtre J-48 h à J-24 h, fuseau du membre) et briefs quotidiens |
-| `/api/cron/stripe-reconcile` | `7 * * * *` | réconciliation horaire avec Stripe (webhook perdu) |
-| `/api/cron/market-sync` | `23 */6 * * *` | synchronisation marché (fournisseur `none` aujourd'hui) |
-| `/api/cron/cleanup` | `17 3 * * *` | purge des données expirées |
+## 7. Tâches planifiées (planificateur externe)
+Les 5 tâches (`alerts-dispatch` toutes les 5 min, `alerts-plan` et `stripe-reconcile` toutes les heures, `market-sync` toutes les 6 h, `cleanup` chaque jour) sont appelées par **cron-job.org**, en méthode `GET`, avec l'en-tête `Authorization: Bearer <CRON_SECRET>`. Pas à pas complet, fréquences exactes et limites : **`docs/planificateur-externe.md`**.
 
-- **Vercel Pro** : rien à faire. Vercel appelle chaque route avec `Authorization: Bearer $CRON_SECRET`.
-- **Vercel Hobby** : le déploiement échoue tant que `vercel.json` contient des planifications de moins d'un jour. Deux options :
-  - (a) passer à l'offre Pro ;
-  - (b) supprimer la clé `crons` de `vercel.json` et faire appeler les 5 routes par un planificateur externe (cron-job.org, GitHub Actions, Upstash QStash…) avec les mêmes fréquences et l'en-tête `Authorization: Bearer <CRON_SECRET>`, en méthode **GET**.
-- Contrôle manuel d'une tâche :
-  ```bash
-  curl -s -H "Authorization: Bearer $CRON_SECRET" https://<domaine-preprod>/api/cron/alerts-dispatch
-  # sans l'en-tête : 401 attendu
-  ```
+Contrôle manuel d'une tâche :
+```bash
+curl -s -H "Authorization: Bearer $CRON_SECRET" https://<domaine-preprod>/api/cron/alerts-dispatch
+# sans l'en-tête : 401 attendu
+```
 
 ---
 

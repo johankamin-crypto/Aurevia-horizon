@@ -14,8 +14,9 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 /**
- * Tâches planifiées (Vercel Cron — voir vercel.json).
- * Vercel envoie « Authorization: Bearer $CRON_SECRET ».
+ * Tâches planifiées, appelées par un planificateur externe (cron-job.org en
+ * préproduction — voir docs/planificateur-externe.md) ou par Vercel Cron (offre Pro).
+ * Chaque appel doit porter « Authorization: Bearer $CRON_SECRET » (méthode GET).
  */
 
 function authorized(request: Request): boolean {
