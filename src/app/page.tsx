@@ -1,36 +1,46 @@
 import Link from "next/link";
+import { HorizonSun } from "@/components/brand";
 import { getI18n } from "@/lib/i18n/server";
 
 export default async function HomePage() {
   const { t } = await getI18n();
   const h = t.common.home;
+  const features = [
+    [h.card4Title, h.card4],
+    [h.card1Title, h.card1],
+    [h.card2Title, h.card2],
+    [h.card3Title, h.card3],
+  ];
   return (
-    <section className="space-y-8">
-      <div className="space-y-3">
-        <h1 className="text-3xl font-semibold tracking-tight">{h.title}</h1>
-        <p className="max-w-2xl text-ink-soft">{h.intro}</p>
-      </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        {[
-          [h.card1Title, h.card1],
-          [h.card2Title, h.card2],
-          [h.card3Title, h.card3],
-          [h.card4Title, h.card4],
-        ].map(([title, text]) => (
-          <div key={title} className="card">
-            <h2 className="font-semibold">{title}</h2>
-            <p className="mt-1 text-sm text-ink-soft">{text}</p>
+    <>
+      {/* Le ciel de nuit prolonge l'en-tête ; le soleil se lève sur la ligne d'horizon. */}
+      <section className="relative -mt-10 ml-[calc(50%-50vw)] w-screen overflow-hidden bg-nuit text-white">
+        <div className="relative mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-20 lg:min-h-[500px] lg:pb-24">
+          <div className="relative z-10 max-w-2xl lg:max-w-[34rem]">
+            <h1 className="text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">{h.title}</h1>
+            <p className="mt-6 max-w-xl text-base text-white/75 sm:text-lg">{h.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/learn" className="btn-aurore">
+                {h.ctaLearn}
+              </Link>
+              <Link href="/journal" className="btn-ghost">
+                {h.ctaJournal}
+              </Link>
+            </div>
+          </div>
+          <HorizonSun className="mx-auto mt-10 block w-full max-w-2xl lg:absolute lg:-right-10 lg:bottom-0 lg:mt-0 lg:w-[62%] lg:max-w-none" />
+        </div>
+        <div className="horizon-line" />
+      </section>
+
+      <section className="grid gap-x-12 gap-y-10 pt-14 sm:grid-cols-2">
+        {features.map(([title, text]) => (
+          <div key={title} className="border-t border-gold/40 pt-5">
+            <h2 className="text-2xl">{title}</h2>
+            <p className="mt-2 max-w-md text-ink-soft">{text}</p>
           </div>
         ))}
-      </div>
-      <div className="flex flex-wrap gap-3">
-        <Link href="/journal" className="btn">
-          {h.ctaJournal}
-        </Link>
-        <Link href="/learn" className="btn-secondary">
-          {h.ctaLearn}
-        </Link>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

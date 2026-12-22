@@ -1,43 +1,118 @@
 @import "tailwindcss";
 
+/*
+ * Identité Aurévia Horizon — « l'horizon à l'aube ».
+ * Bleu nuit (la nuit avant le lever), or d'aurore (la lumière qui se lève),
+ * gris brume (le ciel du matin), blanc. Le motif signature : un soleil levant
+ * tracé en fines lignes gravées sur une ligne d'horizon dorée.
+ * Les noms ink / gold / paper sont conservés : toutes les pages en héritent.
+ */
 @theme {
-  --color-ink: #0f1b2d;
-  --color-ink-soft: #33435a;
-  --color-gold: #b8893b;
-  --color-gold-soft: #f6efe1;
-  --color-paper: #fbfaf7;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-nuit: #0b1830; /* bleu nuit : en-tête, héros, pied de page */
+  --color-nuit-2: #142a4f; /* bleu nuit éclairé : survol, dégradés */
+  --color-ink: #0b1830; /* texte principal = bleu nuit */
+  --color-ink-soft: #46546b; /* ardoise : texte secondaire */
+  --color-gold: #8a6322; /* or lisible sur fond clair (contraste AA) */
+  --color-aurore: #d8b46a; /* or d'aurore : accents sur fond nuit */
+  --color-gold-soft: #f5eedf; /* voile doré : encarts d'information */
+  --color-paper: #f1f3f7; /* gris brume : fond des pages */
+  --color-line: #dbe1ea; /* filets et bordures */
+
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Newsreader Variable", ui-serif, Georgia, "Times New Roman", serif;
 }
 
-html {
-  background: var(--color-paper);
-  color: var(--color-ink);
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  h1 {
+    font-weight: 500;
+  }
+  h3 {
+    font-weight: 600;
+  }
+  table,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-aurore);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-aurore);
+    color: var(--color-nuit);
+  }
 }
+
+/* ---------------------------------------------------------------- composants */
 
 .field {
-  @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm outline-none focus:border-gold focus:ring-2 focus:ring-gold/30;
+  @apply block w-full rounded-[10px] border border-line bg-white px-3 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-slate-400 focus:border-gold focus:ring-2 focus:ring-aurore/40;
 }
 
 .label {
-  @apply mb-1 block text-sm font-medium text-ink;
+  @apply mb-1.5 block text-sm font-medium text-ink;
 }
 
 .btn {
-  @apply inline-flex items-center justify-center rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-nuit px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-nuit-2 disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-ink hover:bg-slate-50 disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 rounded-[10px] border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink-soft/40 hover:bg-paper disabled:opacity-60;
+}
+
+/* Bouton or, réservé aux surfaces bleu nuit */
+.btn-aurore {
+  @apply inline-flex items-center justify-center gap-2 rounded-[10px] bg-aurore px-5 py-3 text-sm font-semibold text-nuit transition-colors hover:bg-[#e6c785];
+}
+
+/* Bouton contour clair, réservé aux surfaces bleu nuit */
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5;
 }
 
 .btn-danger {
-  @apply inline-flex items-center justify-center rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-60;
+  @apply inline-flex items-center justify-center rounded-[10px] border border-red-300 bg-white px-4 py-2.5 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:opacity-60;
 }
 
 .card {
-  @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm;
+  @apply rounded-2xl border border-line bg-white p-5 sm:p-6;
 }
 
 .badge {
   @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+}
+
+/* Ligne d'horizon : filet doré qui s'éclaire en son centre, comme l'aube */
+.horizon-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-aurore) 30%, #f3dfae 50%, var(--color-aurore) 70%, transparent);
+}
+
+/* Barre de navigation défilante sur mobile, sans barre de défilement visible */
+.nav-scroll {
+  scrollbar-width: none;
+}
+.nav-scroll::-webkit-scrollbar {
+  display: none;
 }
