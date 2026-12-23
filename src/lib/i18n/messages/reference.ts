@@ -7,6 +7,9 @@ export const reference = defineMessages({
     title: "Référentiel officiel",
     tabEu: "ETF zone euro",
     tabBrvm: "Actions BRVM",
+    tabUs: "Actions US",
+    introUs:
+      "Liste des sociétés cotées au Nasdaq et au NYSE, d'après la liste officielle de la SEC (autorité des marchés américaine). Accessibles en direct depuis un compte-titres, cotation en dollars ; les ETF domiciliés aux États-Unis n'y figurent pas, car ils ne sont généralement pas proposés aux particuliers européens.",
     introEu:
       "Liste brute des ETF admis à la négociation sur les places réglementées de la zone euro (Euronext Paris, Xetra, Borsa Italiana, Euronext Amsterdam…), issue du registre public de l'ESMA (FIRDS). Accessible depuis un compte-titres ; les ETF marqués « PEA vérifié » peuvent aussi aller dans un PEA.",
     introBrvm:
@@ -38,6 +41,7 @@ export const reference = defineMessages({
     siteEuronext: "Voir sur Euronext",
     siteFrankfurt: "Voir sur la Bourse de Francfort",
     siteBrvm: "Voir sur la BRVM",
+    siteSec: "Documents officiels (SEC)",
     siteEsma: "Registre de l'ESMA",
     addToJournal: "+ Ajouter au journal",
     addToJournalLocked: "Ajouter au journal (offre payante)",
@@ -46,9 +50,10 @@ export const reference = defineMessages({
     rateLimited: "Trop de tentatives en peu de temps. Patientez une minute.",
     sourceEu: "Source : ESMA, registre FIRDS, données au {date}.",
     sourceBrvm: "Source : BRVM, liste des sociétés cotées, consultée le {date}.",
+    sourceUs: "Source : SEC, liste des sociétés et symboles boursiers, téléchargée le {date}.",
     editorialLink: "Voir les fiches rédigées du catalogue",
-    catalogLink: "Référentiel officiel : ETF zone euro et actions BRVM",
-    catalogLinkHint: "Plus de 3 700 ETF et les 48 sociétés de la BRVM, avec lien vers la page officielle et ajout au journal.",
+    catalogLink: "Référentiel officiel : ETF zone euro, actions US et BRVM",
+    catalogLinkHint: "Les ETF de la zone euro, les actions américaines et les sociétés de la BRVM, avec lien officiel et ajout au journal.",
     prev: "← Précédent",
     next: "Suivant →",
     page: "Page {page} sur {count}",
@@ -58,6 +63,9 @@ export const reference = defineMessages({
     title: "Official register",
     tabEu: "Euro-area ETFs",
     tabBrvm: "BRVM shares",
+    tabUs: "US shares",
+    introUs:
+      "List of companies listed on Nasdaq and the NYSE, based on the official list of the SEC (US market regulator). Available directly through a securities account, traded in dollars; US-domiciled ETFs are not included, as they are generally not offered to European retail investors.",
     introEu:
       "Raw list of ETFs admitted to trading on regulated euro-area venues (Euronext Paris, Xetra, Borsa Italiana, Euronext Amsterdam…), taken from ESMA's public register (FIRDS). Available through a securities account; ETFs marked “PEA verified” can also go into a PEA.",
     introBrvm:
@@ -89,6 +97,7 @@ export const reference = defineMessages({
     siteEuronext: "View on Euronext",
     siteFrankfurt: "View on the Frankfurt Stock Exchange",
     siteBrvm: "View on the BRVM",
+    siteSec: "Official filings (SEC)",
     siteEsma: "ESMA register",
     addToJournal: "+ Add to journal",
     addToJournalLocked: "Add to journal (paid plan)",
@@ -97,9 +106,10 @@ export const reference = defineMessages({
     rateLimited: "Too many attempts in a short time. Please wait a minute.",
     sourceEu: "Source: ESMA, FIRDS register, data as of {date}.",
     sourceBrvm: "Source: BRVM, list of listed companies, consulted on {date}.",
+    sourceUs: "Source: SEC, list of companies and ticker symbols, downloaded on {date}.",
     editorialLink: "See the written asset files in the catalogue",
-    catalogLink: "Official register: euro-area ETFs and BRVM shares",
-    catalogLinkHint: "Over 3,700 ETFs and the 48 BRVM companies, with a link to the official page and an add-to-journal button.",
+    catalogLink: "Official register: euro-area ETFs, US and BRVM shares",
+    catalogLinkHint: "Euro-area ETFs, US shares and BRVM companies, with an official link and an add-to-journal button.",
     prev: "← Previous",
     next: "Next →",
     page: "Page {page} of {count}",
@@ -109,6 +119,9 @@ export const reference = defineMessages({
     title: "Registro oficial",
     tabEu: "ETF zona euro",
     tabBrvm: "Acciones BRVM",
+    tabUs: "Acciones EE. UU.",
+    introUs:
+      "Lista de las sociedades cotizadas en el Nasdaq y el NYSE, según la lista oficial de la SEC (regulador del mercado estadounidense). Accesibles directamente desde una cuenta de valores, cotizan en dólares; los ETF domiciliados en EE. UU. no figuran, ya que en general no se ofrecen a los inversores minoristas europeos.",
     introEu:
       "Lista bruta de los ETF admitidos a negociación en los mercados regulados de la zona euro (Euronext París, Xetra, Borsa Italiana, Euronext Ámsterdam…), procedente del registro público de la ESMA (FIRDS). Accesibles desde una cuenta de valores; los ETF marcados «PEA verificado» también pueden ir en un PEA.",
     introBrvm:
@@ -140,6 +153,7 @@ export const reference = defineMessages({
     siteEuronext: "Ver en Euronext",
     siteFrankfurt: "Ver en la Bolsa de Fráncfort",
     siteBrvm: "Ver en la BRVM",
+    siteSec: "Documentos oficiales (SEC)",
     siteEsma: "Registro de la ESMA",
     addToJournal: "+ Añadir al diario",
     addToJournalLocked: "Añadir al diario (oferta de pago)",
@@ -148,9 +162,10 @@ export const reference = defineMessages({
     rateLimited: "Demasiados intentos en poco tiempo. Espere un minuto.",
     sourceEu: "Fuente: ESMA, registro FIRDS, datos a {date}.",
     sourceBrvm: "Fuente: BRVM, lista de sociedades cotizadas, consultada el {date}.",
+    sourceUs: "Fuente: SEC, lista de sociedades y símbolos bursátiles, descargada el {date}.",
     editorialLink: "Ver las fichas redactadas del catálogo",
-    catalogLink: "Registro oficial: ETF zona euro y acciones BRVM",
-    catalogLinkHint: "Más de 3.700 ETF y las 48 sociedades de la BRVM, con enlace a la página oficial y botón para añadir al diario.",
+    catalogLink: "Registro oficial: ETF zona euro, acciones EE. UU. y BRVM",
+    catalogLinkHint: "ETF de la zona euro, acciones de EE. UU. y sociedades de la BRVM, con enlace oficial y botón para añadir al diario.",
     prev: "← Anterior",
     next: "Siguiente →",
     page: "Página {page} de {count}",

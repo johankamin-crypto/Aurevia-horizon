@@ -4,7 +4,7 @@ import { sanitizeQuery } from "@/lib/assets/catalog-filters";
 
 export const REFERENCE_PAGE_SIZE = 30;
 
-export type ReferenceMarket = "eu" | "brvm";
+export type ReferenceMarket = "eu" | "us" | "brvm";
 export const REFERENCE_VENUES = ["all", "XPAR", "XETA", "ETFP", "XAMS"] as const;
 export type ReferenceVenue = (typeof REFERENCE_VENUES)[number];
 
@@ -19,7 +19,7 @@ export interface ReferenceRow {
   first_trade_date: string | null;
   data_as_of: string;
   pea_eligible: boolean;
-  market: "EU" | "BRVM";
+  market: "EU" | "BRVM" | "US";
   source_url: string | null;
 }
 
@@ -39,7 +39,7 @@ export interface ReferencePage {
 }
 
 export function parseReferenceFilters(sp: { m?: string; q?: string; venue?: string; pea?: string; page?: string }): ReferenceFilters {
-  const market: ReferenceMarket = sp.m === "brvm" ? "brvm" : "eu";
+  const market: ReferenceMarket = sp.m === "brvm" ? "brvm" : sp.m === "us" ? "us" : "eu";
   const venue = (REFERENCE_VENUES as readonly string[]).includes(sp.venue ?? "") ? (sp.venue as ReferenceVenue) : "all";
   return {
     market,
@@ -57,11 +57,12 @@ const EURONEXT = new Set(["XPAR", "XAMS", "XBRU", "XLIS"]);
 /** Devise de la ligne de journal (même règle que reference_journal_asset en base), ou null. */
 export function journalCurrency(row: Pick<ReferenceRow, "market" | "venue_mic" | "currency">): "EUR" | "USD" | "XOF" | null {
   if (row.market === "BRVM") return "XOF";
+  if (row.market === "US") return "USD";
   if (EURO_VENUES.has(row.venue_mic)) return "EUR";
   return row.currency === "EUR" || row.currency === "USD" ? row.currency : null;
 }
 
-export type OfficialSite = "euronextParis" | "euronext" | "frankfurt" | "brvm" | "esma";
+export type OfficialSite = "euronextParis" | "euronext" | "frankfurt" | "brvm" | "sec" | "esma";
 
 /**
  * Lien vers une page officielle : la place de cotation quand on sait construire
@@ -69,6 +70,7 @@ export type OfficialSite = "euronextParis" | "euronext" | "frankfurt" | "brvm" |
  */
 export function officialLink(row: ReferenceRow, locale: string): { href: string; site: OfficialSite } {
   if (row.market === "BRVM") return { href: row.source_url ?? "https://www.brvm.org/fr/cours-actions/0", site: "brvm" };
+  if (row.market === "US") return { href: row.source_url ?? "https://www.sec.gov/edgar/search/", site: "sec" };
   const lang = locale === "fr" ? "fr" : "en";
   const isin = encodeURIComponent(row.isin ?? "");
   if (row.venues.includes("XPAR")) return { href: `https://live.euronext.com/${lang}/product/etfs/${isin}-XPAR`, site: "euronextParis" };
@@ -84,7 +86,7 @@ const COLUMNS = "id, isin, ticker, name, currency, venue_mic, venues, first_trad
 export async function getReferencePage(f: ReferenceFilters): Promise<ReferencePage> {
   const supabase = await createSupabaseServerClient();
   const from = (f.page - 1) * REFERENCE_PAGE_SIZE;
-  const dbMarket = f.market === "brvm" ? "BRVM" : "EU";
+  const dbMarket = f.market === "brvm" ? "BRVM" : f.market === "us" ? "US" : "EU";
 
   let query = supabase
     .from("reference_instruments")

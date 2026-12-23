@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 function hrefFor(f: ReferenceFilters, patch: Partial<ReferenceFilters>): string {
   const n = { ...f, ...patch };
   const p = new URLSearchParams();
-  if (n.market === "brvm") p.set("m", "brvm");
+  if (n.market !== "eu") p.set("m", n.market);
   if (n.q) p.set("q", n.q);
   if (n.market === "eu" && n.venue !== "all") p.set("venue", n.venue);
   if (n.market === "eu" && n.pea) p.set("pea", "1");
@@ -58,6 +58,7 @@ export default async function ReferencePage({
     euronext: R.siteEuronext,
     frankfurt: R.siteFrankfurt,
     brvm: R.siteBrvm,
+    sec: R.siteSec,
     esma: R.siteEsma,
   };
   const venueLabel: Record<string, string> = {
@@ -71,6 +72,10 @@ export default async function ReferencePage({
     XWBO: "Wiener Börse",
     XHEL: "Nasdaq Helsinki",
     XBRV: "BRVM",
+    XNAS: "Nasdaq",
+    XNYS: "NYSE",
+    XASE: "NYSE American",
+    BATS: "Cboe BZX",
   };
   const isEu = f.market === "eu";
 
@@ -84,21 +89,21 @@ export default async function ReferencePage({
       </div>
 
       <nav className="flex gap-2" aria-label={R.title}>
-        {(["eu", "brvm"] as const).map((m) => (
+        {(["eu", "us", "brvm"] as const).map((m) => (
           <Link
             key={m}
             href={hrefFor(f, { market: m, venue: "all", pea: false, page: 1, q: null })}
             aria-current={f.market === m ? "page" : undefined}
             className={`rounded-full px-4 py-2 text-sm font-semibold ${f.market === m ? "bg-gold-soft text-gold" : "bg-white text-ink-soft"}`}
           >
-            {m === "eu" ? R.tabEu : R.tabBrvm}
+            {m === "eu" ? R.tabEu : m === "us" ? R.tabUs : R.tabBrvm}
           </Link>
         ))}
       </nav>
 
       <div className="space-y-2">
         <p className="text-sm text-ink-soft">
-          {isEu ? R.introEu : R.introBrvm} {R.notAdvice}
+          {isEu ? R.introEu : f.market === "us" ? R.introUs : R.introBrvm} {R.notAdvice}
         </p>
         {isEu && (
           <p role="note" className="rounded-xl bg-gold-soft px-3 py-2 text-sm text-ink">
@@ -108,7 +113,7 @@ export default async function ReferencePage({
       </div>
 
       <form method="get" action="/assets/etf" className="card grid gap-3 sm:grid-cols-[1fr_auto]">
-        {!isEu && <input type="hidden" name="m" value="brvm" />}
+        {!isEu && <input type="hidden" name="m" value={f.market} />}
         <div className="min-w-0">
           <label htmlFor="ref-q" className="label">
             {R.search}
@@ -171,7 +176,7 @@ export default async function ReferencePage({
                       {fmt(R.fundCurrency, { c: it.currency })}
                     </span>
                   ) : (
-                    <span className="shrink-0 text-xs text-slate-500">XOF</span>
+                    <span className="shrink-0 text-xs text-slate-500">{f.market === "us" ? "USD" : "XOF"}</span>
                   )}
                 </div>
                 <p className="text-sm text-slate-500">
@@ -216,7 +221,7 @@ export default async function ReferencePage({
         </nav>
       )}
 
-      {dataAsOf && <p className="text-xs text-slate-500">{fmt(isEu ? R.sourceEu : R.sourceBrvm, { date: formatIsoDate(dataAsOf) })}</p>}
+      {dataAsOf && <p className="text-xs text-slate-500">{fmt(isEu ? R.sourceEu : f.market === "us" ? R.sourceUs : R.sourceBrvm, { date: formatIsoDate(dataAsOf) })}</p>}
     </div>
   );
 }
