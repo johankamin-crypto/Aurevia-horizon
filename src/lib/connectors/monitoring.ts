@@ -13,11 +13,19 @@ import { optionalServerEnv } from "@/lib/env.server";
 const SENSITIVE_KEY = /e-?mail|password|passwd|secret|token|authorization|cookie|api[-_]?key|card|iban|signature|phone|address/i;
 const EMAIL_IN_TEXT = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 const SECRET_IN_TEXT = /\b(sk|rk|whsec|pk)_(live|test)?_?[A-Za-z0-9]{8,}\b|eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g;
+// Jetons « Bearer … » et affectations KEY=valeur (ex. variable d'environnement mal collée)
+const BEARER_IN_TEXT = /Bearer\s+[^\s"',]+/gi;
+const ASSIGNED_SECRET = /\b([A-Z0-9_]*(?:TOKEN|SECRET|KEY|PASSWORD)[A-Z0-9_]*)\s*=\s*"?[^\s"]+"?/g;
 
 export function scrub(value: unknown, depth = 0): unknown {
   if (depth > 5) return "[profondeur max]";
   if (typeof value === "string") {
-    return value.replace(EMAIL_IN_TEXT, "[email]").replace(SECRET_IN_TEXT, "[secret]").slice(0, 2000);
+    return value
+      .replace(ASSIGNED_SECRET, "$1=[secret]")
+      .replace(BEARER_IN_TEXT, "Bearer [secret]")
+      .replace(EMAIL_IN_TEXT, "[email]")
+      .replace(SECRET_IN_TEXT, "[secret]")
+      .slice(0, 2000);
   }
   if (Array.isArray(value)) return value.slice(0, 50).map((v) => scrub(v, depth + 1));
   if (value && typeof value === "object") {

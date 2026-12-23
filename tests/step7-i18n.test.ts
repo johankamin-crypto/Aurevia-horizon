@@ -392,7 +392,7 @@ test("sélecteur et préférences : branchés sur le serveur (liste blanche, coo
   assert.match(action, /httpOnly: true/);
   assert.match(action, /update\(\{ locale \}\)/);
   assert.match(action, /safeNextPath/);
-  assert.match(readFileSync("src/app/layout.tsx", "utf8"), /<html lang=\{locale\}>/);
+  assert.match(readFileSync("src/app/layout.tsx", "utf8"), /<html lang=\{locale\}[ >]/);
   assert.match(readFileSync("src/app/(member)/account/page.tsx", "utf8"), /<LocaleSwitcher variant="settings" \/>/);
   assert.match(readFileSync("src/lib/auth/session.ts", "utf8"), /email_suppression_reason, locale"/);
   const mig = readFileSync("supabase/migrations/20261217000007_step7_i18n.sql", "utf8");

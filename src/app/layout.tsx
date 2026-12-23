@@ -17,6 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: "Aurévia Horizon", template: "%s · Aurévia Horizon" },
     description: t.common.meta.description,
     robots: { index: false, follow: false },
+    // L'interface existe déjà en fr/en/es : la traduction automatique du navigateur
+    // (Chrome/Google Traduction) réécrit le DOM et fait planter React à la mise à jour.
+    other: { google: "notranslate" },
   };
 }
 
@@ -24,7 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [profile, { locale, t }] = await Promise.all([getCurrentProfile().catch(() => null), getI18n()]);
 
   return (
-    <html lang={locale}>
+    <html lang={locale} translate="no" className="notranslate">
       <body className="flex min-h-screen flex-col overflow-x-clip font-sans antialiased">
         <I18nProvider locale={locale} messages={t}>
           <div className="bg-nuit text-white">
