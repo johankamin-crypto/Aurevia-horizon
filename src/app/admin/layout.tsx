@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/session";
+import { NavLink } from "@/components/nav-link";
 
 export const metadata: Metadata = { title: { default: "Admin", template: "%s · Admin" } };
 
@@ -13,7 +13,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await requireAdmin();
   return (
     <div className="space-y-6">
-      <nav className="flex flex-wrap gap-2 text-sm" aria-label="Administration">
+      <nav className="flex flex-wrap gap-2 rounded-3xl bg-white p-2 shadow-[0_5px_0_var(--color-bleu-soft)]" aria-label="Administration">
         {(
           [
             ["/admin", "Tableau de bord"],
@@ -24,9 +24,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             ["/admin/audit", "Journal d'audit"],
           ] as const
         ).map(([href, label]) => (
-          <Link key={href} href={href} className="rounded-full bg-white px-3 py-1 ring-1 ring-slate-200 hover:ring-gold">
+          <NavLink key={href} href={href} exact={href === "/admin"}>
             {label}
-          </Link>
+          </NavLink>
         ))}
       </nav>
       {children}

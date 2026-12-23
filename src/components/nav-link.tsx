@@ -8,9 +8,9 @@ function isActive(pathname: string, href: string) {
 }
 
 /** Lien de navigation de l'en-tête (écran large) : la rubrique en cours est une pastille bleue (aria-current). */
-export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
+export function NavLink({ href, children, exact = false }: { href: string; children: React.ReactNode; exact?: boolean }) {
   const pathname = usePathname() || "/";
-  const active = isActive(pathname, href);
+  const active = exact ? pathname === href : isActive(pathname, href);
   return (
     <Link
       href={href}
