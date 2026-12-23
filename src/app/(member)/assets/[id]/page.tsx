@@ -55,7 +55,7 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
   const asset = await getPublishedAsset(id, canDossier ? "full" : "summary");
   if (!asset) notFound(); // inexistante, brouillon, en relecture ou archivée
   // Ligne minimale du référentiel (aucun dossier rédigé) : on renvoie vers le référentiel
-  if (asset.origin === "reference") redirect(`/assets/etf?q=${encodeURIComponent(asset.isin ?? asset.name)}`);
+  if (asset.origin === "reference") redirect(`/assets/etf?${asset.market === "BRVM" ? "m=brvm&" : ""}q=${encodeURIComponent(asset.isin ?? asset.ticker ?? asset.name)}`);
 
   const d = asset.asset_details;
   const risks = readRisks(d?.risks_json);

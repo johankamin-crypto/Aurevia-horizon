@@ -69,7 +69,7 @@ test("arborescence : aucun fichier sensible ni secret en dur avant le premier pu
   }
 });
 
-test("migrations : 8 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
+test("migrations : 9 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
   const migrations = readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql")).sort();
   assert.deepEqual(migrations, [
     "20261217000001_brique1_init.sql",
@@ -80,6 +80,7 @@ test("migrations : 8 fichiers, numérotés sans trou, dans l'ordre attendu", () 
     "20261217000006_step6_paid_access.sql",
     "20261217000007_step7_i18n.sql",
     "20261223000008_reference_instruments.sql",
+    "20261223000009_reference_eu_brvm_pea.sql",
   ]);
   const seed = readFileSync("supabase/seed.sql", "utf8");
   assert.doesNotMatch(seed, /auth\.users/, "le seed ne crée aucun compte");
@@ -114,4 +115,16 @@ test("migration 008 : référentiel en lecture seule pour les membres, ajout au 
   assert.match(sql, /revoke all on function public\.reference_journal_asset\(text\) from public, anon/);
   // Jamais de recréation ni de modification des politiques existantes
   assert.doesNotMatch(sql, /drop policy|alter policy/i);
+});
+
+test("migration 009 : marquage PEA réservé aux admins et tracé, ajout au journal par identifiant", () => {
+  const sql = readFileSync("supabase/migrations/20261223000009_reference_eu_brvm_pea.sql", "utf8");
+  assert.match(sql, /function public\.admin_set_reference_pea\(p_id uuid, p_value boolean\)[\s\S]*if not public\.is_admin\(\)/);
+  assert.match(sql, /log_admin_action\('reference\.pea_change'/);
+  assert.match(sql, /check \(not pea_eligible or market = 'EU'\)/);
+  assert.match(sql, /function public\.reference_journal_asset\(p_id uuid\)[\s\S]*not public\.has_paid_access\(\)/);
+  assert.match(sql, /revoke all on function public\.reference_journal_asset\(uuid\) from public, anon/);
+  // Les fiches rédigées ne sont jamais modifiées par le marquage PEA
+  assert.match(sql, /update public\.assets set pea_eligible = p_value\s+where isin = v_ref\.isin and origin = 'reference'/);
+  assert.doesNotMatch(sql, /drop policy|alter policy|create policy/i);
 });

@@ -4,62 +4,101 @@ import { sanitizeQuery } from "@/lib/assets/catalog-filters";
 
 export const REFERENCE_PAGE_SIZE = 30;
 
+export type ReferenceMarket = "eu" | "brvm";
+export const REFERENCE_VENUES = ["all", "XPAR", "XETA", "ETFP", "XAMS"] as const;
+export type ReferenceVenue = (typeof REFERENCE_VENUES)[number];
+
 export interface ReferenceRow {
-  isin: string;
+  id: string;
+  isin: string | null;
+  ticker: string | null;
   name: string;
   currency: string;
   venue_mic: string;
+  venues: string[];
   first_trade_date: string | null;
   data_as_of: string;
+  pea_eligible: boolean;
+  market: "EU" | "BRVM";
+  source_url: string | null;
+}
+
+export interface ReferenceFilters {
+  market: ReferenceMarket;
+  q: string | null;
+  venue: ReferenceVenue;
+  pea: boolean;
+  page: number;
 }
 
 export interface ReferencePage {
   items: ReferenceRow[];
   total: number;
-  page: number;
   pageCount: number;
-  q: string | null;
   dataAsOf: string | null;
 }
 
-/** MIC des places Euronext, pour construire le lien vers la page officielle. */
-const EURONEXT_MICS = new Set(["XPAR", "XAMS", "XBRU", "XLIS", "XMSM", "XOSL", "ETLX", "XMIL"]);
+export function parseReferenceFilters(sp: { m?: string; q?: string; venue?: string; pea?: string; page?: string }): ReferenceFilters {
+  const market: ReferenceMarket = sp.m === "brvm" ? "brvm" : "eu";
+  const venue = (REFERENCE_VENUES as readonly string[]).includes(sp.venue ?? "") ? (sp.venue as ReferenceVenue) : "all";
+  return {
+    market,
+    q: sanitizeQuery(sp.q),
+    venue: market === "eu" ? venue : "all",
+    pea: market === "eu" && sp.pea === "1",
+    page: Math.max(1, Math.min(10_000, Number.parseInt(sp.page ?? "1", 10) || 1)),
+  };
+}
 
-/** Places Euronext de la zone euro : cotation en euros, quelle que soit la devise du fonds. */
-const EURO_VENUES = new Set(["XPAR", "XAMS", "XBRU", "XLIS", "XMIL", "ETLX"]);
+/** Places de la zone euro : cotation en euros, quelle que soit la devise du fonds. */
+const EURO_VENUES = new Set(["XPAR", "XAMS", "XBRU", "XLIS", "XMIL", "ETLX", "XETA", "ETFP", "XMAD", "XWBO", "XHEL"]);
+const EURONEXT = new Set(["XPAR", "XAMS", "XBRU", "XLIS"]);
 
 /** Devise de la ligne de journal (même règle que reference_journal_asset en base), ou null. */
-export function journalCurrency(mic: string, fundCurrency: string): "EUR" | "USD" | null {
-  if (EURO_VENUES.has(mic)) return "EUR";
-  return fundCurrency === "EUR" || fundCurrency === "USD" ? fundCurrency : null;
+export function journalCurrency(row: Pick<ReferenceRow, "market" | "venue_mic" | "currency">): "EUR" | "USD" | "XOF" | null {
+  if (row.market === "BRVM") return "XOF";
+  if (EURO_VENUES.has(row.venue_mic)) return "EUR";
+  return row.currency === "EUR" || row.currency === "USD" ? row.currency : null;
 }
 
-export function officialUrl(isin: string, mic: string, locale: string): string | null {
-  if (!EURONEXT_MICS.has(mic)) return null;
-  const lang = locale === "fr" ? "fr" : "en";
-  return `https://live.euronext.com/${lang}/product/etfs/${encodeURIComponent(isin)}-${encodeURIComponent(mic)}`;
-}
+export type OfficialSite = "euronextParis" | "euronext" | "frankfurt" | "brvm" | "esma";
 
 /**
- * Page du référentiel (lecture membre, RLS : tout membre connecté).
- * La recherche passe par le même nettoyage que le catalogue : aucune syntaxe PostgREST possible.
+ * Lien vers une page officielle : la place de cotation quand on sait construire
+ * l'adresse de la fiche (Euronext, Deutsche Börse), sinon le registre de l'ESMA ou la BRVM.
  */
-export async function getReferencePage(rawQ: string | undefined, rawPage: string | undefined): Promise<ReferencePage> {
+export function officialLink(row: ReferenceRow, locale: string): { href: string; site: OfficialSite } {
+  if (row.market === "BRVM") return { href: row.source_url ?? "https://www.brvm.org/fr/cours-actions/0", site: "brvm" };
+  const lang = locale === "fr" ? "fr" : "en";
+  const isin = encodeURIComponent(row.isin ?? "");
+  if (row.venues.includes("XPAR")) return { href: `https://live.euronext.com/${lang}/product/etfs/${isin}-XPAR`, site: "euronextParis" };
+  const euronext = row.venues.find((v) => EURONEXT.has(v));
+  if (euronext) return { href: `https://live.euronext.com/${lang}/product/etfs/${isin}-${euronext}`, site: "euronext" };
+  if (row.venues.includes("XETA")) return { href: `https://www.boerse-frankfurt.de/etf/${isin}`, site: "frankfurt" };
+  return { href: "https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_firds", site: "esma" };
+}
+
+const COLUMNS = "id, isin, ticker, name, currency, venue_mic, venues, first_trade_date, data_as_of, pea_eligible, market, source_url";
+
+/** Page du référentiel (lecture membre, RLS : tout membre connecté). Recherche nettoyée : aucune syntaxe PostgREST possible. */
+export async function getReferencePage(f: ReferenceFilters): Promise<ReferencePage> {
   const supabase = await createSupabaseServerClient();
-  const q = sanitizeQuery(rawQ);
-  const requested = Math.max(1, Math.min(10_000, Number.parseInt(rawPage ?? "1", 10) || 1));
-  const from = (requested - 1) * REFERENCE_PAGE_SIZE;
+  const from = (f.page - 1) * REFERENCE_PAGE_SIZE;
+  const dbMarket = f.market === "brvm" ? "BRVM" : "EU";
 
   let query = supabase
     .from("reference_instruments")
-    .select("isin, name, currency, venue_mic, first_trade_date, data_as_of", { count: "exact" })
+    .select(COLUMNS, { count: "exact" })
     .eq("is_active", true)
+    .eq("market", dbMarket)
     .order("name")
-    .order("isin")
+    .order("id")
     .range(from, from + REFERENCE_PAGE_SIZE - 1);
-  if (q) {
-    const like = `"*${q}*"`;
-    query = query.or(`name.ilike.${like},isin.ilike.${like}`);
+  if (f.venue !== "all") query = query.contains("venues", [f.venue]);
+  if (f.pea) query = query.eq("pea_eligible", true);
+  if (f.q) {
+    const like = `"*${f.q}*"`;
+    query = query.or(`name.ilike.${like},isin.ilike.${like},ticker.ilike.${like}`);
   }
   const { data, error, count } = await query;
   if (error) throw new Error(error.message);
@@ -67,6 +106,7 @@ export async function getReferencePage(rawQ: string | undefined, rawPage: string
   const { data: latest } = await supabase
     .from("reference_instruments")
     .select("data_as_of")
+    .eq("market", dbMarket)
     .order("data_as_of", { ascending: false })
     .limit(1)
     .maybeSingle();
@@ -75,9 +115,7 @@ export async function getReferencePage(rawQ: string | undefined, rawPage: string
   return {
     items: (data ?? []) as ReferenceRow[],
     total,
-    page: requested,
     pageCount: Math.max(1, Math.ceil(total / REFERENCE_PAGE_SIZE)),
-    q,
     dataAsOf: (latest?.data_as_of as string | undefined) ?? null,
   };
 }
