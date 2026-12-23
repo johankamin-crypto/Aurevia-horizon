@@ -116,7 +116,10 @@ export default async function LearnPage() {
                         <path d="m5 12 5 5 9-10" />
                       </svg>
                     ) : (
-                      c.code
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <rect x="5" y="11" width="14" height="9" rx="2" />
+                        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                      </svg>
                     )}
                   </span>
                   <span className={`text-[11px] font-extrabold ${earned ? "text-ink" : "text-ink-soft"}`}>{c.code}</span>
