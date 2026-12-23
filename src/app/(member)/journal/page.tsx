@@ -93,7 +93,12 @@ export default async function JournalPage({
           <p className="mb-3 text-xs text-slate-500">{J.totalsArchivedNote}</p>
         )}
         {totals.length === 0 ? (
-          <p className="card text-sm text-slate-500">{filtered ? J.noActiveFiltered : J.noActive}</p>
+          <div className="card flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-slate-500">{filtered ? J.noActiveFiltered : J.noActive}</p>
+            <Link href="/journal/new" className="btn-aurore">
+              {J.newLine}
+            </Link>
+          </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-3">
             {totals.map((tot) => (
