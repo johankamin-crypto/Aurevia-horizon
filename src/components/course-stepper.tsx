@@ -39,7 +39,7 @@ export function CourseStepper({
               key={name}
               aria-current={step === i ? "step" : undefined}
               className={`rounded-2xl px-3 py-2 text-center text-xs font-extrabold sm:text-sm ${
-                step === i ? "bg-violet text-white shadow-[0_3px_0_var(--color-nuit-2)]" : i < step ? "bg-gold-soft text-gold" : "bg-white text-ink-soft"
+                step === i ? "bg-bleu text-white shadow-[0_3px_0_var(--color-nuit)]" : i < step ? "bg-gold-soft text-gold" : "bg-white text-ink-soft"
               }`}
             >
               {name}

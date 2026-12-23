@@ -54,7 +54,7 @@ export default async function LearnPage() {
             aria-valuemax={courses.length}
             aria-label={fmt(L.coursesCount, { done, total: courses.length })}
           >
-            <div className="h-full rounded-full bg-violet" style={{ width: `${pct}%` }} />
+            <div className="h-full rounded-full bg-bleu" style={{ width: `${pct}%` }} />
           </div>
           <p className="font-display text-2xl font-extrabold leading-tight text-ink sm:text-[1.7rem]">
             {nextThreshold ? fmt(L.toNextLevel, { n: nextThreshold - done, level: levelIndex + 2 }) : L.maxLevel}
@@ -103,12 +103,12 @@ export default async function LearnPage() {
                   href={`/learn/${c.slug}`}
                   title={c.title}
                   className={`flex flex-col items-center gap-1.5 rounded-2xl px-1 py-3 text-center ${
-                    earned ? "bg-white shadow-[0_4px_0_var(--color-violet-soft)]" : "border-2 border-dashed border-violet-soft bg-gold-soft/60"
+                    earned ? "bg-white shadow-[0_4px_0_var(--color-bleu-soft)]" : "border-2 border-dashed border-bleu-soft bg-gold-soft/60"
                   }`}
                 >
                   <span
                     className={`flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-extrabold ${
-                      earned ? "bg-violet text-white" : "bg-white text-ink-soft"
+                      earned ? "bg-bleu text-white" : "bg-white text-ink-soft"
                     }`}
                   >
                     {earned ? (
@@ -166,7 +166,7 @@ export default async function LearnPage() {
                 const p = progress.get(c.code);
                 return (
                   <li key={c.code}>
-                    <Link href={`/learn/${c.slug}`} className="card block h-full hover:border-violet-soft">
+                    <Link href={`/learn/${c.slug}`} className="card block h-full hover:border-bleu-soft">
                       <p className="text-xs font-semibold text-slate-500">
                         {c.code} · {c.minutes} min
                       </p>

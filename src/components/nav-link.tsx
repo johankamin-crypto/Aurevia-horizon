@@ -7,7 +7,7 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Lien de navigation de l'en-tête (écran large) : la rubrique en cours est une pastille violette (aria-current). */
+/** Lien de navigation de l'en-tête (écran large) : la rubrique en cours est une pastille bleue (aria-current). */
 export function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
   const pathname = usePathname() || "/";
   const active = isActive(pathname, href);
@@ -65,7 +65,7 @@ export function TabBar({ label, items }: { label: string; items: Array<{ href: s
   return (
     <nav
       aria-label={label}
-      className="fixed inset-x-0 bottom-0 z-40 grid rounded-t-3xl border-t-2 border-line bg-white px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(46,16,101,0.08)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 grid rounded-t-3xl border-t-2 border-line bg-white px-2 pt-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-6px_24px_rgba(11,24,48,0.08)] md:hidden"
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {items.map((item) => {

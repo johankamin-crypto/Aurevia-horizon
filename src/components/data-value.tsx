@@ -30,5 +30,5 @@ export async function DataValue({ value, state, asOf }: { value?: string | null;
 export async function DemoBadge({ show }: { show: boolean }) {
   if (!show) return null;
   const { t } = await getI18n();
-  return <span className="badge bg-violet-50 text-violet-700">{t.common.data.demo}</span>;
+  return <span className="badge bg-bleu-50 text-bleu-700">{t.common.data.demo}</span>;
 }

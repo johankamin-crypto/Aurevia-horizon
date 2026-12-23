@@ -16,7 +16,7 @@ export function BrandMark({ className = "h-8 w-8" }: { className?: string }) {
 /** Logo complet ; le nom de marque n'est pas traduit. */
 export function BrandLogo({ tone = "light" }: { tone?: "light" | "dark" }) {
   const text = tone === "light" ? "text-white" : "text-ink";
-  const accent = tone === "light" ? "text-aurore" : "text-violet";
+  const accent = tone === "light" ? "text-aurore" : "text-bleu";
   return (
     <span className={`inline-flex items-center gap-2.5 ${text}`}>
       <BrandMark className="h-7 w-7 shrink-0" />
