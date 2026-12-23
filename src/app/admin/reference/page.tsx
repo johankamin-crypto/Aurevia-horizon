@@ -35,7 +35,8 @@ export default async function AdminReferencePage({
     .order("name")
     .range((page - 1) * PAGE, page * PAGE - 1);
   if (filter === "verified") query = query.eq("pea_eligible", true);
-  if (filter === "suggested") query = query.ilike("name", "%PEA%");
+  // Mot « PEA » isolé (pas « European ») et pas encore vérifié
+  if (filter === "suggested") query = query.filter("name", "imatch", "(^|[^a-z])PEA([^a-z]|$)").eq("pea_eligible", false);
   if (q) query = query.or(`name.ilike."*${q}*",isin.ilike."*${q}*"`);
   const { data, count } = await query;
   const rows = (data ?? []) as Array<{ id: string; isin: string | null; name: string; venues: string[]; pea_eligible: boolean; pea_verified_at: string | null }>;
@@ -63,7 +64,7 @@ export default async function AdminReferencePage({
       <nav className="flex flex-wrap gap-2">
         {(
           [
-            ["suggested", "Suggestions (« PEA » dans le nom)"],
+            ["suggested", "Suggestions (mot « PEA » dans le nom, non vérifiés)"],
             ["verified", "Déjà vérifiés"],
             ["all", "Tous"],
           ] as const
