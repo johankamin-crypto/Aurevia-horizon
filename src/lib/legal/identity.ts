@@ -35,7 +35,7 @@ export const HOSTS = {
 } as const;
 
 /** Date de dernière mise à jour des trois documents (AAAA-MM-JJ). */
-export const LEGAL_UPDATED_AT = "2026-12-22";
+export const LEGAL_UPDATED_AT = "2026-12-23";
 
 /** Durée de conservation des journaux techniques (doit rester égale à RETENTION_DAYS du job cleanup). */
 export const TECH_LOG_RETENTION_DAYS = 400;
