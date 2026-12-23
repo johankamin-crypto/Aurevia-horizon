@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth/session";
 import { canUseFeature, upgradePath } from "@/lib/auth/entitlements";
-import { getReferencePage, officialUrl } from "@/lib/reference/queries";
+import { getReferencePage, journalCurrency, officialUrl } from "@/lib/reference/queries";
 import { fmt, INTL_TAG } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 import { formatIsoDate } from "@/lib/domain/dates";
@@ -77,12 +77,12 @@ export default async function ReferenceEtfPage({
         <ul className="grid gap-3 md:grid-cols-2">
           {items.map((it) => {
             const href = officialUrl(it.isin, it.venue_mic, locale);
-            const journalable = it.currency === "EUR" || it.currency === "USD";
+            const journalable = journalCurrency(it.venue_mic, it.currency) !== null;
             return (
               <li key={it.isin} className="card flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-3">
                   <h2 className="min-w-0 break-words font-semibold leading-snug">{it.name}</h2>
-                  <span className="shrink-0 text-sm text-slate-500">{it.currency}</span>
+                  <span className="shrink-0 text-xs text-slate-500" title={R.currency}>{fmt(R.fundCurrency, { c: it.currency })}</span>
                 </div>
                 <p className="text-sm text-slate-500">
                   <span className="font-mono">{it.isin}</span> · {R.venue} {it.venue_mic}

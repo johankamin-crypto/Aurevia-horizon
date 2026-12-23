@@ -76,6 +76,7 @@ declare
   v_ref    public.reference_instruments%rowtype;
   v_id     uuid;
   v_status text;
+  v_currency text;
 begin
   if (select auth.uid()) is null or not public.has_paid_access() then
     raise exception 'AUREVIA_FORBIDDEN' using errcode = '42501';
@@ -88,8 +89,14 @@ begin
     raise exception 'AUREVIA_NOT_FOUND' using errcode = 'P0002';
   end if;
 
-  -- Le journal n'accepte que EUR, USD et XOF
-  if v_ref.currency not in ('EUR', 'USD') then
+  -- FIRDS donne la devise du FONDS, pas celle de cotation. Les ETF cotés sur une place
+  -- Euronext de la zone euro se traitent en euros : la ligne du journal est donc en EUR.
+  -- Ailleurs, seules les devises acceptées par le journal (EUR, USD) sont reprises.
+  v_currency := case
+    when v_ref.venue_mic in ('XPAR', 'XAMS', 'XBRU', 'XLIS', 'XMIL', 'ETLX') then 'EUR'
+    when v_ref.currency in ('EUR', 'USD') then v_ref.currency
+  end;
+  if v_currency is null then
     raise exception 'AUREVIA_CURRENCY_UNSUPPORTED' using errcode = '23514';
   end if;
 
@@ -110,7 +117,7 @@ begin
           'etf_pea',            -- libellé « ETF » ; l'éligibilité PEA reste à false (non fournie par FIRDS)
           'EU',
           false,
-          v_ref.currency,
+          v_currency,
           'active',
           'https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_firds',
           v_ref.data_as_of,

@@ -25,6 +25,15 @@ export interface ReferencePage {
 /** MIC des places Euronext, pour construire le lien vers la page officielle. */
 const EURONEXT_MICS = new Set(["XPAR", "XAMS", "XBRU", "XLIS", "XMSM", "XOSL", "ETLX", "XMIL"]);
 
+/** Places Euronext de la zone euro : cotation en euros, quelle que soit la devise du fonds. */
+const EURO_VENUES = new Set(["XPAR", "XAMS", "XBRU", "XLIS", "XMIL", "ETLX"]);
+
+/** Devise de la ligne de journal (même règle que reference_journal_asset en base), ou null. */
+export function journalCurrency(mic: string, fundCurrency: string): "EUR" | "USD" | null {
+  if (EURO_VENUES.has(mic)) return "EUR";
+  return fundCurrency === "EUR" || fundCurrency === "USD" ? fundCurrency : null;
+}
+
 export function officialUrl(isin: string, mic: string, locale: string): string | null {
   if (!EURONEXT_MICS.has(mic)) return null;
   const lang = locale === "fr" ? "fr" : "en";
