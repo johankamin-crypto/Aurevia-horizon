@@ -18,6 +18,21 @@ export const PHRASES: Record<string, Pair> = {
     en: "If this address is valid, a sign-in link has just been sent to you.",
     es: "Si esta dirección es válida, acabamos de enviarle un enlace de acceso.",
   },
+  "E-mail ou mot de passe incorrect.": { en: "Incorrect email or password.", es: "Correo electrónico o contraseña incorrectos." },
+  "Le mot de passe doit contenir au moins 10 caractères.": {
+    en: "The password must contain at least 10 characters.",
+    es: "La contraseña debe tener al menos 10 caracteres.",
+  },
+  "Les deux mots de passe ne correspondent pas.": { en: "The two passwords do not match.", es: "Las dos contraseñas no coinciden." },
+  "Mot de passe enregistré.": { en: "Password saved.", es: "Contraseña guardada." },
+  "Ce mot de passe est trop faible. Choisissez-en un plus long ou moins courant.": {
+    en: "This password is too weak. Choose a longer or less common one.",
+    es: "Esta contraseña es demasiado débil. Elija una más larga o menos común.",
+  },
+  "Choisissez un mot de passe différent de l'actuel.": {
+    en: "Choose a password different from the current one.",
+    es: "Elija una contraseña distinta de la actual.",
+  },
   "Demande invalide.": { en: "Invalid request.", es: "Solicitud no válida." },
   "Données invalides.": { en: "Invalid data.", es: "Datos no válidos." },
   "Vérifiez le formulaire.": { en: "Please check the form.", es: "Revise el formulario." },

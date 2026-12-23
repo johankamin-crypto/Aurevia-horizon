@@ -1,6 +1,7 @@
 "use server";
 
 import { createHash } from "node:crypto";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { publicEnv } from "@/lib/env.public";
@@ -29,7 +30,9 @@ export async function requestMagicLink(_prev: ActionState, formData: FormData): 
     return { ok: false, message: "Trop de tentatives. Réessayez dans quelques minutes." };
   }
 
-  const next = safeNextPath(parsed.data.next);
+  // Le lien sert à la première connexion et au mot de passe oublié : il mène toujours
+  // au choix du mot de passe, puis à la page demandée.
+  const next = `/account/password?next=${encodeURIComponent(safeNextPath(parsed.data.next))}`;
   const supabase = await createSupabaseServerClient();
   const { error } = await supabase.auth.signInWithOtp({
     email,
@@ -44,4 +47,36 @@ export async function requestMagicLink(_prev: ActionState, formData: FormData): 
   if (error) captureWarning("signInWithOtp a échoué", { status: error.status, code: error.code });
 
   return { ok: true, message: "Si cette adresse est valide, un lien de connexion vient de vous être envoyé." };
+}
+
+const passwordSchema = z.object({
+  email: z.email("Adresse e-mail invalide").max(254),
+  password: z.string().min(1).max(200),
+  next: z.string().optional(),
+});
+
+/** Connexion par e-mail et mot de passe. Message identique quelle que soit la cause (anti-énumération). */
+export async function signInWithPassword(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const parsed = passwordSchema.safeParse({
+    email: formData.get("email"),
+    password: formData.get("password"),
+    next: formData.get("next") ?? undefined,
+  });
+  if (!parsed.success) return { ok: false, message: "E-mail ou mot de passe incorrect." };
+
+  const email = parsed.data.email.trim().toLowerCase();
+  const emailKey = createHash("sha256").update(email).digest("hex").slice(0, 32);
+  const ip = await clientIp();
+  const [byIp, byEmail] = await Promise.all([rateLimit("login", `ip:${ip}`), rateLimit("login", `email:${emailKey}`)]);
+  if (!byIp.allowed || !byEmail.allowed) {
+    return { ok: false, message: "Trop de tentatives. Réessayez dans quelques minutes." };
+  }
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.signInWithPassword({ email, password: parsed.data.password });
+  if (error) {
+    if (error.status && error.status >= 500) captureWarning("signInWithPassword a échoué", { status: error.status, code: error.code });
+    return { ok: false, message: "E-mail ou mot de passe incorrect." };
+  }
+  redirect(safeNextPath(parsed.data.next));
 }

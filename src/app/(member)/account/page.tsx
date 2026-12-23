@@ -24,7 +24,12 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{A.title}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl">{A.title}</h1>
+        <Link href="/account/password" className="btn-secondary">
+          {t.common.login.changeLink}
+        </Link>
+      </div>
 
       {sp.checkout === "success" && (
         <p role="status" className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
