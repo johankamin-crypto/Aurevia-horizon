@@ -102,7 +102,9 @@ test("dictionnaires : libellés d'énumération couvrant toutes les valeurs, acr
   for (const locale of LOCALES) {
     const L = getMessages(locale).labels;
     assert.equal(Object.keys(L.subscriptionStatus).length, 9);
-    assert.equal(L.tier.investor, "Investor");
+    // Offre unique : un seul libellé d'abonnement, traduit dans chaque langue
+    assert.ok(L.tier.investor.trim());
+    assert.equal(L.tier.investor, L.tier.pro);
     assert.match(L.wrapper.pea, /^PEA/);
     assert.match(L.wrapper.brvm_sgi, /SGI.*BRVM/);
     assert.match(getMessages(locale).common.disclaimer.footer1, /1 EUR = 655[.,]957 XOF/);

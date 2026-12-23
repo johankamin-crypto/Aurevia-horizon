@@ -227,8 +227,7 @@ Garde-fou : au démarrage, l'application s'arrête si une variable `NEXT_PUBLIC_
 
 ## 5. Stripe (mode test)
 1. Dashboard Stripe en mode **Test** → **Product catalog** :
-   - produit « Aurevia Horizon Investor » avec 2 prix récurrents (mensuel, annuel) ;
-   - produit « Aurevia Horizon Pro » avec 2 prix récurrents (mensuel, annuel) ;
+   - produit « Aurevia Horizon » avec 2 prix récurrents TTC : 9,99 €/mois et 119,88 €/an (offre unique ; `STRIPE_PRICE_PRO_*` ne sert plus) ;
    - copiez les 4 identifiants `price_…` dans Vercel.
 2. **Developers → Webhooks → Add endpoint** :
    - URL : `https://<domaine-preprod>/api/webhooks/stripe` ;
@@ -296,8 +295,8 @@ Préparez 3 adresses de test : `free@…`, `payant@…` et `admin@…` (l'adress
 - [ ] `/account` → **ES** : `profiles.locale = 'es'`.
 
 ### Scénario 2 — Passage direct au payant
-- [ ] Avec `payant@` (aucun cours terminé) : `/upgrade` → « Investor — mensuel » → Stripe Checkout → carte `4242…`.
-- [ ] Retour sur `/upgrade?checkout=success` ; après quelques secondes, `/account` affiche « Investor · Actif ».
+- [ ] Avec `payant@` (aucun cours terminé) : `/upgrade` → « Mensuel · 9,99 € / mois » → Stripe Checkout → carte `4242…`.
+- [ ] Retour sur `/upgrade?checkout=success` ; après quelques secondes, `/account` affiche « Abonnement · Actif ».
 - [ ] Stripe → Webhooks : réponse `200` pour `checkout.session.completed` et `customer.subscription.created`.
 - [ ] Créez une ligne de journal EUR, une ligne USD et une ligne XOF : 3 totaux distincts apparaissent, jamais additionnés entre eux.
 - [ ] `/overlap` compare 2 ETF de démonstration :

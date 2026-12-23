@@ -19,7 +19,8 @@ import { formToObject, type ActionState } from "@/lib/actions";
 import type { ProfileRow } from "@/lib/db/types";
 
 const checkoutSchema = z.object({
-  tier: z.enum(["investor", "pro"]),
+  // Offre unique : tout autre plan reçu est refusé
+  tier: z.literal("investor").default("investor"),
   interval: z.enum(["monthly", "yearly"]).default("monthly"),
   // Écran d'origine (retour après Stripe) et page à rouvrir ensuite — liste blanche + chemin interne
   origin: z.enum(["account", "upgrade"]).default("account"),

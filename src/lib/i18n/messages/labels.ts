@@ -27,7 +27,7 @@ export const labels = defineMessages({
     liquidity: { low: "Faible", medium: "Moyenne", high: "Élevée" },
     replication: { physical: "Physique", synthetic: "Synthétique" },
     distribution: { accumulating: "Capitalisation", distributing: "Distribution" },
-    tier: { free: "Gratuit", investor: "Investor", pro: "Pro" },
+    tier: { free: "Gratuit", investor: "Abonnement", pro: "Abonnement" },
     level: { beginner: "Débutant", intermediate: "Intermédiaire", advanced: "Avancé" },
     onboardingPath: { full: "Parcours complet", express: "Quiz express", direct: "Accès direct" },
     subscriptionStatus: {
@@ -64,7 +64,7 @@ export const labels = defineMessages({
     liquidity: { low: "Low", medium: "Medium", high: "High" },
     replication: { physical: "Physical", synthetic: "Synthetic" },
     distribution: { accumulating: "Accumulating", distributing: "Distributing" },
-    tier: { free: "Free", investor: "Investor", pro: "Pro" },
+    tier: { free: "Free", investor: "Subscription", pro: "Subscription" },
     level: { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" },
     onboardingPath: { full: "Full course", express: "Express quiz", direct: "Direct access" },
     subscriptionStatus: {
@@ -101,7 +101,7 @@ export const labels = defineMessages({
     liquidity: { low: "Baja", medium: "Media", high: "Alta" },
     replication: { physical: "Física", synthetic: "Sintética" },
     distribution: { accumulating: "Acumulación", distributing: "Distribución" },
-    tier: { free: "Gratuito", investor: "Investor", pro: "Pro" },
+    tier: { free: "Gratuito", investor: "Suscripción", pro: "Suscripción" },
     level: { beginner: "Principiante", intermediate: "Intermedio", advanced: "Avanzado" },
     onboardingPath: { full: "Recorrido completo", express: "Quiz exprés", direct: "Acceso directo" },
     subscriptionStatus: {

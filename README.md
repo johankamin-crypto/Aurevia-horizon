@@ -111,12 +111,12 @@ Contrôles anti-code fantôme : `docs/controle-anti-code-fantome.md` (Brique 1) 
 
 ## Étape 6 — formation gratuite, offre payante, droits
 
-- **Règle unique** (TypeScript `src/lib/auth/entitlements.ts` = SQL `profile_has_paid_access()`) : accès payant si admin, ou Investor/Pro en `active`, `trialing` ou `past_due`. Tout le reste = plan gratuit.
+- **Règle unique** (TypeScript `src/lib/auth/entitlements.ts` = SQL `profile_has_paid_access()`) : accès payant si admin, ou abonné (plan interne `investor`, `pro` conservé pour compatibilité) en `active`, `trialing` ou `past_due`. Tout le reste = plan gratuit.
 - **Gratuit en permanence** : 8 cours, quiz, progression, glossaire, onboarding, catalogue (filtres de base + synthèse), signalements. Aucune garde de plan sur ces routes (vérifié par test).
 - **Payant** : filtres avancés du catalogue, dossier complet (niveau 2), Journal et révisions, overlap, alertes e-mail.
 - **Serveur** : `requireFeature(feature, next)` sur les pages, `checkFeature()` dans les server actions, `requireTier()` pour un plan minimal. Sans droit → `/upgrade?feature=…&next=…` (accessible à tout membre connecté, ne redirige jamais automatiquement : aucune boucle).
 - **Base** (migration `20261217000006_step6_paid_access.sql`, justifiée : un jeton Supabase permet d'appeler l'API sans passer par l'app) : politiques RLS **restrictives** ajoutées (écriture journal/révisions, lecture des dossiers) ; planificateur, événements et `claim_alert_batch(entitled)` filtrés par plan. Lecture et suppression de ses données restent possibles en free.
-- **Passage direct au payant** : `/upgrade` (Investor/Pro, mensuel/annuel, Stripe Checkout) depuis la formation, l'onboarding et `/account`, sans terminer les cours. Prix affichés par Stripe uniquement.
+- **Passage direct au payant** : `/upgrade` (offre unique : 9,99 €/mois ou 119,88 €/an, Stripe Checkout) depuis la formation, l'onboarding et `/account`, sans terminer les cours. Les prix affichés doivent correspondre aux prix Stripe.
 - **Repassage en free** : données conservées, non modifiables, alertes suspendues ; suppression volontaire possible depuis `/upgrade`.
 
 ## Étape 7 — socle multilingue fr / en / es

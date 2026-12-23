@@ -98,7 +98,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
       {
         title: "3. Offres payantes et prix",
         paragraphs: [
-          "Les fonctionnalités avancées sont accessibles par abonnement (formules Investor et Pro, mensuelles ou annuelles). Le contenu de chaque formule et son prix sont présentés sur la page des offres au moment de la commande.",
+          "Les fonctionnalités avancées sont accessibles par un abonnement unique, au choix : 9,99 € par mois, ou 119,88 € par an. Le contenu de l'abonnement et son prix sont présentés sur la page des offres au moment de la commande.",
           `Les prix sont indiqués en euros toutes taxes comprises (TVA française au taux de ${P.vatRate}). Une facture est mise à disposition après chaque paiement.`,
           "L'éditeur peut faire évoluer ses prix ; tout changement est notifié au moins 30 jours avant la prochaine échéance et le membre peut résilier avant son application.",
         ],
@@ -306,7 +306,7 @@ const en: Record<LegalDocId, LegalDoc> = {
       {
         title: "3. Paid plans and prices",
         paragraphs: [
-          "Advanced features are available by subscription (Investor and Pro plans, monthly or yearly). The content and price of each plan are shown on the plans page at the time of ordering.",
+          "Advanced features are available through a single subscription, at your choice: €9.99 per month, or €119.88 per year. The content and price of the subscription are shown on the plans page at the time of ordering.",
           `Prices are stated in euros including all taxes (French VAT at ${P.vatRate}). An invoice is made available after each payment.`,
           "The publisher may change its prices; any change is notified at least 30 days before the next renewal and the member may cancel before it applies.",
         ],
@@ -514,7 +514,7 @@ const es: Record<LegalDocId, LegalDoc> = {
       {
         title: "3. Ofertas de pago y precios",
         paragraphs: [
-          "Las funciones avanzadas están disponibles mediante suscripción (planes Investor y Pro, mensuales o anuales). El contenido y el precio de cada plan se muestran en la página de ofertas en el momento del pedido.",
+          "Las funciones avanzadas están disponibles mediante una suscripción única, a elegir: 9,99 € al mes, o 119,88 € al año. El contenido y el precio de la suscripción se muestran en la página de ofertas en el momento del pedido.",
           `Los precios se indican en euros con todos los impuestos incluidos (IVA francés del ${P.vatRate}). Tras cada pago se pone a disposición una factura.`,
           "El editor puede modificar sus precios; todo cambio se notifica al menos 30 días antes del siguiente vencimiento y el miembro puede cancelar antes de su aplicación.",
         ],

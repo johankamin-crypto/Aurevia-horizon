@@ -180,8 +180,6 @@ export default async function UpgradePage({
             <div className="grid gap-2 sm:grid-cols-2">
               <CheckoutButton tier="investor" interval="monthly" label={U.investorMonthly} primary next={next} />
               <CheckoutButton tier="investor" interval="yearly" label={U.investorYearly} next={next} />
-              <CheckoutButton tier="pro" interval="monthly" label={U.proMonthly} next={next} />
-              <CheckoutButton tier="pro" interval="yearly" label={U.proYearly} next={next} />
             </div>
           )}
           {situation === "paid" && profile.stripe_customer_id && (
