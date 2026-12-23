@@ -171,6 +171,11 @@ export default async function UpgradePage({
             ))}
           </ul>
           <p className="text-xs text-slate-500">{U.paidNote}</p>
+          {!hasAccess && billing && (
+            <p role="alert" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              {billing}
+            </p>
+          )}
           {!hasAccess && (
             <div className="grid gap-2 sm:grid-cols-2">
               <CheckoutButton tier="investor" interval="monthly" label={U.investorMonthly} primary next={next} />
