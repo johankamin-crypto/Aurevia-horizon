@@ -34,6 +34,7 @@ export async function getOverlapEtfOptions(): Promise<EtfOption[]> {
       .select("id, name, ticker, isin, pea_eligible, is_demo, asset_details(top_holdings_as_of, top_holdings_json)")
       .eq("published_status", "published")
       .eq("asset_class", "etf_pea")
+      .eq("origin", "editorial")
       .order("name")
       .limit(500);
     if (error) throw new Error(error.message);

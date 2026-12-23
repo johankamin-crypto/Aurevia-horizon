@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { getPublishedAsset } from "@/lib/assets/queries";
 import { requireUser } from "@/lib/auth/session";
@@ -54,6 +54,8 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
   const canOverlap = canUseFeature(profile, "overlap");
   const asset = await getPublishedAsset(id, canDossier ? "full" : "summary");
   if (!asset) notFound(); // inexistante, brouillon, en relecture ou archivée
+  // Ligne minimale du référentiel (aucun dossier rédigé) : on renvoie vers le référentiel
+  if (asset.origin === "reference") redirect(`/assets/etf?q=${encodeURIComponent(asset.isin ?? asset.name)}`);
 
   const d = asset.asset_details;
   const risks = readRisks(d?.risks_json);

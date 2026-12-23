@@ -11,8 +11,9 @@ import { account } from "./account.ts";
 import { journal } from "./journal.ts";
 import { assets } from "./assets.ts";
 import { learn } from "./learn.ts";
+import { reference } from "./reference.ts";
 
-const NAMESPACES = { common, labels, learn, account, journal, assets } as const;
+const NAMESPACES = { common, labels, learn, account, journal, assets, reference } as const;
 
 type Namespaces = typeof NAMESPACES;
 export type Messages = { [K in keyof Namespaces]: Namespaces[K]["fr"] };

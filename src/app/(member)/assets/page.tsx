@@ -73,6 +73,14 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
         <p className="text-sm text-ink-soft">{C.intro}</p>
       </div>
 
+      <Link href="/assets/etf" className="card flex items-center justify-between gap-3 text-ink">
+        <span className="flex flex-col gap-1">
+          <span className="font-semibold">{t.reference.catalogLink}</span>
+          <span className="text-sm text-ink-soft">{t.reference.catalogLinkHint}</span>
+        </span>
+        <span aria-hidden="true" className="text-xl text-gold">→</span>
+      </Link>
+
       <form method="get" action="/assets" className="card grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {canAdvanced && (
           <div className="sm:col-span-3 lg:col-span-4">

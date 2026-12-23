@@ -27,6 +27,7 @@ export default async function AdminAssetsPage({ searchParams }: { searchParams: 
   let query = supabase
     .from("assets")
     .select("id, name, isin, ticker, asset_class, market, published_status, is_demo, updated_at, created_at")
+    .eq("origin", "editorial")
     .order("created_at", { ascending: false })
     .order("id", { ascending: false })
     .limit(PAGE + 1);

@@ -84,6 +84,8 @@ export interface AssetCardRow {
   data_as_of: string | null;
   is_demo: boolean;
   analysis_horizons: Horizon[];
+  /** editorial : fiche rédigée ; reference : ligne minimale issue du référentiel ESMA */
+  origin?: "editorial" | "reference";
 }
 
 export interface AssetRow extends AssetCardRow {

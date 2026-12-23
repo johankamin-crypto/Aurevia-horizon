@@ -9,7 +9,7 @@ export const CATALOG_PAGE_SIZE = 24;
 const TTL_SECONDS = 300;
 
 const CARD_COLUMNS =
-  "id, isin, ticker, name, asset_class, market, pea_eligible, currency, lifecycle_status, liquidity_tier, data_as_of, is_demo, analysis_horizons";
+  "id, isin, ticker, name, asset_class, market, pea_eligible, currency, lifecycle_status, liquidity_tier, data_as_of, is_demo, analysis_horizons, origin";
 
 export interface CatalogPage {
   items: AssetCardRow[];
@@ -35,6 +35,8 @@ export async function getCatalogPage(f: CatalogFilters): Promise<CatalogPage> {
       .from("assets")
       .select(columns, { count: "exact" })
       .eq("published_status", "published")
+      // Fiches rédigées uniquement : les lignes minimales du référentiel ont leur propre page
+      .eq("origin", "editorial")
       .order("name")
       .order("id")
       .range(from, from + CATALOG_PAGE_SIZE - 1);

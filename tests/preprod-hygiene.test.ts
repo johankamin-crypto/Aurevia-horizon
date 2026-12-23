@@ -69,7 +69,7 @@ test("arborescence : aucun fichier sensible ni secret en dur avant le premier pu
   }
 });
 
-test("migrations : 7 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
+test("migrations : 8 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
   const migrations = readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql")).sort();
   assert.deepEqual(migrations, [
     "20261217000001_brique1_init.sql",
@@ -79,6 +79,7 @@ test("migrations : 7 fichiers, numérotés sans trou, dans l'ordre attendu", () 
     "20261217000005_brique5_overlap.sql",
     "20261217000006_step6_paid_access.sql",
     "20261217000007_step7_i18n.sql",
+    "20261223000008_reference_instruments.sql",
   ]);
   const seed = readFileSync("supabase/seed.sql", "utf8");
   assert.doesNotMatch(seed, /auth\.users/, "le seed ne crée aucun compte");
@@ -102,4 +103,15 @@ test("vercel.json : déployable sur l'offre Hobby (aucune tâche planifiée plus
   // Les 5 tâches restent documentées pour le planificateur externe
   const doc = readFileSync("docs/planificateur-externe.md", "utf8");
   for (const job of ["alerts-dispatch", "alerts-plan", "stripe-reconcile", "market-sync", "cleanup"]) assert.match(doc, new RegExp(`/api/cron/${job}`));
+});
+
+test("migration 008 : référentiel en lecture seule pour les membres, ajout au journal réservé au payant", () => {
+  const sql = readFileSync("supabase/migrations/20261223000008_reference_instruments.sql", "utf8");
+  assert.match(sql, /alter table public\.reference_instruments enable row level security/);
+  assert.match(sql, /create policy reference_instruments_read\s+on public\.reference_instruments for select/);
+  assert.doesNotMatch(sql, /for (insert|update|delete|all)/i, "aucune politique d'écriture pour les membres");
+  assert.match(sql, /not public\.has_paid_access\(\)/);
+  assert.match(sql, /revoke all on function public\.reference_journal_asset\(text\) from public, anon/);
+  // Jamais de recréation ni de modification des politiques existantes
+  assert.doesNotMatch(sql, /drop policy|alter policy/i);
 });
