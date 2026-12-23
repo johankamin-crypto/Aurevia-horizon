@@ -28,12 +28,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang={locale} translate="no" className="notranslate">
-      <body className="flex min-h-screen flex-col overflow-x-clip font-sans antialiased">
+      <body className={`flex min-h-screen flex-col overflow-x-clip font-sans antialiased ${profile ? "has-tabbar" : ""}`}>
         <I18nProvider locale={locale} messages={t}>
-          <DisclaimerBanner />
           <header className="sticky top-0 z-30 border-b-2 border-line bg-white/95 backdrop-blur">
-            <div className="mx-auto flex max-w-6xl items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
-              <Link href={profile ? "/learn" : "/"} className="rounded-md" aria-label="Aurévia Horizon">
+            <div className="mx-auto flex max-w-6xl items-center gap-x-3 px-3 py-3 sm:gap-x-6 sm:px-6">
+              <Link href={profile ? "/learn" : "/"} className="shrink-0 rounded-md" aria-label="Aurévia Horizon">
                 <BrandLogo tone="dark" />
               </Link>
               {profile && (
@@ -45,12 +44,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <NavLink href="/glossaire">{t.common.nav.glossary}</NavLink>
                 </nav>
               )}
-              <div className="ml-auto flex items-center gap-2 text-sm sm:gap-3">
+              <div className="ml-auto flex min-w-0 items-center gap-1 text-sm sm:gap-3">
                 <LocaleSwitcher />
                 {profile ? (
                   <>
                     {profile.role === "admin" && (
-                      <Link href="/admin" className="rounded-full bg-action/10 px-3 py-1.5 text-xs font-extrabold text-action-dark hover:bg-action/20">
+                      <Link href="/admin" className="shrink-0 rounded-full bg-action/10 px-2.5 py-1.5 text-xs font-extrabold text-action-dark hover:bg-action/20">
                         {t.common.nav.admin}
                       </Link>
                     )}
@@ -58,8 +57,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                       {t.common.nav.account}
                     </Link>
                     <form action="/auth/signout" method="post">
-                      <button type="submit" className="rounded-full px-2 py-2 text-xs font-bold text-ink-soft hover:bg-paper hover:text-ink sm:px-3 sm:text-sm">
-                        {t.common.nav.signOut}
+                      <button
+                        type="submit"
+                        aria-label={t.common.nav.signOut}
+                        title={t.common.nav.signOut}
+                        className="flex h-11 min-w-11 items-center justify-center rounded-full font-bold text-ink-soft hover:bg-paper hover:text-ink sm:px-3"
+                      >
+                        <svg className="sm:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+                          <path d="M10 17l-5-5 5-5M5 12h11" />
+                        </svg>
+                        <span className="hidden sm:inline">{t.common.nav.signOut}</span>
                       </button>
                     </form>
                   </>
@@ -76,7 +84,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
             </div>
           </header>
-          <main className={`mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10 ${profile ? "has-tabbar" : ""}`}>{children}</main>
+          <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">{children}</main>
           {profile && (
             <TabBar
               label={t.common.nav.main}
@@ -89,6 +97,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               ]}
             />
           )}
+          {/* Rappel permanent, placé tout en bas de chaque page, juste au-dessus du pied de page */}
+          <DisclaimerBanner />
           <DisclaimerFooter />
         </I18nProvider>
       </body>

@@ -7,7 +7,7 @@ import { LEGAL_ROUTES } from "@/lib/legal/documents";
 export async function DisclaimerBanner() {
   const { t } = await getI18n();
   return (
-    <div role="note" className="bg-nuit px-4 py-2 text-center text-[11.5px] leading-snug text-white/80">
+    <div role="note" className="mt-16 bg-nuit px-4 py-4 text-center text-xs leading-relaxed text-white/80">
       <strong className="font-semibold text-aurore">{t.common.disclaimer.bannerStrong}</strong> {t.common.disclaimer.banner}
     </div>
   );
@@ -16,7 +16,7 @@ export async function DisclaimerBanner() {
 export async function DisclaimerFooter() {
   const { t } = await getI18n();
   return (
-    <footer className="mt-20 bg-nuit text-white/60">
+    <footer className="bg-nuit text-white/60">
       <div className="horizon-line" />
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-xs leading-relaxed sm:px-6 md:grid-cols-[auto_1fr]">
         <div className="space-y-3">
