@@ -1,4 +1,4 @@
-# Modèles d'e-mail Supabase Auth — Aurévia Horizon
+# Modèles d'e-mail Supabase Auth — Aurevia Horizon
 
 Fichier : `supabase-auth-magic-link.html` (fr / en / es selon `{{ .Data.locale }}`, français par défaut).
 

@@ -1,4 +1,4 @@
-# Aurévia Horizon — Briques 1 à 5, étape 6 (offre payante, droits) et étape 7 (socle multilingue fr / en / es)
+# Aurevia Horizon — Briques 1 à 5, étape 6 (offre payante, droits) et étape 7 (socle multilingue fr / en / es)
 
 Application **unique** Next.js 16 (App Router) + TypeScript + Tailwind CSS 4 + Supabase/PostgreSQL.
 Espace membre et administration interne dans la même app, rôles vérifiés **côté serveur et en base (RLS)**.

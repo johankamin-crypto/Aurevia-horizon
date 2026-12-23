@@ -13,7 +13,7 @@ export const EMAIL_TEXT = defineMessages({
     unsubscribe: "Ne plus recevoir ces e-mails",
     preferences: "Mes préférences",
     welcome: {
-      title: "Bienvenue sur Aurévia Horizon",
+      title: "Bienvenue sur Aurevia Horizon",
       fullIntro: "Vous avez choisi le parcours complet : 8 cours courts (fondations, États-Unis, Europe et PEA, BRVM), chacun suivi d'un quiz de 3 questions.",
       fullCta: "Ouvrir le premier cours",
       expressIntro: "Vous avez choisi le quiz express : 4 questions pour situer votre compréhension. Aucun résultat ne ferme l'accès à une partie de l'application.",
@@ -70,7 +70,7 @@ export const EMAIL_TEXT = defineMessages({
     unsubscribe: "Stop receiving these emails",
     preferences: "My preferences",
     welcome: {
-      title: "Welcome to Aurévia Horizon",
+      title: "Welcome to Aurevia Horizon",
       fullIntro: "You chose the full course: 8 short courses (foundations, United States, Europe and the PEA, BRVM), each followed by a 3-question quiz.",
       fullCta: "Open the first course",
       expressIntro: "You chose the express quiz: 4 questions to see where you stand. No result closes access to any part of the application.",
@@ -127,7 +127,7 @@ export const EMAIL_TEXT = defineMessages({
     unsubscribe: "Dejar de recibir estos correos",
     preferences: "Mis preferencias",
     welcome: {
-      title: "Bienvenido/a a Aurévia Horizon",
+      title: "Bienvenido/a a Aurevia Horizon",
       fullIntro: "Ha elegido el recorrido completo: 8 cursos breves (fundamentos, Estados Unidos, Europa y PEA, BRVM), cada uno seguido de un quiz de 3 preguntas.",
       fullCta: "Abrir el primer curso",
       expressIntro: "Ha elegido el quiz exprés: 4 preguntas para situar su comprensión. Ningún resultado cierra el acceso a una parte de la aplicación.",

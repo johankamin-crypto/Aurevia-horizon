@@ -1,5 +1,5 @@
 -- =============================================================================
--- Aurévia Horizon — Étape 7 — Socle multilingue fr / en / es
+-- Aurevia Horizon — Étape 7 — Socle multilingue fr / en / es
 --
 -- POURQUOI CETTE MIGRATION EST NÉCESSAIRE
 -- 1. La langue doit être connue SANS navigateur : les e-mails (récapitulatif

@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 /*
- * Identité Aurévia Horizon — piste « ludique » (décembre 2026).
- * Bleu brume pour le fond, bleu nuit (l'âme d'Aurévia) pour les surfaces sombres,
+ * Identité Aurevia Horizon — piste « ludique » (décembre 2026).
+ * Bleu brume pour le fond, bleu nuit (l'âme d'Aurevia) pour les surfaces sombres,
  * orange vif pour l'action principale, cartes arrondies à ombre franche.
  * Les noms de jetons historiques (nuit, ink, gold, aurore, paper…) sont conservés :
  * toutes les pages en héritent sans changer leur code.
  */
 @theme {
-  --color-nuit: #0b1830; /* bleu nuit : l'âme d'Aurévia — héros, pied de page, surfaces sombres */
+  --color-nuit: #0b1830; /* bleu nuit : l'âme d'Aurevia — héros, pied de page, surfaces sombres */
   --color-nuit-2: #142a4f; /* bleu nuit éclairé : ombres des boutons, survol */
   --color-ink: #0b1830; /* texte principal = bleu nuit */
   --color-ink-soft: #46546b; /* ardoise : texte secondaire (contraste AA) */
@@ -19,7 +19,7 @@
   --color-line: #dbe3f0; /* filets et bordures */
   --color-action: #ea580c; /* orange vif : action principale */
   --color-action-dark: #c2410c;
-  --color-bleu: #1a3768; /* bleu Aurévia : boutons, progression */
+  --color-bleu: #1a3768; /* bleu Aurevia : boutons, progression */
   --color-bleu-soft: #d3dff2;
 
   --font-sans: "Nunito Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -80,7 +80,7 @@
   @apply mb-1.5 block text-sm font-bold text-ink;
 }
 
-/* Bouton principal : bleu Aurévia, ombre franche « appuyable » */
+/* Bouton principal : bleu Aurevia, ombre franche « appuyable » */
 .btn {
   @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-bleu px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_4px_0_var(--color-nuit)] transition-[transform,box-shadow,background-color] hover:bg-gold active:translate-y-[3px] active:shadow-[0_1px_0_var(--color-nuit)] disabled:cursor-not-allowed disabled:opacity-60;
 }

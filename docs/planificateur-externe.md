@@ -14,11 +14,11 @@ Chaque tâche utilise :
 
 | Tâche cron-job.org | Chemin | Fréquence (UTC) | Rôle |
 |---|---|---|---|
-| Aurévia · envoi alertes | `/api/cron/alerts-dispatch` | toutes les 5 min (`*/5 * * * *`) | envoie les alertes en file, débit limité |
-| Aurévia · planification alertes | `/api/cron/alerts-plan` | chaque heure à :41 (`41 * * * *`) | récapitulatifs mensuels (fenêtre J-48 h à J-24 h, fuseau du membre) et briefs quotidiens |
-| Aurévia · réconciliation Stripe | `/api/cron/stripe-reconcile` | chaque heure à :07 (`7 * * * *`) | rattrape un webhook Stripe perdu |
-| Aurévia · synchro marché | `/api/cron/market-sync` | toutes les 6 h à :23 (`23 */6 * * *`) | fournisseur `none` aujourd'hui : aucun appel externe |
-| Aurévia · nettoyage | `/api/cron/cleanup` | chaque jour à 03:17 (`17 3 * * *`) | purge des données expirées |
+| Aurevia · envoi alertes | `/api/cron/alerts-dispatch` | toutes les 5 min (`*/5 * * * *`) | envoie les alertes en file, débit limité |
+| Aurevia · planification alertes | `/api/cron/alerts-plan` | chaque heure à :41 (`41 * * * *`) | récapitulatifs mensuels (fenêtre J-48 h à J-24 h, fuseau du membre) et briefs quotidiens |
+| Aurevia · réconciliation Stripe | `/api/cron/stripe-reconcile` | chaque heure à :07 (`7 * * * *`) | rattrape un webhook Stripe perdu |
+| Aurevia · synchro marché | `/api/cron/market-sync` | toutes les 6 h à :23 (`23 */6 * * *`) | fournisseur `none` aujourd'hui : aucun appel externe |
+| Aurevia · nettoyage | `/api/cron/cleanup` | chaque jour à 03:17 (`17 3 * * *`) | purge des données expirées |
 
 Gardez exactement ces fréquences : la fenêtre du récapitulatif mensuel et l'anti-doublon sont calculés pour elles.
 

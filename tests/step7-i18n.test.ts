@@ -276,7 +276,7 @@ test("e-mails : totaux par devise jamais additionnés, dans les 3 langues", () =
 test("e-mails : langue absente ou inconnue => repli propre en français", () => {
   for (const bad of [undefined, null, "", "de", "EN"]) {
     const m = renderWelcome("full", ctx(bad as string | undefined));
-    assert.equal(m.subject, "Bienvenue sur Aurévia Horizon");
+    assert.equal(m.subject, "Bienvenue sur Aurevia Horizon");
     assert.match(m.html, /<html lang="fr">/);
   }
 });
@@ -379,8 +379,8 @@ test("interface membre : aucun texte français codé en dur dans les pages et co
   // Nœud texte JSX contenant un mot accentué français typique
   const frText = />\s*([^<>{}]*\b(?:é|è|à|ù|ç|ê)[^<>{}]*)\s*</;
   for (const f of files) {
-    // Le nom de marque « Aurévia » n'est pas traduit
-    const src = readFileSync(f, "utf8").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/Aurévia/g, "");
+    // Le nom de marque « Aurevia » n'est pas traduit
+    const src = readFileSync(f, "utf8").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").replace(/Aurevia/g, "");
     const m = frText.exec(src);
     assert.equal(m, null, `${f} : texte en dur « ${m?.[1]?.trim()} »`);
   }

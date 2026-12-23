@@ -14,7 +14,7 @@ import { getI18n } from "@/lib/i18n/server";
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
   return {
-    title: { default: "Aurévia Horizon", template: "%s · Aurévia Horizon" },
+    title: { default: "Aurevia Horizon", template: "%s · Aurevia Horizon" },
     description: t.common.meta.description,
     robots: { index: false, follow: false },
     // L'interface existe déjà en fr/en/es : la traduction automatique du navigateur
@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <I18nProvider locale={locale} messages={t}>
           <header className="sticky top-0 z-30 border-b-2 border-line bg-white/95 backdrop-blur">
             <div className="mx-auto flex max-w-6xl items-center gap-x-3 px-3 py-3 sm:gap-x-6 sm:px-6">
-              <Link href={profile ? "/learn" : "/"} className="shrink-0 rounded-md" aria-label="Aurévia Horizon">
+              <Link href={profile ? "/learn" : "/"} className="shrink-0 rounded-md" aria-label="Aurevia Horizon">
                 <BrandLogo tone="dark" />
               </Link>
               {profile && (

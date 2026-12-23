@@ -1,4 +1,4 @@
-# Aurévia Horizon — déploiement de préproduction
+# Aurevia Horizon — déploiement de préproduction
 
 Guide pas à pas pour publier le code de l'étape 7 sur un dépôt GitHub privé, le brancher à un projet Supabase de préproduction et le déployer sur Vercel avec Stripe (mode test), Resend et Upstash. Il se termine par 6 smoke-tests à faire avec de vrais comptes.
 
@@ -160,17 +160,17 @@ Sujet : `Votre lien de connexion · Your sign-in link · Su enlace de acceso`
 
 ```html
 {{ if eq .Data.locale "en" }}
-  <h2>Sign in to Aurévia Horizon</h2>
+  <h2>Sign in to Aurevia Horizon</h2>
   <p>Click the link below to sign in. It can be used only once and expires shortly.</p>
   <p><a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email">Sign in</a></p>
   <p>If you did not request this email, you can ignore it.</p>
 {{ else if eq .Data.locale "es" }}
-  <h2>Inicie sesión en Aurévia Horizon</h2>
+  <h2>Inicie sesión en Aurevia Horizon</h2>
   <p>Haga clic en el enlace para iniciar sesión. Solo puede usarse una vez y caduca en poco tiempo.</p>
   <p><a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email">Iniciar sesión</a></p>
   <p>Si no ha solicitado este correo, puede ignorarlo.</p>
 {{ else }}
-  <h2>Connexion à Aurévia Horizon</h2>
+  <h2>Connexion à Aurevia Horizon</h2>
   <p>Cliquez sur le lien ci-dessous pour vous connecter. Il n'est utilisable qu'une fois et expire rapidement.</p>
   <p><a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email">Me connecter</a></p>
   <p>Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.</p>
@@ -199,7 +199,7 @@ Limite connue : `.Data.locale` vient des métadonnées d'**inscription**. Pour u
 | Variable | Valeur | Secret |
 |---|---|---|
 | `NEXT_PUBLIC_APP_URL` | `https://<domaine-preprod>` (sans `/` final) | non |
-| `NEXT_PUBLIC_APP_NAME` | `Aurévia Horizon` | non |
+| `NEXT_PUBLIC_APP_NAME` | `Aurevia Horizon` | non |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Settings → API → Project URL | non |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | clé `anon` ou `sb_publishable_…` | non (protégée par la RLS) |
 | `SUPABASE_SERVICE_ROLE_KEY` | clé `service_role` ou `sb_secret_…` | **oui** — jamais côté client |
@@ -209,7 +209,7 @@ Limite connue : `.Data.locale` vient des métadonnées d'**inscription**. Pour u
 | `STRIPE_PRICE_PRO_MONTHLY` / `_YEARLY` | `price_…` | non |
 | `EMAIL_PROVIDER` | `resend` | non |
 | `RESEND_API_KEY` | `re_…` (droit « Sending access » suffit) | **oui** |
-| `EMAIL_FROM` | `Aurévia Horizon <alertes@mail.votre-domaine.fr>` | non |
+| `EMAIL_FROM` | `Aurevia Horizon <alertes@mail.votre-domaine.fr>` | non |
 | `EMAIL_WEBHOOK_SECRET` | `whsec_…` du webhook Resend (§6) | **oui** |
 | `EMAIL_UNSUBSCRIBE_SECRET` | `openssl rand -base64 48` | **oui** |
 | `ALERTS_BATCH_SIZE` | `50` | non |
@@ -227,8 +227,8 @@ Garde-fou : au démarrage, l'application s'arrête si une variable `NEXT_PUBLIC_
 
 ## 5. Stripe (mode test)
 1. Dashboard Stripe en mode **Test** → **Product catalog** :
-   - produit « Aurévia Horizon Investor » avec 2 prix récurrents (mensuel, annuel) ;
-   - produit « Aurévia Horizon Pro » avec 2 prix récurrents (mensuel, annuel) ;
+   - produit « Aurevia Horizon Investor » avec 2 prix récurrents (mensuel, annuel) ;
+   - produit « Aurevia Horizon Pro » avec 2 prix récurrents (mensuel, annuel) ;
    - copiez les 4 identifiants `price_…` dans Vercel.
 2. **Developers → Webhooks → Add endpoint** :
    - URL : `https://<domaine-preprod>/api/webhooks/stripe` ;

@@ -1,5 +1,5 @@
 -- =============================================================================
--- Aurévia Horizon — Brique 5 — Overlap ETF, filtres avancés, traçabilité
+-- Aurevia Horizon — Brique 5 — Overlap ETF, filtres avancés, traçabilité
 -- Aucune nouvelle table, aucune politique RLS modifiée.
 -- =============================================================================
 

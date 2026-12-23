@@ -1,5 +1,5 @@
 /**
- * Les 8 cours d'Aurévia Horizon — contenu pédagogique statique et versionné.
+ * Les 8 cours d'Aurevia Horizon — contenu pédagogique statique et versionné.
  *
  * ⚠ Ce fichier contient les BONNES RÉPONSES des quiz. Il ne doit être importé
  * que par du code serveur (voir catalog.ts, protégé par `server-only`).

@@ -100,7 +100,7 @@ export const learn = defineMessages({
       directTitle: "Accès direct",
       directText: "Le catalogue et votre journal tout de suite. Les cours et le glossaire restent disponibles à tout moment.",
       directCta: "Accéder directement",
-      footer: "Aurévia Horizon est un outil d'information et d'éducation financière. Aucun parcours ne constitue un conseil en investissement personnalisé.",
+      footer: "Aurevia Horizon est un outil d'information et d'éducation financière. Aucun parcours ne constitue un conseil en investissement personnalisé.",
     },
     glossary: {
       title: "Glossaire",
@@ -207,7 +207,7 @@ export const learn = defineMessages({
       directTitle: "Direct access",
       directText: "The catalogue and your journal straight away. The courses and the glossary remain available at any time.",
       directCta: "Go straight in",
-      footer: "Aurévia Horizon is a tool for information and financial education. No learning path constitutes personalised investment advice.",
+      footer: "Aurevia Horizon is a tool for information and financial education. No learning path constitutes personalised investment advice.",
     },
     glossary: {
       title: "Glossary",
@@ -314,7 +314,7 @@ export const learn = defineMessages({
       directTitle: "Acceso directo",
       directText: "El catálogo y su diario de inmediato. Los cursos y el glosario siguen disponibles en cualquier momento.",
       directCta: "Acceder directamente",
-      footer: "Aurévia Horizon es una herramienta de información y de educación financiera. Ningún recorrido constituye asesoramiento de inversión personalizado.",
+      footer: "Aurevia Horizon es una herramienta de información y de educación financiera. Ningún recorrido constituye asesoramiento de inversión personalizado.",
     },
     glossary: {
       title: "Glosario",

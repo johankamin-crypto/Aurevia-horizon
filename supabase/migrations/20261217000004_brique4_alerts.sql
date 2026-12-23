@@ -1,5 +1,5 @@
 -- =============================================================================
--- Aurévia Horizon — Brique 4 — Moteur d'alertes par lots, rituel mensuel, e-mails
+-- Aurevia Horizon — Brique 4 — Moteur d'alertes par lots, rituel mensuel, e-mails
 -- Aucune nouvelle table : alerts_log devient la file d'attente (statuts, tentatives,
 -- verrous), profiles porte les préférences et exclusions e-mail.
 --

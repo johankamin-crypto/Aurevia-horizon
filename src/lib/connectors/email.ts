@@ -145,7 +145,7 @@ export async function isSuppressed(email: string): Promise<boolean> {
 
 export async function sendEmail(message: EmailMessage): Promise<EmailSendResult> {
   if (await isSuppressed(message.to)) return { status: "suppressed" };
-  const from = optionalServerEnv("EMAIL_FROM") ?? "Aurévia Horizon <no-reply@example.com>";
+  const from = optionalServerEnv("EMAIL_FROM") ?? "Aurevia Horizon <no-reply@example.com>";
   try {
     const result = await getProvider().send(message, from);
     if (result.status === "failed") captureWarning("Échec d'envoi d'e-mail", { category: message.category, error: result.error });

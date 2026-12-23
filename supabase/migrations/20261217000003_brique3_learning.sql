@@ -1,5 +1,5 @@
 -- =============================================================================
--- Aurévia Horizon — Brique 3 — Onboarding souple, cours, quiz, progression
+-- Aurevia Horizon — Brique 3 — Onboarding souple, cours, quiz, progression
 -- Aucune nouvelle table : colonnes ajoutées à `profiles` et `learning_progress`.
 --
 -- Séparation stricte :

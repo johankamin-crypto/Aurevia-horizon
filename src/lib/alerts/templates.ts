@@ -73,7 +73,7 @@ function layout(ctx: EmailContext, title: string, bodyHtml: string, bodyText: st
     : `<a href="${esc(ctx.appUrl)}/account" style="color:#64748b">${esc(T.preferences)}</a>`;
   const html = `<!doctype html><html lang="${locale}"><body style="margin:0;background:#fbfaf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f1b2d">
 <div style="max-width:600px;margin:0 auto;padding:24px">
-<p style="font-weight:600;font-size:18px;margin:0 0 16px">Aurévia <span style="color:#b8893b">Horizon</span></p>
+<p style="font-weight:600;font-size:18px;margin:0 0 16px">Aurevia <span style="color:#b8893b">Horizon</span></p>
 <h1 style="font-size:20px;margin:0 0 16px">${esc(title)}</h1>
 ${bodyHtml}
 <p style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px;margin-top:24px">${esc(DISCLAIMERS[locale])}</p>

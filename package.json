@@ -2,7 +2,7 @@
   "name": "aurevia-horizon",
   "version": "0.1.0",
   "private": true,
-  "description": "Aurévia Horizon — outil informatif, analytique et d'éducation financière (Brique 1)",
+  "description": "Aurevia Horizon — outil informatif, analytique et d'éducation financière (Brique 1)",
   "engines": {
     "node": ">=20.9.0"
   },

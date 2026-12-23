@@ -1,5 +1,5 @@
 -- =============================================================================
--- Aurévia Horizon — Brique 1 — Schéma initial
+-- Aurevia Horizon — Brique 1 — Schéma initial
 -- 10 tables + contraintes + index + RLS + append-only + fonctions serveur
 -- Cible : Supabase (PostgreSQL 15+). Testé sur PostgreSQL 16.
 --

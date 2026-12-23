@@ -1,5 +1,5 @@
 -- =============================================================================
--- Aurévia Horizon — Données de DÉMONSTRATION (is_demo = true)
+-- Aurevia Horizon — Données de DÉMONSTRATION (is_demo = true)
 -- Toutes les valeurs ci-dessous sont FICTIVES : noms « [DÉMO] », aucun ISIN réel,
 -- sociétés inventées, source https://example.com (domaine réservé à la documentation).
 -- Elles servent uniquement à faire fonctionner l'interface. Ne jamais exécuter en production.

@@ -1,5 +1,5 @@
 -- =============================================================================
--- Aurévia Horizon — Brique 2 — Catalogue, fiches 2 niveaux, workflow éditorial
+-- Aurevia Horizon — Brique 2 — Catalogue, fiches 2 niveaux, workflow éditorial
 -- Les 10 tables et leurs politiques RLS sont conservées ; cette migration :
 --   * aligne les vocabulaires (statut de cotation, liquidité, statuts de signalement) ;
 --   * ajoute les colonnes nécessaires aux fiches (horizons d'analyse, cours, top positions) ;

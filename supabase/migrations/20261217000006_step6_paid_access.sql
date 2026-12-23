@@ -1,5 +1,5 @@
 -- =============================================================================
--- Aurévia Horizon — Étape 6 — Formation gratuite permanente, offre payante, droits
+-- Aurevia Horizon — Étape 6 — Formation gratuite permanente, offre payante, droits
 --
 -- POURQUOI CETTE MIGRATION EST NÉCESSAIRE
 -- Les briques précédentes vérifiaient le plan uniquement dans l'application.

@@ -1,6 +1,6 @@
 /**
- * Identité visuelle : le « A » blanc traversé d'une courbe d'or (emblème Aurévia),
- * et le soleil levant gravé sur la ligne d'horizon (signature d'Aurévia Horizon).
+ * Identité visuelle : le « A » blanc traversé d'une courbe d'or (emblème Aurevia),
+ * et le soleil levant gravé sur la ligne d'horizon (signature d'Aurevia Horizon).
  * Composants purement décoratifs : aria-hidden, sans texte traduit.
  */
 
@@ -21,7 +21,7 @@ export function BrandLogo({ tone = "light" }: { tone?: "light" | "dark" }) {
     <span className={`inline-flex items-center gap-2.5 ${text}`}>
       <BrandMark className="h-7 w-7 shrink-0" />
       <span className="font-display font-extrabold leading-none tracking-tight">
-        <span className="block text-[1.15rem] sm:inline sm:text-[1.35rem]">Aurévia</span>{" "}
+        <span className="block text-[1.15rem] sm:inline sm:text-[1.35rem]">Aurevia</span>{" "}
         <span className={`block text-[0.98rem] sm:inline sm:text-[1.35rem] ${accent}`}>Horizon</span>
       </span>
     </span>

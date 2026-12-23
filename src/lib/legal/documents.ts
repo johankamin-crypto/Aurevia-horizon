@@ -37,7 +37,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
       {
         title: "Éditeur du service",
         paragraphs: [
-          `Aurévia Horizon est édité par ${P.name}, ${P.status.fr}.`,
+          `Aurevia Horizon est édité par ${P.name}, ${P.status.fr}.`,
           `Siège : ${P.address}.`,
           `SIREN : ${P.siren} — SIRET : ${P.siret} — immatriculé au ${P.register} — code APE ${P.apeCode}.`,
           `N° de TVA intracommunautaire : ${P.vatNumber}.`,
@@ -55,7 +55,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
       {
         title: "Nature du service",
         paragraphs: [
-          "Aurévia Horizon est un outil d'information, de suivi déclaratif et d'éducation financière.",
+          "Aurevia Horizon est un outil d'information, de suivi déclaratif et d'éducation financière.",
           "L'éditeur n'est ni conseiller en investissements financiers (CIF), ni prestataire de services d'investissement (PSI), ni intermédiaire en opérations de banque. Aucun contenu ne constitue un conseil en investissement personnalisé, ni une recommandation d'acheter ou de vendre un instrument financier. Investir comporte un risque de perte en capital.",
           "Les données de marché affichées sont indicatives et datées. Les montants du journal sont saisis par les membres et ne représentent pas des positions réelles.",
         ],
@@ -63,7 +63,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
       {
         title: "Propriété intellectuelle",
         paragraphs: [
-          "La marque Aurévia, les textes, les cours, le glossaire, la structure et le code du service sont protégés. Toute reproduction ou réutilisation substantielle sans autorisation écrite de l'éditeur est interdite.",
+          "La marque Aurevia, les textes, les cours, le glossaire, la structure et le code du service sont protégés. Toute reproduction ou réutilisation substantielle sans autorisation écrite de l'éditeur est interdite.",
         ],
       },
       {
@@ -79,12 +79,12 @@ const fr: Record<LegalDocId, LegalDoc> = {
 
   cgv: {
     title: "Conditions générales de vente et d'utilisation",
-    intro: `Les présentes conditions s'appliquent à toute utilisation d'Aurévia Horizon et à toute souscription d'une offre payante auprès de ${P.name}, ${P.status.fr}, SIRET ${P.siret}, ${P.address}, ${P.email} (« l'éditeur »).`,
+    intro: `Les présentes conditions s'appliquent à toute utilisation d'Aurevia Horizon et à toute souscription d'une offre payante auprès de ${P.name}, ${P.status.fr}, SIRET ${P.siret}, ${P.address}, ${P.email} (« l'éditeur »).`,
     sections: [
       {
         title: "1. Objet du service",
         paragraphs: [
-          "Aurévia Horizon permet de tenir un journal d'investissement déclaratif, de consulter des fiches d'information sur des actifs, d'analyser le chevauchement de fonds et de suivre des cours d'éducation financière.",
+          "Aurevia Horizon permet de tenir un journal d'investissement déclaratif, de consulter des fiches d'information sur des actifs, d'analyser le chevauchement de fonds et de suivre des cours d'éducation financière.",
           "Le service est purement informatif et pédagogique. Il ne fournit aucun conseil en investissement personnalisé, ne passe aucun ordre, ne détient aucun fonds et ne garantit aucun résultat financier. Les décisions d'investissement relèvent de la seule responsabilité du membre.",
         ],
       },
@@ -121,7 +121,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
         title: "6. Droit de rétractation",
         paragraphs: [
           "Le membre consommateur dispose d'un délai de 14 jours à compter de la souscription pour se rétracter, sans motif (articles L221-18 et suivants du Code de la consommation).",
-          `Pour l'exercer, il suffit d'adresser une déclaration claire à ${P.email} (par exemple : « Je me rétracte de mon abonnement Aurévia Horizon souscrit le [date] »). L'éditeur rembourse l'intégralité des sommes versées au plus tard 14 jours après réception, par le même moyen de paiement.`,
+          `Pour l'exercer, il suffit d'adresser une déclaration claire à ${P.email} (par exemple : « Je me rétracte de mon abonnement Aurevia Horizon souscrit le [date] »). L'éditeur rembourse l'intégralité des sommes versées au plus tard 14 jours après réception, par le même moyen de paiement.`,
         ],
       },
       {
@@ -161,7 +161,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
 
   privacy: {
     title: "Politique de confidentialité",
-    intro: "Cette politique explique quelles données personnelles sont traitées par Aurévia Horizon, pourquoi, combien de temps, et comment exercer vos droits (règlement (UE) 2016/679 « RGPD » et loi Informatique et Libertés).",
+    intro: "Cette politique explique quelles données personnelles sont traitées par Aurevia Horizon, pourquoi, combien de temps, et comment exercer vos droits (règlement (UE) 2016/679 « RGPD » et loi Informatique et Libertés).",
     sections: [
       {
         title: "Responsable du traitement",
@@ -245,7 +245,7 @@ const en: Record<LegalDocId, LegalDoc> = {
       {
         title: "Publisher",
         paragraphs: [
-          `Aurévia Horizon is published by ${P.name}, ${P.status.en}.`,
+          `Aurevia Horizon is published by ${P.name}, ${P.status.en}.`,
           `Registered office: ${P.address}.`,
           `SIREN: ${P.siren} — SIRET: ${P.siret} — registered with the French National Business Register (RNE) — APE code ${P.apeCode}.`,
           `EU VAT number: ${P.vatNumber}.`,
@@ -263,7 +263,7 @@ const en: Record<LegalDocId, LegalDoc> = {
       {
         title: "Nature of the service",
         paragraphs: [
-          "Aurévia Horizon is a tool for information, self-reported tracking and financial education.",
+          "Aurevia Horizon is a tool for information, self-reported tracking and financial education.",
           "The publisher is not a financial investment adviser (CIF), an investment services provider (PSI) or a banking intermediary. No content constitutes personalised investment advice or a recommendation to purchase or sell a financial instrument. Investing carries a risk of capital loss.",
           "Market data shown is indicative and dated. Journal amounts are entered by members and do not represent actual positions.",
         ],
@@ -271,7 +271,7 @@ const en: Record<LegalDocId, LegalDoc> = {
       {
         title: "Intellectual property",
         paragraphs: [
-          "The Aurévia brand, texts, courses, glossary, structure and code of the service are protected. Any substantial reproduction or reuse without the publisher's written permission is prohibited.",
+          "The Aurevia brand, texts, courses, glossary, structure and code of the service are protected. Any substantial reproduction or reuse without the publisher's written permission is prohibited.",
         ],
       },
       {
@@ -287,12 +287,12 @@ const en: Record<LegalDocId, LegalDoc> = {
 
   cgv: {
     title: "Terms and conditions of sale and use",
-    intro: `These terms apply to any use of Aurévia Horizon and to any subscription to a paid plan with ${P.name}, ${P.status.en}, SIRET ${P.siret}, ${P.address}, ${P.email} (“the publisher”).`,
+    intro: `These terms apply to any use of Aurevia Horizon and to any subscription to a paid plan with ${P.name}, ${P.status.en}, SIRET ${P.siret}, ${P.address}, ${P.email} (“the publisher”).`,
     sections: [
       {
         title: "1. Purpose of the service",
         paragraphs: [
-          "Aurévia Horizon lets members keep a self-reported investment journal, read information sheets on assets, analyse fund overlap and follow financial education courses.",
+          "Aurevia Horizon lets members keep a self-reported investment journal, read information sheets on assets, analyse fund overlap and follow financial education courses.",
           "The service is purely informative and educational. It provides no personalised investment advice, places no orders, holds no funds and guarantees no financial outcome. Investment decisions remain the member's sole responsibility.",
         ],
       },
@@ -329,7 +329,7 @@ const en: Record<LegalDocId, LegalDoc> = {
         title: "6. Right of withdrawal",
         paragraphs: [
           "A consumer member has 14 days from subscription to withdraw, without giving a reason (Articles L221-18 et seq. of the French Consumer Code).",
-          `To do so, simply send a clear statement to ${P.email} (for example: “I withdraw from my Aurévia Horizon subscription taken out on [date]”). The publisher refunds all sums paid within 14 days of receipt, using the same means of payment.`,
+          `To do so, simply send a clear statement to ${P.email} (for example: “I withdraw from my Aurevia Horizon subscription taken out on [date]”). The publisher refunds all sums paid within 14 days of receipt, using the same means of payment.`,
         ],
       },
       {
@@ -369,7 +369,7 @@ const en: Record<LegalDocId, LegalDoc> = {
 
   privacy: {
     title: "Privacy policy",
-    intro: "This policy explains which personal data Aurévia Horizon processes, why, for how long, and how to exercise your rights (Regulation (EU) 2016/679 “GDPR” and the French Data Protection Act).",
+    intro: "This policy explains which personal data Aurevia Horizon processes, why, for how long, and how to exercise your rights (Regulation (EU) 2016/679 “GDPR” and the French Data Protection Act).",
     sections: [
       {
         title: "Data controller",
@@ -453,7 +453,7 @@ const es: Record<LegalDocId, LegalDoc> = {
       {
         title: "Editor del servicio",
         paragraphs: [
-          `Aurévia Horizon es editado por ${P.name}, ${P.status.es}.`,
+          `Aurevia Horizon es editado por ${P.name}, ${P.status.es}.`,
           `Domicilio social: ${P.address}.`,
           `SIREN: ${P.siren} — SIRET: ${P.siret} — inscrito en el Registro Nacional de Empresas francés (RNE) — código APE ${P.apeCode}.`,
           `N.º de IVA intracomunitario: ${P.vatNumber}.`,
@@ -471,7 +471,7 @@ const es: Record<LegalDocId, LegalDoc> = {
       {
         title: "Naturaleza del servicio",
         paragraphs: [
-          "Aurévia Horizon es una herramienta de información, seguimiento declarativo y educación financiera.",
+          "Aurevia Horizon es una herramienta de información, seguimiento declarativo y educación financiera.",
           "El editor no es asesor de inversiones financieras (CIF), ni proveedor de servicios de inversión (PSI), ni intermediario bancario. Ningún contenido constituye asesoramiento de inversión personalizado ni una recomendación para comprar o vender un instrumento financiero. Invertir conlleva un riesgo de pérdida de capital.",
           "Los datos de mercado mostrados son indicativos y están fechados. Los importes del diario los introducen los miembros y no representan posiciones reales.",
         ],
@@ -479,7 +479,7 @@ const es: Record<LegalDocId, LegalDoc> = {
       {
         title: "Propiedad intelectual",
         paragraphs: [
-          "La marca Aurévia, los textos, los cursos, el glosario, la estructura y el código del servicio están protegidos. Queda prohibida toda reproducción o reutilización sustancial sin autorización escrita del editor.",
+          "La marca Aurevia, los textos, los cursos, el glosario, la estructura y el código del servicio están protegidos. Queda prohibida toda reproducción o reutilización sustancial sin autorización escrita del editor.",
         ],
       },
       {
@@ -495,12 +495,12 @@ const es: Record<LegalDocId, LegalDoc> = {
 
   cgv: {
     title: "Condiciones generales de venta y de uso",
-    intro: `Estas condiciones se aplican a todo uso de Aurévia Horizon y a toda suscripción de una oferta de pago con ${P.name}, ${P.status.es}, SIRET ${P.siret}, ${P.address}, ${P.email} («el editor»).`,
+    intro: `Estas condiciones se aplican a todo uso de Aurevia Horizon y a toda suscripción de una oferta de pago con ${P.name}, ${P.status.es}, SIRET ${P.siret}, ${P.address}, ${P.email} («el editor»).`,
     sections: [
       {
         title: "1. Objeto del servicio",
         paragraphs: [
-          "Aurévia Horizon permite llevar un diario de inversión declarativo, consultar fichas informativas sobre activos, analizar el solapamiento de fondos y seguir cursos de educación financiera.",
+          "Aurevia Horizon permite llevar un diario de inversión declarativo, consultar fichas informativas sobre activos, analizar el solapamiento de fondos y seguir cursos de educación financiera.",
           "El servicio es puramente informativo y pedagógico. No presta asesoramiento de inversión personalizado, no transmite órdenes, no custodia fondos y no garantiza ningún resultado financiero. Las decisiones de inversión son responsabilidad exclusiva del miembro.",
         ],
       },
@@ -537,7 +537,7 @@ const es: Record<LegalDocId, LegalDoc> = {
         title: "6. Derecho de desistimiento",
         paragraphs: [
           "El miembro consumidor dispone de 14 días desde la suscripción para desistir, sin indicar el motivo (artículos L221-18 y siguientes del Código de Consumo francés).",
-          `Para ejercerlo, basta con enviar una declaración clara a ${P.email} (por ejemplo: «Desisto de mi suscripción a Aurévia Horizon contratada el [fecha]»). El editor reembolsa la totalidad de los importes abonados en un plazo máximo de 14 días desde su recepción, por el mismo medio de pago.`,
+          `Para ejercerlo, basta con enviar una declaración clara a ${P.email} (por ejemplo: «Desisto de mi suscripción a Aurevia Horizon contratada el [fecha]»). El editor reembolsa la totalidad de los importes abonados en un plazo máximo de 14 días desde su recepción, por el mismo medio de pago.`,
         ],
       },
       {
@@ -577,7 +577,7 @@ const es: Record<LegalDocId, LegalDoc> = {
 
   privacy: {
     title: "Política de privacidad",
-    intro: "Esta política explica qué datos personales trata Aurévia Horizon, con qué fin, durante cuánto tiempo y cómo ejercer sus derechos (Reglamento (UE) 2016/679 «RGPD» y ley francesa de protección de datos).",
+    intro: "Esta política explica qué datos personales trata Aurevia Horizon, con qué fin, durante cuánto tiempo y cómo ejercer sus derechos (Reglamento (UE) 2016/679 «RGPD» y ley francesa de protección de datos).",
     sections: [
       {
         title: "Responsable del tratamiento",

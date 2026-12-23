@@ -28,7 +28,7 @@ export const common = defineMessages({
     disclaimer: {
       bannerStrong: "Information, pas conseil.",
       banner:
-        "Aurévia Horizon est un outil d'information, de suivi déclaratif et d'éducation financière. Aucun contenu ne constitue un conseil en investissement personnalisé ni une recommandation d'achat ou de vente. Investir comporte un risque de perte en capital.",
+        "Aurevia Horizon est un outil d'information, de suivi déclaratif et d'éducation financière. Aucun contenu ne constitue un conseil en investissement personnalisé ni une recommandation d'achat ou de vente. Investir comporte un risque de perte en capital.",
       footer1:
         "Les montants du journal sont des déclarations personnelles, non des positions réelles. Les totaux sont présentés séparément par devise. Repère XOF indicatif et non contractuel : 1 EUR = 655,957 XOF.",
       footer2: "Données de démonstration signalées « [DÉMO] ». Aucune performance passée ou future n'est garantie.",
@@ -65,7 +65,7 @@ export const common = defineMessages({
     home: {
       title: "Comprendre, suivre, réviser.",
       intro:
-        "Aurévia Horizon vous aide à tenir un journal d'investissement déclaratif (PEA, compte-titres, BRVM), à documenter vos propres raisonnements et à les réviser chaque mois, avec des totaux toujours séparés par devise (EUR, USD, XOF).",
+        "Aurevia Horizon vous aide à tenir un journal d'investissement déclaratif (PEA, compte-titres, BRVM), à documenter vos propres raisonnements et à les réviser chaque mois, avec des totaux toujours séparés par devise (EUR, USD, XOF).",
       card1Title: "Journal d'investissement",
       card1: "Vos lignes, votre thèse, votre critère de révision. Jour habituel du 1 au 28.",
       card2Title: "Révision mensuelle",
@@ -157,7 +157,7 @@ export const common = defineMessages({
     disclaimer: {
       bannerStrong: "Information, not advice.",
       banner:
-        "Aurévia Horizon is a tool for information, self-reported tracking and financial education. No content constitutes personalised investment advice or a recommendation to buy or sell. Investing carries a risk of capital loss.",
+        "Aurevia Horizon is a tool for information, self-reported tracking and financial education. No content constitutes personalised investment advice or a recommendation to buy or sell. Investing carries a risk of capital loss.",
       footer1:
         "Journal amounts are personal declarations, not actual positions. Totals are shown separately for each currency. Indicative, non-contractual XOF reference: 1 EUR = 655.957 XOF.",
       footer2: "Demonstration data is marked “[DEMO]”. No past or future performance is guaranteed.",
@@ -194,7 +194,7 @@ export const common = defineMessages({
     home: {
       title: "Understand, track, review.",
       intro:
-        "Aurévia Horizon helps you keep a self-reported investment journal (PEA, securities account, BRVM), document your own reasoning and review it every month, with totals always kept separate by currency (EUR, USD, XOF).",
+        "Aurevia Horizon helps you keep a self-reported investment journal (PEA, securities account, BRVM), document your own reasoning and review it every month, with totals always kept separate by currency (EUR, USD, XOF).",
       card1Title: "Investment journal",
       card1: "Your lines, your thesis, your review criterion. Usual day from the 1st to the 28th.",
       card2Title: "Monthly review",
@@ -286,7 +286,7 @@ export const common = defineMessages({
     disclaimer: {
       bannerStrong: "Información, no asesoramiento.",
       banner:
-        "Aurévia Horizon es una herramienta de información, seguimiento declarativo y educación financiera. Ningún contenido constituye asesoramiento de inversión personalizado ni una recomendación para comprar o vender. Invertir conlleva un riesgo de pérdida de capital.",
+        "Aurevia Horizon es una herramienta de información, seguimiento declarativo y educación financiera. Ningún contenido constituye asesoramiento de inversión personalizado ni una recomendación para comprar o vender. Invertir conlleva un riesgo de pérdida de capital.",
       footer1:
         "Los importes del diario son declaraciones personales, no posiciones reales. Los totales se presentan por separado para cada divisa. Referencia XOF indicativa y no contractual: 1 EUR = 655,957 XOF.",
       footer2: "Los datos de demostración se indican con «[DEMO]». No se garantiza ninguna rentabilidad pasada ni futura.",
@@ -323,7 +323,7 @@ export const common = defineMessages({
     home: {
       title: "Comprender, seguir, revisar.",
       intro:
-        "Aurévia Horizon le ayuda a llevar un diario de inversión declarativo (PEA, cuenta de valores, BRVM), a documentar sus propios razonamientos y a revisarlos cada mes, con totales siempre separados por divisa (EUR, USD, XOF).",
+        "Aurevia Horizon le ayuda a llevar un diario de inversión declarativo (PEA, cuenta de valores, BRVM), a documentar sus propios razonamientos y a revisarlos cada mes, con totales siempre separados por divisa (EUR, USD, XOF).",
       card1Title: "Diario de inversión",
       card1: "Sus líneas, su tesis, su criterio de revisión. Día habitual del 1 al 28.",
       card2Title: "Revisión mensual",

@@ -1,5 +1,5 @@
 -- =============================================================================
--- Aurévia Horizon — promotion du PREMIER compte administrateur
+-- Aurevia Horizon — promotion du PREMIER compte administrateur
 --
 -- Quand : une seule fois, après les 7 migrations, le seed et la première
 --         connexion du futur admin (son profil est créé à l'inscription).
