@@ -14,7 +14,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Le ciel de nuit prolonge l'en-tête ; le soleil se lève sur la ligne d'horizon. */}
-      <section className="relative -mt-10 ml-[calc(50%-50vw)] w-screen overflow-hidden bg-nuit text-white">
+      <section className="relative -mt-8 ml-[calc(50%-50vw)] sm:-mt-10 w-screen overflow-hidden bg-nuit text-white">
         <div className="relative mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-20 lg:min-h-[500px] lg:pb-24">
           <div className="relative z-10 max-w-2xl lg:max-w-[34rem]">
             <h1 className="text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">{h.title}</h1>

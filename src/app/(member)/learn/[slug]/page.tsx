@@ -12,6 +12,7 @@ import { getMyProgress } from "@/lib/learn/progress";
 import { formatIsoDate } from "@/lib/domain/dates";
 import { LearningDisclaimer } from "@/components/learning-disclaimer";
 import { QuizForm } from "@/components/quiz-form";
+import { CourseStepper } from "@/components/course-stepper";
 import { ReportAnomalyDialog } from "@/components/report-anomaly-dialog";
 import { submitCourseQuiz } from "../actions";
 
@@ -53,59 +54,67 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
             C.notStarted
           )}
         </p>
-        <h1 className="text-2xl font-semibold">{course.title}</h1>
+        <h1 className="text-3xl sm:text-4xl">{course.title}</h1>
         <LearningDisclaimer />
       </header>
 
-      <section className="card space-y-2">
-        <h2 className="font-semibold">{C.summary}</h2>
-        <p className="text-sm leading-relaxed">{course.summary}</p>
-      </section>
+      <CourseStepper
+        labels={{ steps: C.steps, stepLesson: C.stepLesson, stepQuiz: C.stepQuiz, toQuiz: C.toQuiz, toLesson: C.toLesson }}
+        lesson={
+          <>
+            <section className="card space-y-2">
+              <h2 className="font-semibold">{C.summary}</h2>
+              <p className="text-sm leading-relaxed">{course.summary}</p>
+            </section>
 
-      <section className="card space-y-2">
-        <h2 className="font-semibold">{C.keyPoints}</h2>
-        <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
-          {course.keyPoints.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
-      </section>
+            <section className="card space-y-2">
+              <h2 className="font-semibold">{C.keyPoints}</h2>
+              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+                {course.keyPoints.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </section>
 
-      <section className="card space-y-2 border-amber-200">
-        <h2 className="font-semibold">{C.limits}</h2>
-        <ul className="list-disc space-y-1 pl-5 text-sm">
-          {course.limits.map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-        </ul>
-      </section>
+            <section className="card space-y-2 border-amber-200">
+              <h2 className="font-semibold">{C.limits}</h2>
+              <ul className="list-disc space-y-1 pl-5 text-sm">
+                {course.limits.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+            </section>
 
-      <section className="card space-y-2" aria-labelledby="glossary-title">
-        <h2 id="glossary-title" className="font-semibold">
-          {C.glossary}
-        </h2>
-        <dl className="space-y-2 text-sm">
-          {terms.map((g) => (
-            <div key={g.id}>
-              <dt className="font-medium">{g.term}</dt>
-              <dd className="text-ink-soft">{g.definition}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link href="/glossaire" className="text-xs text-gold underline">
-          {C.fullGlossary}
-        </Link>
-      </section>
-
-      <section className="card space-y-4" aria-labelledby="quiz-title">
-        <div>
-          <h2 id="quiz-title" className="font-semibold">
-            {C.quizTitle}
-          </h2>
-          <p className="text-xs text-slate-500">{C.quizHelp}</p>
-        </div>
-        <QuizForm questions={course.quiz.map(toPublic)} action={submitCourseQuiz.bind(null, course.code)} initialAttemptId={randomUUID()} />
-      </section>
+            <section className="card space-y-2" aria-labelledby="glossary-title">
+              <h2 id="glossary-title" className="font-semibold">
+                {C.glossary}
+              </h2>
+              <dl className="space-y-2 text-sm">
+                {terms.map((g) => (
+                  <div key={g.id}>
+                    <dt className="font-medium">{g.term}</dt>
+                    <dd className="text-ink-soft">{g.definition}</dd>
+                  </div>
+                ))}
+              </dl>
+              <Link href="/glossaire" className="text-xs text-gold underline">
+                {C.fullGlossary}
+              </Link>
+            </section>
+          </>
+        }
+        quiz={
+            <section className="card space-y-4" aria-labelledby="quiz-title">
+              <div>
+                <h2 id="quiz-title" className="font-semibold">
+                  {C.quizTitle}
+                </h2>
+                <p className="text-xs text-slate-500">{C.quizHelp}</p>
+              </div>
+              <QuizForm questions={course.quiz.map(toPublic)} action={submitCourseQuiz.bind(null, course.code)} initialAttemptId={randomUUID()} />
+            </section>
+        }
+      />
 
       <section className="flex flex-wrap items-center justify-between gap-3 text-sm">
         <div className="space-y-1">

@@ -24,53 +24,137 @@ export default async function LearnPage() {
   const completed = new Set([...progress.values()].filter((p) => p.completed).map((p) => p.course_code));
   const next = nextCourse(completed, locale);
 
+  // Gamification : uniquement à partir des cours validés (jamais d'un investissement)
+  const done = completed.size;
+  const thresholds = [3, 6, 8]; // cours validés pour atteindre les niveaux 2, 3 et 4
+  const levelIndex = thresholds.filter((n) => done >= n).length; // 0 à 3
+  const nextThreshold = thresholds[levelIndex];
+  const points = done * 40;
+  const pct = Math.round((done / courses.length) * 100);
+
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="text-2xl font-semibold">{L.title}</h1>
-        <p className="text-sm text-ink-soft">{L.intro}</p>
+        <h1 className="text-3xl sm:text-4xl">{L.title}</h1>
+        <p className="max-w-2xl text-sm text-ink-soft">{L.intro}</p>
         <LearningDisclaimer />
       </div>
 
-      {/* Niveau ressenti et progression validée : deux informations distinctes */}
+      <section className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+        <div className="card space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-sm font-extrabold text-gold">{fmt(L.level, { n: levelIndex + 1, name: L.levelNames[levelIndex] ?? "" })}</p>
+            <p className="text-sm font-bold text-ink-soft">{fmt(L.points, { n: points })}</p>
+          </div>
+          <div
+            className="h-3.5 overflow-hidden rounded-full bg-gold-soft"
+            role="progressbar"
+            aria-valuenow={done}
+            aria-valuemin={0}
+            aria-valuemax={courses.length}
+            aria-label={fmt(L.coursesCount, { done, total: courses.length })}
+          >
+            <div className="h-full rounded-full bg-violet" style={{ width: `${pct}%` }} />
+          </div>
+          <p className="font-display text-2xl font-extrabold leading-tight text-ink sm:text-[1.7rem]">
+            {nextThreshold ? fmt(L.toNextLevel, { n: nextThreshold - done, level: levelIndex + 2 }) : L.maxLevel}
+          </p>
+          <p className="text-xs text-ink-soft">{L.pointsNote}</p>
+        </div>
+
+        {next && (
+          <Link
+            href={`/learn/${next.slug}`}
+            className="group flex items-center gap-4 rounded-3xl bg-action p-5 text-white shadow-[0_5px_0_var(--color-action-dark)] transition-transform active:translate-y-[3px] sm:p-6"
+          >
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/20" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <span className="min-w-0">
+              <span className="block text-xs font-extrabold opacity-90">
+                {done === 0 ? L.start : L.continue} · {next.minutes} min
+              </span>
+              <span className="block font-display text-xl font-extrabold leading-tight">
+                {next.code} · {next.title}
+              </span>
+              <span className="mt-1 inline-block text-sm font-extrabold underline-offset-4 group-hover:underline">
+                {done === 0 ? L.ctaStart : L.cta} →
+              </span>
+            </span>
+          </Link>
+        )}
+      </section>
+
+      <section className="space-y-3" aria-labelledby="badges-title">
+        <div className="flex items-baseline justify-between">
+          <h2 id="badges-title" className="text-xl">
+            {L.badges}
+          </h2>
+          <span className="text-sm font-extrabold text-gold">{fmt(L.badgesCount, { done, total: courses.length })}</span>
+        </div>
+        <ul className="grid grid-cols-4 gap-2.5 sm:grid-cols-8">
+          {courses.map((c) => {
+            const earned = completed.has(c.code);
+            return (
+              <li key={c.code}>
+                <Link
+                  href={`/learn/${c.slug}`}
+                  title={c.title}
+                  className={`flex flex-col items-center gap-1.5 rounded-2xl px-1 py-3 text-center ${
+                    earned ? "bg-white shadow-[0_4px_0_var(--color-violet-soft)]" : "border-2 border-dashed border-violet-soft bg-gold-soft/60"
+                  }`}
+                >
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-extrabold ${
+                      earned ? "bg-violet text-white" : "bg-white text-ink-soft"
+                    }`}
+                  >
+                    {earned ? (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5 9-10" />
+                      </svg>
+                    ) : (
+                      c.code
+                    )}
+                  </span>
+                  <span className={`text-[11px] font-extrabold ${earned ? "text-ink" : "text-ink-soft"}`}>{c.code}</span>
+                  <span className="sr-only">{earned ? fmt(L.completed, { score: progress.get(c.code)?.best_score ?? 0 }) : L.notStarted}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {/* Niveau ressenti, repère calculé et quiz express : trois informations distinctes */}
       <section className="grid gap-4 sm:grid-cols-3">
         <div className="card">
-          <p className="text-xs text-slate-500">{L.declaredLevel}</p>
-          <p className="mt-1 font-semibold">{profile.self_declared_level ? t.labels.level[profile.self_declared_level] : L.notProvided}</p>
-          <Link href="/onboarding" className="mt-1 inline-block text-xs text-gold underline">
+          <p className="text-xs font-bold text-ink-soft">{L.declaredLevel}</p>
+          <p className="mt-1 font-extrabold">{profile.self_declared_level ? t.labels.level[profile.self_declared_level] : L.notProvided}</p>
+          <Link href="/onboarding" className="mt-1 inline-block text-xs font-bold text-gold underline">
             {L.edit}
           </Link>
         </div>
         <div className="card">
-          <p className="text-xs text-slate-500">{L.validatedProgress}</p>
-          <p className="mt-1 font-semibold">{fmt(L.coursesCount, { done: completed.size, total: courses.length })}</p>
-          <p className="text-xs text-slate-500">{fmt(L.computedLevel, { level: profile.effective_level ? t.labels.level[profile.effective_level] : "—" })}</p>
+          <p className="text-xs font-bold text-ink-soft">{L.validatedProgress}</p>
+          <p className="mt-1 font-extrabold">{fmt(L.coursesCount, { done, total: courses.length })}</p>
+          <p className="text-xs text-ink-soft">{fmt(L.computedLevel, { level: profile.effective_level ? t.labels.level[profile.effective_level] : "—" })}</p>
         </div>
         <div className="card">
-          <p className="text-xs text-slate-500">{L.expressQuiz}</p>
-          <p className="mt-1 font-semibold">{profile.express_quiz_score !== null ? `${profile.express_quiz_score} / 4` : L.notYet}</p>
-          <Link href="/onboarding/express" className="mt-1 inline-block text-xs text-gold underline">
+          <p className="text-xs font-bold text-ink-soft">{L.expressQuiz}</p>
+          <p className="mt-1 font-extrabold">{profile.express_quiz_score !== null ? `${profile.express_quiz_score} / 4` : L.notYet}</p>
+          <Link href="/onboarding/express" className="mt-1 inline-block text-xs font-bold text-gold underline">
             {profile.express_quiz_score !== null ? L.redo : L.doIt}
           </Link>
         </div>
       </section>
 
-      {next && (
-        <Link href={`/learn/${next.slug}`} className="card flex items-center justify-between gap-3 hover:border-gold">
-          <span>
-            <span className="block text-xs text-slate-500">{completed.size === 0 ? L.start : L.continue}</span>
-            <span className="font-semibold">
-              {next.code} · {next.title}
-            </span>
-          </span>
-          <span aria-hidden>→</span>
-        </Link>
-      )}
-
       {localizedBlocks(locale).map((block) => (
         <section key={block.id} className="space-y-3" aria-labelledby={`block-${block.id}`}>
           <div>
-            <h2 id={`block-${block.id}`} className="font-semibold">
+            <h2 id={`block-${block.id}`} className="text-xl">
               {block.title}
             </h2>
             <p className="text-sm text-slate-500">{block.subtitle}</p>
@@ -82,11 +166,11 @@ export default async function LearnPage() {
                 const p = progress.get(c.code);
                 return (
                   <li key={c.code}>
-                    <Link href={`/learn/${c.slug}`} className="card block h-full hover:border-gold">
+                    <Link href={`/learn/${c.slug}`} className="card block h-full hover:border-violet-soft">
                       <p className="text-xs font-semibold text-slate-500">
                         {c.code} · {c.minutes} min
                       </p>
-                      <p className="font-medium">{c.title}</p>
+                      <p className="font-display text-lg font-bold leading-snug">{c.title}</p>
                       <p className="mt-2 text-xs">
                         {p?.completed ? (
                           <span className="badge bg-emerald-50 text-emerald-800">{fmt(L.completed, { score: p.best_score ?? 0 })}</span>

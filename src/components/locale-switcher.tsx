@@ -35,7 +35,7 @@ export function LocaleSwitcher({ variant = "compact" }: { variant?: "compact" | 
           title={fmt(t.common.locale.switchTo, { name: LOCALE_NAMES[l] })}
           className={
             variant === "compact"
-              ? `rounded-md px-1.5 py-0.5 text-xs font-semibold tracking-wide ${l === locale ? "bg-white/15 text-white" : "text-white/55 hover:text-white"}`
+              ? `min-h-9 rounded-full px-2 text-xs font-extrabold tracking-wide ${l === locale ? "bg-gold-soft text-gold" : "text-ink-soft hover:text-ink"}`
               : l === locale
                 ? "btn"
                 : "btn-secondary"

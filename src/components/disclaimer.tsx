@@ -7,7 +7,7 @@ import { LEGAL_ROUTES } from "@/lib/legal/documents";
 export async function DisclaimerBanner() {
   const { t } = await getI18n();
   return (
-    <div role="note" className="border-b border-white/10 bg-[#071122] px-4 py-2 text-center text-[11.5px] leading-snug text-white/60">
+    <div role="note" className="bg-nuit px-4 py-2 text-center text-[11.5px] leading-snug text-white/80">
       <strong className="font-semibold text-aurore">{t.common.disclaimer.bannerStrong}</strong> {t.common.disclaimer.banner}
     </div>
   );
