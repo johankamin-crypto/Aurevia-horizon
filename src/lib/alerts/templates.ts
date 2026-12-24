@@ -68,16 +68,18 @@ const pl = (locale: Locale, n: number, one: string, other: string) => fmt((local
 function layout(ctx: EmailContext, title: string, bodyHtml: string, bodyText: string, opts: { unsubscribable: boolean }): { html: string; text: string } {
   const locale = emailLocale(ctx);
   const T = EMAIL_TEXT[locale];
+  // Désabonnement bien visible (taille de texte normale, contraste AA, souligné) :
+  // il doit se trouver sans effort, au même niveau que le contenu.
   const footerLinks = opts.unsubscribable
-    ? `<a href="${esc(ctx.unsubscribeUrl)}" style="color:#64748b">${esc(T.unsubscribe)}</a> · <a href="${esc(ctx.appUrl)}/account" style="color:#64748b">${esc(T.preferences)}</a>`
-    : `<a href="${esc(ctx.appUrl)}/account" style="color:#64748b">${esc(T.preferences)}</a>`;
+    ? `<a href="${esc(ctx.unsubscribeUrl)}" style="color:#1f3a68;font-size:15px;font-weight:600;text-decoration:underline">${esc(T.unsubscribe)}</a> · <a href="${esc(ctx.appUrl)}/account" style="color:#1f3a68;font-size:15px;text-decoration:underline">${esc(T.preferences)}</a>`
+    : `<a href="${esc(ctx.appUrl)}/account" style="color:#1f3a68;font-size:15px;text-decoration:underline">${esc(T.preferences)}</a>`;
   const html = `<!doctype html><html lang="${locale}"><body style="margin:0;background:#fbfaf7;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#0f1b2d">
 <div style="max-width:600px;margin:0 auto;padding:24px">
 <p style="font-weight:600;font-size:18px;margin:0 0 16px">Aurevia <span style="color:#b8893b">Horizon</span></p>
 <h1 style="font-size:20px;margin:0 0 16px">${esc(title)}</h1>
 ${bodyHtml}
-<p style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px;margin-top:24px">${esc(DISCLAIMERS[locale])}</p>
-<p style="font-size:12px;color:#64748b">${footerLinks}</p>
+<p style="font-size:15px;line-height:1.5;border-top:1px solid #e2e8f0;padding-top:16px;margin-top:24px">${footerLinks}</p>
+<p style="font-size:12px;color:#475569">${esc(DISCLAIMERS[locale])}</p>
 </div></body></html>`;
   const text = `${title}\n\n${bodyText}\n\n---\n${DISCLAIMERS[locale]}\n${opts.unsubscribable ? `${T.unsubscribe} : ${ctx.unsubscribeUrl}\n` : ""}${T.preferences} : ${ctx.appUrl}/account\n`;
   return { html, text: locale === "fr" ? text : text.replace(/ : /g, ": ") };
