@@ -46,6 +46,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={locale} translate="no" className="notranslate">
       <body className={`flex min-h-screen flex-col overflow-x-clip font-sans antialiased ${profile ? "has-tabbar" : ""}`}>
         <I18nProvider locale={locale} messages={t}>
+          <a href="#contenu" className="skip-link">
+            {t.common.nav.skip}
+          </a>
           <header className="sticky top-0 z-30 border-b-2 border-line bg-white/95 backdrop-blur">
             <div className="mx-auto flex max-w-6xl items-center gap-x-3 px-3 py-3 sm:gap-x-6 sm:px-6">
               <Link href={profile ? "/learn" : "/"} className="shrink-0 rounded-md" aria-label="Aurevia Horizon">
@@ -103,7 +106,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
             </div>
           </header>
-          <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">{children}</main>
+          <main id="contenu" tabIndex={-1} className="mx-auto w-full min-w-0 max-w-6xl flex-1 px-4 py-8 outline-none sm:px-6 sm:py-10">{children}</main>
           {profile && (
             <TabBar
               label={t.common.nav.main}

@@ -13,7 +13,7 @@ import { useI18n } from "@/components/i18n-provider";
  * nouveau mot de passe (sans créer de compte). « Première connexion ? » envoie le
  * même type de lien et crée le compte si besoin.
  */
-export function LoginForm({ next }: { next: string }) {
+export function LoginForm({ next, startWithSignup = false }: { next: string; startWithSignup?: boolean }) {
   const [pwState, pwAction] = useActionState(signInWithPassword, initialActionState);
   const [linkState, linkAction] = useActionState(requestMagicLink, initialActionState);
   const [resetState, resetAction] = useActionState(requestPasswordReset, initialActionState);
@@ -107,7 +107,7 @@ export function LoginForm({ next }: { next: string }) {
         </section>
       )}
 
-      <details className="group rounded-2xl bg-paper p-4">
+      <details className="group rounded-2xl bg-paper p-4" open={startWithSignup}>
         <summary className="cursor-pointer list-none text-sm font-bold text-gold marker:hidden">
           <span className="underline-offset-4 group-open:underline">{L.firstTime}</span>
         </summary>

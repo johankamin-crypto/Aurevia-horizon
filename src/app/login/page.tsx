@@ -11,8 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.common.login.title, robots: { index: false, follow: true } };
 }
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
-  const { next, error } = await searchParams;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; signup?: string }> }) {
+  const { next, error, signup } = await searchParams;
   const target = safeNextPath(next);
   if (await getCurrentUserId()) redirect(target);
   const { t } = await getI18n();
@@ -31,7 +31,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             {t.common.login.invalidLink}
           </p>
         )}
-        <LoginForm next={target} />
+        <LoginForm next={target} startWithSignup={signup === "1"} />
       </div>
     </div>
   );

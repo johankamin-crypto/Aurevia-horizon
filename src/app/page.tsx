@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HorizonSun } from "@/components/brand";
 import { getI18n } from "@/lib/i18n/server";
+import { getCurrentUserId } from "@/lib/auth/session";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -17,7 +18,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   const { t } = await getI18n();
+  let userId: string | null = null;
+  try {
+    userId = await getCurrentUserId();
+  } catch {
+    userId = null; // session illisible : la page reste celle d'un visiteur
+  }
   const h = t.common.home;
+  // Visiteur : « Commencer » ouvre directement la création de compte gratuite, puis ramène aux cours
+  const learnHref = userId ? "/learn" : "/login?next=%2Flearn&signup=1";
   const features = [
     [h.card4Title, h.card4],
     [h.card1Title, h.card1],
@@ -33,11 +42,11 @@ export default async function HomePage() {
             <h1 className="text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">{h.title}</h1>
             <p className="mt-6 max-w-xl text-base text-white/75 sm:text-lg">{h.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/learn" className="btn-aurore">
+              <Link href={learnHref} className="btn-aurore">
                 {h.ctaLearn}
               </Link>
-              <Link href="/journal" className="btn-ghost">
-                {h.ctaJournal}
+              <Link href={userId ? "/journal" : "/glossaire"} className="btn-ghost">
+                {userId ? h.ctaJournal : h.ctaGlossary}
               </Link>
             </div>
           </div>
@@ -70,7 +79,7 @@ export default async function HomePage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <Link href="/learn" className="btn-secondary mt-auto self-start">
+            <Link href={learnHref} className="btn-secondary mt-auto self-start">
               {h.ctaLearn}
             </Link>
           </div>

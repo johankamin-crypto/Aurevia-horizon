@@ -64,6 +64,20 @@
     outline-offset: 2px;
     border-radius: 6px;
   }
+  .skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: -4rem;
+    z-index: 50;
+    border-radius: 10px;
+    background: var(--color-nuit);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    font-weight: 700;
+  }
+  .skip-link:focus {
+    top: 0.75rem;
+  }
   ::selection {
     background: var(--color-aurore);
     color: var(--color-nuit);
