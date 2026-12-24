@@ -41,6 +41,46 @@ export default async function HomePage() {
           </div>
         ))}
       </section>
+
+      <section className="space-y-6 pt-16" aria-labelledby="pricing-title">
+        <h2 id="pricing-title" className="text-3xl">
+          {h.pricingTitle}
+        </h2>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="card flex flex-col gap-4">
+            <div>
+              <h3 className="text-xl font-semibold">{h.freeTitle}</h3>
+              <p className="mt-1 text-3xl font-extrabold">{h.freePrice}</p>
+            </div>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-ink-soft">
+              {h.freeItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <Link href="/learn" className="btn-secondary mt-auto self-start">
+              {h.ctaLearn}
+            </Link>
+          </div>
+          <div className="card flex flex-col gap-4 border-gold">
+            <div>
+              <h3 className="text-xl font-semibold">{h.paidTitle}</h3>
+              <p className="mt-1">
+                <span className="text-3xl font-extrabold">{h.paidPrice}</span> <span className="text-sm text-ink-soft">{h.paidPer}</span>
+              </p>
+              <p className="text-sm font-semibold text-gold">{h.paidYearly}</p>
+            </div>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-ink-soft">
+              {h.paidItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <Link href="/upgrade" className="btn mt-auto self-start">
+              {h.paidCta}
+            </Link>
+          </div>
+        </div>
+        <p className="text-xs text-slate-500">{h.pricingNote}</p>
+      </section>
     </>
   );
 }

@@ -80,6 +80,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           </div>
         </dl>
 
+        {!paid && <p className="text-sm text-ink-soft">{t.account.upgrade.paidNote}</p>}
+
         <div className="flex flex-wrap gap-3">
           {!paid && (
             <Link href="/upgrade" className="btn">

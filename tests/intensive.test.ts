@@ -136,3 +136,16 @@ test("typographie : un montant n'est jamais séparé de son unité, ponctuation 
     }
   }
 });
+
+test("prix : 12,99 €/mois et 142,89 €/an (11 × 12,99 €) partout, anciens prix absents des textes", () => {
+  assert.equal(Math.round(11 * 1299), 14289);
+  for (const loc of ["fr", "en", "es"] as const) {
+    const m = getMessages(loc);
+    const texts = [m.common.home.paidPrice, m.common.home.paidYearly, m.account.upgrade.paidNote, m.account.upgrade.investorMonthly, m.account.upgrade.investorYearly].join("\n");
+    assert.match(texts, /12[.,]99/, loc);
+    assert.match(texts, /142[.,]89/, loc);
+  }
+  for (const f of ["src/lib/i18n/messages/account.ts", "src/lib/i18n/messages/common.ts", "src/lib/legal/documents.ts", "src/lib/agent/prompt.ts"]) {
+    assert.doesNotMatch(readFileSync(f, "utf8"), /9[.,]99|119[.,]88/, f);
+  }
+});
