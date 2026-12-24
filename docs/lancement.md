@@ -58,10 +58,21 @@ Elles sont toutes désactivées (aucune planification `crons` dans `vercel.json`
 ## 6. Abonnés existants et nettoyage
 
 - [ ] **[Johan]** Tout changement de prix pour de vrais abonnés : les prévenir au moins 30 jours avant l'échéance (CGV, article 3). L'appli ne le fait pas toute seule.
-- [ ] **[Claude]** Retirer ou résilier les comptes et abonnements de test (`mema.kamin1+gratuit@gmail.com`, abonnement test de `mema.kamin1@gmail.com`), sans toucher aux données réelles.
+- [ ] **[Claude]** Nettoyage des comptes de test, AVANT de passer aux clés Stripe réelles, sans toucher aux données réelles :
+  - `mema.kamin1@gmail.com` (administrateur) : **jamais supprimé**. Résilier seulement l'abonnement de test et effacer ses identifiants Stripe de test (client et abonnement) ; rôle admin, journal et progression conservés. Le rôle admin ne dépend pas de l'abonnement.
+  - `mema.kamin1+gratuit@gmail.com` : résilier l'abonnement de test, puis supprimer le compte seulement avec l'accord de Johan.
+  - `johankamin@gmail.com` : ne rien faire sans demander à Johan.
+  - Raison : des identifiants Stripe de test restés sur un profil n'existent pas en mode réel et feraient échouer le rattrapage Stripe à chaque passage.
 - [ ] **[Johan]** Supabase → Authentication : activer la protection contre les mots de passe divulgués (avertissement de sécurité restant).
 
 ## 7. Vérification finale
 
 - [ ] **[Claude]** Parcours complet en ligne : inscription, connexion, cours gratuits, abonnement réel, formation intensive (démarrage, quiz), journal, alertes, désabonnement, guide.
 - [ ] **[Claude]** Contrôle des alertes de sécurité Supabase et des erreurs Vercel des 24 premières heures.
+
+## 8. Après le lancement (v2) — notes de conception
+
+- **Assistant IA par profil = prolongement du guide pédagogique existant**, pas un deuxième assistant. On garde le même socle : tables `learning_profiles` et `agent_messages`, RLS, conservation 30 jours, limite anti-abus, garde-fous anti-conseil, interrupteur `AI_FEATURES_ENABLED`.
+  - Ajouts : (1) synthèse factuelle des déclarations du membre par enveloppe, totaux séparés par devise, sans appréciation ; (2) aide pour se repérer dans l'appli.
+  - À changer : limite de questions selon la formule (aujourd'hui 4 par minute pour tous) ; lecture du journal du membre avec SES droits uniquement (jamais la clé de service) ; nouveaux tests anti-conseil dédiés au résumé de portefeuille.
+- **Tableau de bord personnel multi-enveloppes** : accueil nominatif (`display_name`), vue par enveloppe (PEA, CTO, BRVM, Autre), totaux EUR / USD / XOF séparés, progression pédagogique, activité et alertes.
