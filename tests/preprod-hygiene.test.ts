@@ -69,7 +69,7 @@ test("arborescence : aucun fichier sensible ni secret en dur avant le premier pu
   }
 });
 
-test("migrations : 12 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
+test("migrations : 13 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
   const migrations = readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql")).sort();
   assert.deepEqual(migrations, [
     "20261217000001_brique1_init.sql",
@@ -84,6 +84,7 @@ test("migrations : 12 fichiers, numérotés sans trou, dans l'ordre attendu", ()
     "20261223000010_reference_us_equities.sql",
     "20261224000011_learning_profile_agent.sql",
     "20261224000012_real_estate_projects.sql",
+    "20261224000013_intensive_program.sql",
   ]);
   const seed = readFileSync("supabase/seed.sql", "utf8");
   assert.doesNotMatch(seed, /auth\.users/, "le seed ne crée aucun compte");
@@ -169,4 +170,18 @@ test("migration 012 : projets immobiliers en brouillon, publication par l'admin 
   assert.match(sql, /log_admin_action\('real_estate\.status'/);
   assert.match(sql, /log_admin_action\('real_estate\.update'/);
   assert.doesNotMatch(sql, /drop policy|alter policy/i);
+});
+
+test("migration 013 : formation intensive réservée aux abonnés, écriture par le serveur seulement", () => {
+  const sql = readFileSync("supabase/migrations/20261224000013_intensive_program.sql", "utf8");
+  assert.match(sql, /alter table public\.intensive_enrollments enable row level security/);
+  assert.match(sql, /alter table public\.intensive_progress enable row level security/);
+  assert.match(sql, /revoke all on public\.intensive_progress from anon, authenticated;/);
+  assert.match(sql, /grant select on public\.intensive_progress to authenticated;/);
+  assert.match(sql, /if not public\.profile_has_paid_access\(v_uid\) then/);
+  assert.match(sql, /if not public\.profile_has_paid_access\(p_user_id\) then/);
+  assert.match(sql, /p_lesson > public\.intensive_unlocked_count\(p_user_id\)/);
+  assert.match(sql, /grant execute on function public\.record_intensive_attempt\(uuid, integer, integer, uuid\) to service_role;/);
+  assert.match(sql, /revoke all on function public\.record_intensive_attempt\(uuid, integer, integer, uuid\) from public, anon, authenticated;/);
+  assert.doesNotMatch(sql, /drop policy|alter policy|alter table public\.(profiles|learning_progress)/i);
 });

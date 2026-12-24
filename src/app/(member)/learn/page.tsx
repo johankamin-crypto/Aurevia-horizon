@@ -101,6 +101,11 @@ export default async function LearnPage() {
         )}
       </section>
 
+      <Link href="/formation" className="card block border-gold hover:border-gold">
+        <span className="font-semibold">{t.intensive.learnLink}</span>
+        <span className="mt-1 block text-sm text-ink-soft">{t.intensive.intro}</span>
+      </Link>
+
       <section className="flex flex-wrap gap-3" aria-label={G.questionnaire.pathTitle}>
         <Link href="/questionnaire" className="btn-secondary">
           {hasLearningProfile ? G.questionnaire.ctaEdit : G.questionnaire.cta}

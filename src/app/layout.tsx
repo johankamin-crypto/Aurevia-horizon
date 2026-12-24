@@ -38,6 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               {profile && (
                 <nav className="hidden items-center gap-1 md:flex" aria-label={t.common.nav.main}>
                   <NavLink href="/learn">{t.common.nav.learn}</NavLink>
+                  <NavLink href="/formation">{t.intensive.nav}</NavLink>
                   <NavLink href="/journal">{t.common.nav.journal}</NavLink>
                   <NavLink href="/assets">{t.common.nav.catalog}</NavLink>
                   <NavLink href="/overlap">{t.common.nav.overlap}</NavLink>

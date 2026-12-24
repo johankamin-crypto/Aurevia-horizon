@@ -46,6 +46,7 @@ const LEVEL: Record<UserLevel, string> = { beginner: "débutant", intermediate: 
 /** Fonctions de l'application que le guide peut présenter (chemins réels). */
 const APP_FEATURES = [
   "/learn : les 8 cours gratuits (blocs Fondations, Marchés américains, Europe et PEA, BRVM), chacun suivi d'un quiz de 3 questions (2/3 pour valider).",
+  "/formation : la formation intensive réservée aux abonnés, 24 cours (budget, crédit, épargne, marchés, fiscalité, protection), un nouveau chaque semaine à partir du démarrage, chacun suivi d'un quiz de 5 questions (4/5 pour valider).",
   "/glossaire : le glossaire, gratuit.",
   "/questionnaire : le profil d'apprentissage facultatif, qui propose un ordre de lecture des cours.",
   "/assets : le catalogue (fiches de synthèse gratuites ; dossier complet réservé à l'abonnement). Les fiches marquées [DÉMO] sont fictives.",

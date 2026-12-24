@@ -80,6 +80,7 @@ Dashboard Supabase → **New project** :
 | 10 | `20261223000010_reference_us_equities.sql` | actions US (liste SEC) |
 | 11 | `20261224000011_learning_profile_agent.sql` | questionnaire de profil d'apprentissage, agent pédagogique (quota 10/jour en base, historique 30 jours) |
 | 12 | `20261224000012_real_estate_projects.sql` | rubrique immobilier : projets repérés (brouillons, publication par un admin seulement, contrôle anti-injonction et risques obligatoires) |
+| 13 | `20261224000013_intensive_program.sql` | formation intensive (24 cours, 1 par semaine) : démarrage et quiz réservés aux abonnés, déblocage hebdomadaire vérifié en base |
 
 **Option A — CLI Supabase (recommandée)**
 ```bash

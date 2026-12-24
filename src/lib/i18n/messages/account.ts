@@ -9,6 +9,7 @@ export const account = defineMessages({
       journal: "Journal d'investissement et révisions mensuelles",
       overlap: "Vérificateur de chevauchement des ETF",
       alerts: "Alertes et rituel mensuel par e-mail",
+      intensive_program: "Formation intensive : 24 cours, un par semaine, avec quiz",
     },
     billing: {
       not_configured: "Le paiement n'est pas encore configuré sur cet environnement.",
@@ -114,6 +115,7 @@ export const account = defineMessages({
       journal: "Investment journal and monthly reviews",
       overlap: "ETF overlap checker",
       alerts: "Alerts and monthly ritual by email",
+      intensive_program: "Intensive programme: 24 lessons, one a week, with quizzes",
     },
     billing: {
       not_configured: "Payment is not configured on this environment yet.",
@@ -219,6 +221,7 @@ export const account = defineMessages({
       journal: "Diario de inversión y revisiones mensuales",
       overlap: "Verificador de solapamiento de ETF",
       alerts: "Alertas y ritual mensual por correo electrónico",
+      intensive_program: "Formación intensiva: 24 cursos, uno por semana, con cuestionarios",
     },
     billing: {
       not_configured: "El pago aún no está configurado en este entorno.",

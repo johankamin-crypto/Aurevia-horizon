@@ -6,8 +6,9 @@
  *   - investor / pro avec statut active, trialing ou past_due : accès payant ;
  *   - tout le reste (free, canceled, unpaid, paused, incomplete…) : plan gratuit.
  *
- * La FORMATION (cours, quiz, progression, glossaire, onboarding) n'apparaît
- * volontairement dans aucune liste : elle est gratuite pour tous, en permanence.
+ * Les 8 COURS DE BASE (cours, quiz, progression, glossaire, onboarding) n'apparaissent
+ * volontairement dans aucune liste : ils sont gratuits pour tous, en permanence.
+ * La formation intensive (24 cours) est, elle, réservée aux abonnés (migration 013).
  */
 import { ENTITLED_STATUSES, type PaidTier, type Role, type SubscriptionStatus, type SubscriptionTier } from "../domain/enums.ts";
 
@@ -23,6 +24,7 @@ export const PAID_FEATURES = {
   journal: { minTier: "investor", label: "Journal d'investissement et révisions mensuelles" },
   overlap: { minTier: "investor", label: "Vérificateur de chevauchement des ETF" },
   alerts: { minTier: "investor", label: "Alertes et rituel mensuel par e-mail" },
+  intensive_program: { minTier: "investor", label: "Formation intensive : 24 cours, un par semaine, avec quiz" },
 } as const satisfies Record<string, { minTier: PaidTier; label: string }>;
 
 export type PaidFeature = keyof typeof PAID_FEATURES;

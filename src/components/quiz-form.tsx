@@ -21,11 +21,14 @@ export function QuizForm({
   action,
   initialAttemptId,
   submitLabel,
+  resultLabels,
 }: {
   questions: PublicQuestion[];
   action: Action;
   initialAttemptId: string;
   submitLabel?: string;
+  /** Remplace les libellés de validation (quiz à 5 questions de la formation intensive, par exemple). */
+  resultLabels?: { passed: string; notPassed: string; best: string };
 }) {
   const [state, formAction] = useActionState(action, initialQuizState);
   const { t, tr, locale } = useI18n();
@@ -44,8 +47,8 @@ export function QuizForm({
           </p>
           {state.passed !== undefined && (
             <p className="text-sm">
-              {state.passed ? Q.passed : Q.notPassed}
-              {typeof state.bestScore === "number" && <> {fmt(Q.best, { score: state.bestScore })}</>}
+              {state.passed ? (resultLabels?.passed ?? Q.passed) : (resultLabels?.notPassed ?? Q.notPassed)}
+              {typeof state.bestScore === "number" && <> {fmt(resultLabels?.best ?? Q.best, { score: state.bestScore })}</>}
             </p>
           )}
           {state.message && <p className="mt-1 text-sm">{tr(state.message)}</p>}
