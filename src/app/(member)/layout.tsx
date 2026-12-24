@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth/session";
 import { getI18n } from "@/lib/i18n/server";
 import { GuideFab } from "@/components/guide-fab";
+import { aiFeaturesEnabled } from "@/lib/agent/availability";
 
 /** Toute la zone membre exige une session valide (vérifiée côté serveur). */
 export default async function MemberLayout({ children }: { children: React.ReactNode }) {
@@ -29,9 +30,13 @@ export default async function MemberLayout({ children }: { children: React.React
         </div>
       )}
       {children}
-      {/* Réserve d'espace pour que le bouton flottant du guide ne recouvre jamais le bas de page */}
-      <div aria-hidden="true" className="h-20" />
-      <GuideFab label={t.guide.fab} />
+      {aiFeaturesEnabled() && (
+        <>
+          {/* Réserve d'espace pour que le bouton flottant du guide ne recouvre jamais le bas de page */}
+          <div aria-hidden="true" className="h-20" />
+          <GuideFab label={t.guide.fab} />
+        </>
+      )}
     </>
   );
 }

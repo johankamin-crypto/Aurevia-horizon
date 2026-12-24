@@ -8,6 +8,7 @@ import { DisclaimerBanner, DisclaimerFooter } from "@/components/disclaimer";
 import { I18nProvider } from "@/components/i18n-provider";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { NavLink, TabBar } from "@/components/nav-link";
+import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { getI18n } from "@/lib/i18n/server";
 
@@ -44,7 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <NavLink href="/overlap">{t.common.nav.overlap}</NavLink>
                   <NavLink href="/glossaire">{t.common.nav.glossary}</NavLink>
                   <NavLink href="/immobilier">{t.realestate.nav}</NavLink>
-                  <NavLink href="/guide">{t.guide.nav}</NavLink>
+                  {aiFeaturesEnabled() && <NavLink href="/guide">{t.guide.nav}</NavLink>}
                 </nav>
               )}
               <div className="ml-auto flex min-w-0 items-center gap-1 text-sm sm:gap-3">

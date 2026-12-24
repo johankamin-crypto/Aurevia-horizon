@@ -55,6 +55,9 @@ export const guide = defineMessages({
     },
     chat: {
       metaTitle: "Le guide",
+      comingSoonTitle: "Le guide arrive bientôt",
+      comingSoonText:
+        "Le guide pédagogique sera disponible au lancement d'Aurevia Horizon. En attendant, les cours, le glossaire et le questionnaire de profil sont accessibles.",
       title: "Le guide pédagogique",
       intro:
         "Posez vos questions sur les cours, le glossaire ou l'utilisation d'Aurevia Horizon. Le guide explique ; il ne dit jamais quoi acheter ou vendre.",
@@ -144,6 +147,9 @@ export const guide = defineMessages({
     },
     chat: {
       metaTitle: "The guide",
+      comingSoonTitle: "The guide is coming soon",
+      comingSoonText:
+        "The learning guide will be available when Aurevia Horizon launches. In the meantime, the lessons, the glossary and the profile questionnaire are available.",
       title: "The learning guide",
       intro:
         "Ask your questions about the courses, the glossary or how to use Aurevia Horizon. The guide explains; it never tells you what to buy or sell.",
@@ -233,6 +239,9 @@ export const guide = defineMessages({
     },
     chat: {
       metaTitle: "La guía",
+      comingSoonTitle: "La guía llegará pronto",
+      comingSoonText:
+        "La guía pedagógica estará disponible con el lanzamiento de Aurevia Horizon. Mientras tanto, los cursos, el glosario y el cuestionario de perfil están disponibles.",
       title: "La guía pedagógica",
       intro:
         "Haga sus preguntas sobre los cursos, el glosario o el uso de Aurevia Horizon. La guía explica; nunca le dice qué comprar o vender.",

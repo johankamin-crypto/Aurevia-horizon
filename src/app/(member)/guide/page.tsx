@@ -5,6 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getI18n } from "@/lib/i18n/server";
 import { fmt } from "@/lib/i18n/config";
 import { AGENT_DAILY_LIMIT, AGENT_RETENTION_DAYS } from "@/lib/agent/config";
+import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { GuideChat, type GuideMessage } from "./guide-chat";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,6 +35,30 @@ export default async function GuidePage() {
   const { profile } = await requireUser("/guide");
   const { t } = await getI18n();
   const C = t.guide.chat;
+
+  if (!aiFeaturesEnabled()) {
+    return (
+      <div className="mx-auto max-w-3xl space-y-5">
+        <h1 className="text-2xl font-semibold">{C.title}</h1>
+        <section className="card space-y-3">
+          <h2 className="font-semibold">{C.comingSoonTitle}</h2>
+          <p className="text-sm text-ink-soft">{C.comingSoonText}</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/learn" className="btn">
+              {t.common.nav.learn}
+            </Link>
+            <Link href="/glossaire" className="btn-secondary">
+              {t.common.nav.glossary}
+            </Link>
+            <Link href="/questionnaire" className="btn-secondary">
+              {C.profileLink}
+            </Link>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   const supabase = await createSupabaseServerClient();
 
   const since = new Date(Date.now() - AGENT_RETENTION_DAYS * 86_400_000).toISOString();

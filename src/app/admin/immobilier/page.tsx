@@ -1,3 +1,4 @@
+import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/session";
@@ -22,6 +23,7 @@ const ERRORS: Record<string, string> = {
   save: "L'enregistrement a échoué.",
   status: "Le changement de statut a échoué.",
   scan: "La recherche a échoué (voir les journaux).",
+  ai_disabled: "Le robot est en pause jusqu'au lancement : il utilise le crédit IA (AI Gateway), pas encore acheté. Il se réactive avec la variable AI_FEATURES_ENABLED=true dans Vercel.",
 };
 
 interface Row {
@@ -68,11 +70,17 @@ export default async function AdminRealEstatePage({ searchParams }: { searchPara
             la base refuse toute publication contenant une injonction, une promesse de gain ou aucun risque.
           </p>
         </div>
-        <form action={scanRealEstateNow}>
-          <button type="submit" className="btn-secondary">
-            Lancer une recherche maintenant
-          </button>
-        </form>
+        {aiFeaturesEnabled() ? (
+          <form action={scanRealEstateNow}>
+            <button type="submit" className="btn-secondary">
+              Lancer une recherche maintenant
+            </button>
+          </form>
+        ) : (
+          <p className="max-w-xs rounded-md bg-paper px-3 py-2 text-xs text-ink-soft">
+            Robot en pause jusqu&apos;au lancement (crédit IA non acheté) : aucun nouveau projet n&apos;est repéré d&apos;ici là.
+          </p>
+        )}
       </div>
 
       {sp.error && (

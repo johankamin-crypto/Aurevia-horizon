@@ -1,0 +1,61 @@
+# Aurevia Horizon — liste de contrôle du lancement
+
+Mise à jour : 24/12/2026. À suivre dans l'ordre, le jour du passage en production.
+Légende : **[Johan]** = à faire par toi (compte, paiement, décision) · **[Claude]** = je peux le faire avec ton accord.
+
+## 1. Avant le jour J (sans urgence)
+
+- [ ] **[Johan]** Supabase → Authentication → Emails → SMTP Settings : nom d'expéditeur `Aurevia Horizon` → Save changes (laisser le mot de passe vide).
+- [ ] **[Johan]** Relecture juridique : CGV, mentions légales, confidentialité, contenus réglementaires des cours (plafonds, garanties, fiscalité), conditions de parrainage Bricks et Tantiem.
+- [ ] **[Johan]** Choisir et adhérer à un médiateur de la consommation, puis me donner son nom et son site pour les CGV.
+- [ ] **[Johan]** Stripe (test et réel) : décider pour le choix USD/EUR au paiement (Paramètres → Paiements → Adaptive Pricing) ; corriger la description du produit de test (elle ne mentionne pas la formation intensive).
+- [ ] **[Johan]** Stripe en mode réel : finir l'activation du compte (identité, IBAN) si Stripe le demande.
+- [ ] **[Claude]** Compléter le catalogue publié : les fiches de démonstration ont été archivées le 24/12/2026, il ne reste qu'une fiche publiée (le référentiel de 9 333 instruments reste consultable).
+
+## 2. Jour J — paiements en mode réel
+
+Les prix réels existent déjà (créés le 24/12/2026) :
+
+| Élément | Identifiant |
+|---|---|
+| Produit « Aurevia Horizon » | `prod_VrolkJNzaywr9s` |
+| Mensuel 12,99 € TTC | `price_1Uq58FLcvFKHrbkibbf9zfBH` |
+| Annuel 142,89 € TTC (un mois offert) | `price_1Uq58FLcvFKHrbkil9YFc08m` |
+
+- [ ] **[Johan]** Stripe (mode réel) → Développeurs → Clés API : copier la clé secrète live et la coller toi-même dans Vercel (`STRIPE_SECRET_KEY`, type « sensible », Production). Ne jamais l'envoyer dans le chat.
+- [ ] **[Claude]** Créer le webhook Stripe live vers `https://<domaine>/api/webhooks/stripe` (mêmes événements que le webhook de test).
+- [ ] **[Johan]** Copier le secret de signature du webhook live dans Vercel (`STRIPE_WEBHOOK_SECRET`, sensible).
+- [ ] **[Claude]** Vercel : `STRIPE_PRICE_INVESTOR_MONTHLY` et `STRIPE_PRICE_INVESTOR_YEARLY` ← identifiants ci-dessus ; vider `STRIPE_PRICE_INVESTOR_LEGACY` (anciens prix de test).
+- [ ] **[Claude]** Redéployer, puis vérifier la page Offre et le portail client.
+- [ ] **[Johan]** Faire un vrai abonnement avec ta propre carte, vérifier l'accès, puis le résilier ou le rembourser depuis Stripe.
+
+## 3. Jour J — fonctions d'IA (guide et robot immobilier)
+
+Elles sont en « Bientôt disponible » tant que `AI_FEATURES_ENABLED` n'est pas à `true`.
+
+- [ ] **[Johan]** Vercel → AI Gateway : acheter du crédit (budget du projet déjà plafonné à 5 $/mois, alertes à 50/75/100 %).
+- [ ] **[Claude]** Vercel : créer `AI_FEATURES_ENABLED=true` (Production), redéployer, poser une question test au guide.
+- [ ] **[Claude]** Lancer une recherche du robot immobilier depuis l'admin et relire les brouillons avec toi.
+
+## 4. Jour J — tâches automatiques (alertes, rituel mensuel, nettoyage, robot)
+
+Elles sont toutes désactivées (aucune planification `crons` dans `vercel.json`).
+
+- [ ] **[Johan]** Donner ton accord explicite pour l'envoi de vrais e-mails aux membres.
+- [ ] **[Claude]** Ajouter les planifications dans `vercel.json` : nettoyage, réconciliation Stripe, préparation et envoi des alertes, rituel mensuel, robot immobilier (hebdomadaire). Vérifier le premier passage dans les journaux Vercel.
+
+## 5. Domaine et e-mails
+
+- [ ] **[Johan]** Choisir le domaine définitif (aujourd'hui `aurevia-horizon.vercel.app`).
+- [ ] **[Claude]** Brancher le domaine dans Vercel, mettre à jour `NEXT_PUBLIC_APP_URL`, les URL de redirection Supabase et le webhook Stripe.
+
+## 6. Abonnés existants et nettoyage
+
+- [ ] **[Johan]** Tout changement de prix pour de vrais abonnés : les prévenir au moins 30 jours avant l'échéance (CGV, article 3). L'appli ne le fait pas toute seule.
+- [ ] **[Claude]** Retirer ou résilier les comptes et abonnements de test (`mema.kamin1+gratuit@gmail.com`, abonnement test de `mema.kamin1@gmail.com`), sans toucher aux données réelles.
+- [ ] **[Johan]** Supabase → Authentication : activer la protection contre les mots de passe divulgués (avertissement de sécurité restant).
+
+## 7. Vérification finale
+
+- [ ] **[Claude]** Parcours complet en ligne : inscription, connexion, cours gratuits, abonnement réel, formation intensive (démarrage, quiz), journal, alertes, désabonnement, guide.
+- [ ] **[Claude]** Contrôle des alertes de sécurité Supabase et des erreurs Vercel des 24 premières heures.

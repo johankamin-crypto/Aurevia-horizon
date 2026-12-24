@@ -1,5 +1,6 @@
 "use server";
 
+import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -75,6 +76,7 @@ export async function setRealEstateStatus(formData: FormData): Promise<void> {
 /** Lance le robot de repérage tout de suite (consomme du crédit IA : 2 projets nouveaux maximum par plateforme). */
 export async function scanRealEstateNow(): Promise<void> {
   await requireAdmin();
+  if (!aiFeaturesEnabled()) redirect(`${back("draft")}&error=ai_disabled`);
   let summary = "";
   try {
     const results = await runRealEstateScan();

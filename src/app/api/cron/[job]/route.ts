@@ -1,3 +1,4 @@
+import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { optionalServerEnv } from "@/lib/env.server";
@@ -111,6 +112,7 @@ const jobs: Record<string, () => Promise<JobResult>> = {
 
   /** Repérage des projets immobiliers (Bricks, Tantiem) : brouillons seulement, publiés par l'admin. */
   async "realestate-scan"() {
+    if (!aiFeaturesEnabled()) return { skipped: "ai_features_disabled" };
     return { platforms: await runRealEstateScan() };
   },
 

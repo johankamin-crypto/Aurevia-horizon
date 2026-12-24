@@ -1,5 +1,6 @@
 "use server";
 
+import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { revalidatePath } from "next/cache";
 import { generateText } from "ai";
 import { requireUser } from "@/lib/auth/session";
@@ -44,6 +45,8 @@ export async function askGuide(_prev: ActionState, formData: FormData): Promise<
   const { userId, profile } = await requireUser("/guide");
   const { t, locale } = await getI18n();
   const C = t.guide.chat;
+
+  if (!aiFeaturesEnabled()) return { ok: false, message: C.comingSoonText };
 
   const raw = formData.get("question");
   const question = typeof raw === "string" ? raw.trim() : "";

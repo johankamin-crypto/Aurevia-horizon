@@ -147,3 +147,17 @@ test("agent : appel IA uniquement côté serveur, sans clé dans le code, quota 
   const chat = readFileSync("src/app/(member)/guide/guide-chat.tsx", "utf8");
   assert.doesNotMatch(chat, /from "ai"|generateText/);
 });
+
+test("interrupteur IA : guide, bouton flottant, menu, robot et cron en pause tant que AI_FEATURES_ENABLED n'est pas « true »", () => {
+  const avail = readFileSync("src/lib/agent/availability.ts", "utf8");
+  assert.match(avail, /^import "server-only";/);
+  assert.match(avail, /optionalServerEnv\("AI_FEATURES_ENABLED"\) === "true"/);
+  const page = readFileSync("src/app/(member)/guide/page.tsx", "utf8");
+  assert.ok(page.indexOf("if (!aiFeaturesEnabled())") < page.indexOf("createSupabaseServerClient()"), "page du guide");
+  const action = readFileSync("src/app/(member)/guide/actions.ts", "utf8");
+  assert.ok(action.indexOf("if (!aiFeaturesEnabled())") < action.indexOf('supabase.rpc("agent_reserve_message"'), "action du guide : pause avant toute réservation de quota");
+  assert.match(readFileSync("src/app/(member)/layout.tsx", "utf8"), /aiFeaturesEnabled\(\) && \(/);
+  assert.match(readFileSync("src/app/layout.tsx", "utf8"), /aiFeaturesEnabled\(\) && <NavLink href="\/guide">/);
+  assert.match(readFileSync("src/app/api/cron/[job]/route.ts", "utf8"), /if \(!aiFeaturesEnabled\(\)\) return \{ skipped: "ai_features_disabled" \}/);
+  assert.match(readFileSync("src/app/admin/immobilier/actions.ts", "utf8"), /if \(!aiFeaturesEnabled\(\)\) redirect/);
+});
