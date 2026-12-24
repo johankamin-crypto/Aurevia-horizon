@@ -81,7 +81,9 @@ export async function startCheckout(formData: FormData): Promise<void> {
       line_items: [{ price: priceIdFor(tier, interval), quantity: 1 }],
       subscription_data: { metadata: { supabase_user_id: profile.id } },
       allow_promotion_codes: true,
-      locale: "fr",
+      // Paiement en euros uniquement : prix TTC des CGV, sans conversion de devise par Stripe
+      adaptive_pricing: { enabled: false },
+      locale: profile.locale === "en" || profile.locale === "es" ? profile.locale : "fr",
       success_url: `${publicEnv.appUrl}${base}?checkout=success${nextParam}`,
       cancel_url: `${publicEnv.appUrl}${base}?checkout=cancel${nextParam}`,
     });

@@ -6,9 +6,14 @@ Légende : **[Johan]** = à faire par toi (compte, paiement, décision) · **[Cl
 ## 1. Avant le jour J (sans urgence)
 
 - [ ] **[Johan]** Supabase → Authentication → Emails → SMTP Settings : nom d'expéditeur `Aurevia Horizon` → Save changes (laisser le mot de passe vide).
-- [ ] **[Johan]** Relecture juridique : CGV, mentions légales, confidentialité, contenus réglementaires des cours (plafonds, garanties, fiscalité), conditions de parrainage Bricks et Tantiem.
-- [ ] **[Johan]** Choisir et adhérer à un médiateur de la consommation, puis me donner son nom et son site pour les CGV.
-- [ ] **[Johan]** Stripe (test et réel) : décider pour le choix USD/EUR au paiement (Paramètres → Paiements → Adaptive Pricing) ; corriger la description du produit de test (elle ne mentionne pas la formation intensive).
+- [x] **[Claude]** Relecture juridique des trois documents (24/12/2026) : « EI » après le nom, téléphone des hébergeurs, formulaire type de rétractation, rappel de reconduction (L215-1) et confirmation de résiliation (L215-1-1), programme intensif, guide IA, mention « Publicité » sur les liens de parrainage, accès réservé aux majeurs, données d'apprentissage et du guide dans la confidentialité. Bouton renommé « Résilier ou gérer mon abonnement ».
+- [ ] **[Johan]** Me donner un numéro de téléphone à publier (obligatoire pour un entrepreneur individuel : LCEN art. 6 et Code de la consommation L221-5). Un numéro professionnel distinct est possible.
+- [ ] **[Johan]** Confirmer le numéro de TVA intracommunautaire `FR56908351018` dans l'espace professionnel impots.gouv.fr.
+- [ ] **[Johan]** Faire relire les documents par un avocat ou un juriste avant la première vente (la relecture de Claude ne remplace pas un conseil juridique), ainsi que les contenus réglementaires des cours et les conditions de parrainage Bricks et Tantiem.
+- [ ] **[Johan]** Adhérer à un médiateur de la consommation (recommandé : CM2C, cm2c.net), puis me donner son nom, son adresse et son site pour les CGV.
+- [ ] **[Claude]** BLOQUANT avant la première vente : e-mail dédié de rappel de reconduction pour l'abonnement annuel (entre 3 mois et 1 mois avant l'échéance) et e-mail de confirmation de résiliation avec sa date d'effet. Les CGV les annoncent déjà.
+- [x] **[Claude]** Paiement en euros uniquement : Adaptive Pricing désactivé dans le code de la session Checkout (24/12/2026), page de paiement dans la langue du membre.
+- [ ] **[Johan]** Stripe (test) : corriger la description du produit de test (elle ne mentionne pas la formation intensive) — le connecteur ne donne plus accès au mode test.
 - [ ] **[Johan]** Stripe en mode réel : finir l'activation du compte (identité, IBAN) si Stripe le demande.
 - [ ] **[Claude]** Compléter le catalogue publié : les fiches de démonstration ont été archivées le 24/12/2026, il ne reste qu'une fiche publiée (le référentiel de 9 333 instruments reste consultable).
 

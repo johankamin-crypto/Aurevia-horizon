@@ -16,7 +16,17 @@ export const LEGAL_ROUTES: Record<LegalDocId, string> = {
   privacy: "/confidentialite",
 };
 
-const host = (h: { name: string; address: string; website: string }) => `${h.name}, ${h.address} (${h.website})`;
+const host = (h: { name: string; address: string; website: string; contact?: string }) =>
+  `${h.name}, ${h.address} (${h.website}${h.contact ? ` — ${h.contact}` : ""})`;
+
+const phoneFr = P.phone ?? "[À COMPLÉTER — numéro de téléphone]";
+const phoneEn = P.phone ?? "[TO BE COMPLETED — telephone number]";
+const phoneEs = P.phone ?? "[PENDIENTE — número de teléfono]";
+
+/** Modèle de formulaire de rétractation (annexe à l'article R221-1 du Code de la consommation). */
+const withdrawalFormFr = `Modèle de formulaire de rétractation (à compléter et renvoyer uniquement si vous souhaitez vous rétracter) — À l'attention de ${P.legalName}, ${P.address}, ${P.email} : « Je vous notifie par la présente ma rétractation du contrat portant sur la prestation de services ci-dessous : abonnement Aurevia Horizon. Commandé le : … Nom du consommateur : … Adresse du consommateur : … Signature du consommateur (uniquement en cas de notification sur papier) : … Date : … »`;
+const withdrawalFormEn = `Model withdrawal form (complete and return this form only if you wish to withdraw from the contract) — To ${P.legalName}, ${P.address}, ${P.email}: “I hereby give notice that I withdraw from my contract for the provision of the following service: Aurevia Horizon subscription. Ordered on: … Name of consumer: … Address of consumer: … Signature of consumer (only if this form is notified on paper): … Date: …”`;
+const withdrawalFormEs = `Modelo de formulario de desistimiento (complete y envíe este formulario solo si desea desistir del contrato) — A la atención de ${P.legalName}, ${P.address}, ${P.email}: «Por la presente le comunico que desisto de mi contrato de prestación del siguiente servicio: suscripción a Aurevia Horizon. Pedido el: … Nombre del consumidor: … Dirección del consumidor: … Firma del consumidor (solo si el formulario se presenta en papel): … Fecha: …»`;
 
 const mediatorFr = MEDIATOR
   ? `${MEDIATOR.name}, ${MEDIATOR.address} — ${MEDIATOR.website}.`
@@ -37,11 +47,11 @@ const fr: Record<LegalDocId, LegalDoc> = {
       {
         title: "Éditeur du service",
         paragraphs: [
-          `Aurevia Horizon est édité par ${P.name}, ${P.status.fr}.`,
+          `Aurevia Horizon est édité par ${P.legalName}, ${P.status.fr}.`,
           `Siège : ${P.address}.`,
           `SIREN : ${P.siren} — SIRET : ${P.siret} — immatriculé au ${P.register} — code APE ${P.apeCode}.`,
           `N° de TVA intracommunautaire : ${P.vatNumber}.`,
-          `Contact : ${P.email}.`,
+          `Contact : ${P.email} — téléphone : ${phoneFr}.`,
           `Directeur de la publication : ${P.publicationDirector}.`,
         ],
       },
@@ -79,12 +89,14 @@ const fr: Record<LegalDocId, LegalDoc> = {
 
   cgv: {
     title: "Conditions générales de vente et d'utilisation",
-    intro: `Les présentes conditions s'appliquent à toute utilisation d'Aurevia Horizon et à toute souscription d'une offre payante auprès de ${P.name}, ${P.status.fr}, SIRET ${P.siret}, ${P.address}, ${P.email} (« l'éditeur »).`,
+    intro: `Les présentes conditions s'appliquent à toute utilisation d'Aurevia Horizon et à toute souscription d'une offre payante auprès de ${P.legalName}, ${P.status.fr}, SIRET ${P.siret}, ${P.address}, ${P.email} (« l'éditeur »).`,
     sections: [
       {
         title: "1. Objet du service",
         paragraphs: [
-          "Aurevia Horizon permet de tenir un journal d'investissement déclaratif, de consulter des fiches d'information sur des actifs, d'analyser le chevauchement de fonds et de suivre des cours d'éducation financière.",
+          "Aurevia Horizon permet de tenir un journal d'investissement déclaratif, de consulter des fiches d'information sur des actifs, d'analyser le chevauchement de fonds, de suivre des cours d'éducation financière et, pour les abonnés, un programme intensif de 24 cours (un nouveau cours débloqué chaque semaine, chacun suivi d'un quiz).",
+          "Lorsqu'il est disponible, le guide pédagogique répond aux questions des membres à l'aide d'une intelligence artificielle. Ses réponses sont générées automatiquement, peuvent contenir des erreurs et ne constituent jamais un conseil en investissement.",
+          "La rubrique Immobilier présente de façon factuelle des plateformes de financement participatif agréées et des projets publiés par elles. Certains liens vers ces plateformes sont des liens de parrainage : ils sont signalés par la mention « Publicité » et l'éditeur peut percevoir une récompense lorsqu'un membre s'inscrit par leur intermédiaire. Seules les informations de la plateforme font foi.",
           "Le service est purement informatif et pédagogique. Il ne fournit aucun conseil en investissement personnalisé, ne passe aucun ordre, ne détient aucun fonds et ne garantit aucun résultat financier. Les décisions d'investissement relèvent de la seule responsabilité du membre.",
         ],
       },
@@ -93,6 +105,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "La création d'un compte se fait par lien de connexion envoyé à l'adresse e-mail du membre. Le membre garantit l'exactitude de cette adresse et la confidentialité de l'accès à sa messagerie.",
           "L'accès à la formation (cours et glossaire) est gratuit et sans limite de durée.",
+          "Le service est réservé aux personnes majeures (18 ans ou plus) capables de contracter.",
         ],
       },
       {
@@ -114,7 +127,8 @@ const fr: Record<LegalDocId, LegalDoc> = {
         title: "5. Durée, renouvellement et résiliation",
         paragraphs: [
           "L'abonnement est conclu pour la période choisie (un mois ou un an) et se renouvelle automatiquement pour une durée identique, sauf résiliation.",
-          "Le membre peut résilier à tout moment, sans frais, depuis « Gérer mon abonnement » dans son espace Compte. La résiliation prend effet à la fin de la période en cours ; l'accès payant reste ouvert jusqu'à cette date et l'accès gratuit à la formation est conservé.",
+          "Pour l'abonnement annuel, l'éditeur informe le membre, par un e-mail dédié envoyé au plus tôt trois mois et au plus tard un mois avant l'échéance, de la possibilité de ne pas reconduire le contrat (article L215-1 du Code de la consommation). À défaut de cette information, le membre peut résilier gratuitement à tout moment à compter de la reconduction ; les sommes versées pour la période postérieure à la résiliation lui sont alors remboursées.",
+          "Le membre peut résilier à tout moment, sans frais, depuis « Résilier ou gérer mon abonnement » dans son espace Compte. La résiliation prend effet à la fin de la période en cours ; l'accès payant reste ouvert jusqu'à cette date et l'accès gratuit à la formation est conservé. Un e-mail confirme la résiliation et la date à laquelle elle prend effet (article L215-1-1 du Code de la consommation).",
         ],
       },
       {
@@ -122,6 +136,8 @@ const fr: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "Le membre consommateur dispose d'un délai de 14 jours à compter de la souscription pour se rétracter, sans motif (articles L221-18 et suivants du Code de la consommation).",
           `Pour l'exercer, il suffit d'adresser une déclaration claire à ${P.email} (par exemple : « Je me rétracte de mon abonnement Aurevia Horizon souscrit le [date] »). L'éditeur rembourse l'intégralité des sommes versées au plus tard 14 jours après réception, par le même moyen de paiement.`,
+          "Le membre peut aussi utiliser le modèle de formulaire ci-dessous, sans que cela soit obligatoire.",
+          withdrawalFormFr,
         ],
       },
       {
@@ -165,13 +181,15 @@ const fr: Record<LegalDocId, LegalDoc> = {
     sections: [
       {
         title: "Responsable du traitement",
-        paragraphs: [`${P.name}, ${P.status.fr}, ${P.address} — ${P.email}.`],
+        paragraphs: [`${P.legalName}, ${P.status.fr}, ${P.address} — ${P.email}.`],
       },
       {
         title: "Données traitées",
         paragraphs: [
           "Compte : adresse e-mail, langue choisie, rôle, formule et dates d'abonnement.",
           "Contenus saisis par le membre : lignes du journal d'investissement déclaratif et leurs révisions, préférences d'alertes, progression dans les cours.",
+          "Apprentissage : réponses au questionnaire de départ (point de départ, niveau ressenti), résultats des quiz, inscription et progression dans le programme intensif.",
+          "Guide pédagogique (lorsqu'il est disponible) : les questions posées et les réponses générées. Merci de ne pas y saisir d'informations sensibles (santé, coordonnées bancaires, etc.).",
           "Paiement : identifiants client et d'abonnement attribués par le prestataire de paiement, statut des paiements. Les données de carte sont traitées uniquement par ce prestataire.",
           "Données techniques : journaux de connexion et de sécurité (dont l'adresse IP), compteurs anti-abus, historique d'envoi des e-mails.",
           "Le service ne demande aucune donnée relative à vos comptes bancaires ou titres réels.",
@@ -191,6 +209,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "Données du compte et contenus : pendant toute la durée du compte, puis supprimées dans un délai de 3 mois après la clôture du compte.",
           "Vous pouvez supprimer à tout moment et définitivement vos lignes de journal depuis votre espace.",
+          "Échanges avec le guide pédagogique : 30 jours, puis suppression automatique.",
           `Journaux techniques (événements de paiement traités, historique des alertes) : ${LOGS} jours.`,
           "Pièces comptables et factures : 10 ans (article L123-22 du Code de commerce).",
         ],
@@ -204,6 +223,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
           `Paiement : ${host(HOSTS.stripe)}.`,
           `Envoi des e-mails : ${host(HOSTS.resend)}.`,
           `Limitation de débit (anti-abus) : ${host(HOSTS.upstash)}.`,
+          `Guide pédagogique (uniquement lorsqu'il est disponible) : passerelle d'IA de ${HOSTS.vercel.name}, puis modèle d'IA de ${host(HOSTS.anthropic)}. Seuls le texte des questions et le contexte pédagogique nécessaire leur sont transmis.`,
         ],
       },
       {
@@ -245,11 +265,11 @@ const en: Record<LegalDocId, LegalDoc> = {
       {
         title: "Publisher",
         paragraphs: [
-          `Aurevia Horizon is published by ${P.name}, ${P.status.en}.`,
+          `Aurevia Horizon is published by ${P.legalName}, ${P.status.en}.`,
           `Registered office: ${P.address}.`,
           `SIREN: ${P.siren} — SIRET: ${P.siret} — registered with the French National Business Register (RNE) — APE code ${P.apeCode}.`,
           `EU VAT number: ${P.vatNumber}.`,
-          `Contact: ${P.email}.`,
+          `Contact: ${P.email} — telephone: ${phoneEn}.`,
           `Director of publication: ${P.publicationDirector}.`,
         ],
       },
@@ -287,12 +307,14 @@ const en: Record<LegalDocId, LegalDoc> = {
 
   cgv: {
     title: "Terms and conditions of sale and use",
-    intro: `These terms apply to any use of Aurevia Horizon and to any subscription to a paid plan with ${P.name}, ${P.status.en}, SIRET ${P.siret}, ${P.address}, ${P.email} (“the publisher”).`,
+    intro: `These terms apply to any use of Aurevia Horizon and to any subscription to a paid plan with ${P.legalName}, ${P.status.en}, SIRET ${P.siret}, ${P.address}, ${P.email} (“the publisher”).`,
     sections: [
       {
         title: "1. Purpose of the service",
         paragraphs: [
-          "Aurevia Horizon lets members keep a self-reported investment journal, read information sheets on assets, analyse fund overlap and follow financial education courses.",
+          "Aurevia Horizon lets members keep a self-reported investment journal, read information sheets on assets, analyse fund overlap, follow financial education courses and, for subscribers, an intensive programme of 24 lessons (a new lesson unlocked each week, each followed by a quiz).",
+          "When available, the learning guide answers members' questions using artificial intelligence. Its answers are generated automatically, may contain errors and never constitute investment advice.",
+          "The Real estate section presents, factually, authorised crowdfunding platforms and the projects they publish. Some links to these platforms are referral links: they are marked “Advertising” and the publisher may receive a reward when a member signs up through them. Only the platform's own information is authoritative.",
           "The service is purely informative and educational. It provides no personalised investment advice, places no orders, holds no funds and guarantees no financial outcome. Investment decisions remain the member's sole responsibility.",
         ],
       },
@@ -301,6 +323,7 @@ const en: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "An account is created through a sign-in link sent to the member's e-mail address. The member is responsible for the accuracy of that address and for keeping access to their mailbox confidential.",
           "Access to learning (courses and glossary) is free, with no time limit.",
+          "The service is reserved for adults (18 or over) with legal capacity to contract.",
         ],
       },
       {
@@ -322,7 +345,8 @@ const en: Record<LegalDocId, LegalDoc> = {
         title: "5. Term, renewal and cancellation",
         paragraphs: [
           "The subscription runs for the chosen period (one month or one year) and renews automatically for the same period unless cancelled.",
-          "The member may cancel at any time, free of charge, from “Manage my subscription” in their Account area. Cancellation takes effect at the end of the current period; paid access remains open until then and free access to learning is kept.",
+          "For the annual subscription, the publisher informs the member, by a dedicated e-mail sent no earlier than three months and no later than one month before the renewal date, of the option not to renew the contract (Article L215-1 of the French Consumer Code). Failing this, the member may cancel free of charge at any time from the renewal; sums paid for the period after cancellation are then refunded.",
+          "The member may cancel at any time, free of charge, from “Cancel or manage my subscription” in their Account area. Cancellation takes effect at the end of the current period; paid access remains open until then and free access to learning is kept. An e-mail confirms the cancellation and the date it takes effect (Article L215-1-1 of the French Consumer Code).",
         ],
       },
       {
@@ -330,6 +354,8 @@ const en: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "A consumer member has 14 days from subscription to withdraw, without giving a reason (Articles L221-18 et seq. of the French Consumer Code).",
           `To do so, simply send a clear statement to ${P.email} (for example: “I withdraw from my Aurevia Horizon subscription taken out on [date]”). The publisher refunds all sums paid within 14 days of receipt, using the same means of payment.`,
+          "The member may also use the model form below, but is not required to.",
+          withdrawalFormEn,
         ],
       },
       {
@@ -373,13 +399,15 @@ const en: Record<LegalDocId, LegalDoc> = {
     sections: [
       {
         title: "Data controller",
-        paragraphs: [`${P.name}, ${P.status.en}, ${P.address} — ${P.email}.`],
+        paragraphs: [`${P.legalName}, ${P.status.en}, ${P.address} — ${P.email}.`],
       },
       {
         title: "Data processed",
         paragraphs: [
           "Account: e-mail address, chosen language, role, plan and subscription dates.",
           "Content entered by the member: self-reported investment journal lines and their reviews, alert preferences, course progress.",
+          "Learning: answers to the starting questionnaire (starting point, self-assessed level), quiz results, enrolment and progress in the intensive programme.",
+          "Learning guide (when available): the questions asked and the generated answers. Please do not enter sensitive information (health, bank details, etc.).",
           "Payment: customer and subscription identifiers assigned by the payment provider, payment status. Card data is processed only by that provider.",
           "Technical data: sign-in and security logs (including IP address), anti-abuse counters, e-mail sending history.",
           "The service does not ask for any data about your actual bank or securities accounts.",
@@ -399,6 +427,7 @@ const en: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "Account data and content: for as long as the account exists, then deleted within 3 months of account closure.",
           "You can permanently delete your journal lines at any time from your area.",
+          "Conversations with the learning guide: 30 days, then automatically deleted.",
           `Technical logs (processed payment events, alert history): ${LOGS} days.`,
           "Accounting records and invoices: 10 years (Article L123-22 of the French Commercial Code).",
         ],
@@ -412,6 +441,7 @@ const en: Record<LegalDocId, LegalDoc> = {
           `Payment: ${host(HOSTS.stripe)}.`,
           `E-mail delivery: ${host(HOSTS.resend)}.`,
           `Rate limiting (anti-abuse): ${host(HOSTS.upstash)}.`,
+          `Learning guide (only when available): AI gateway of ${HOSTS.vercel.name}, then AI model of ${host(HOSTS.anthropic)}. Only the text of the questions and the necessary learning context are sent to them.`,
         ],
       },
       {
@@ -453,11 +483,11 @@ const es: Record<LegalDocId, LegalDoc> = {
       {
         title: "Editor del servicio",
         paragraphs: [
-          `Aurevia Horizon es editado por ${P.name}, ${P.status.es}.`,
+          `Aurevia Horizon es editado por ${P.legalName}, ${P.status.es}.`,
           `Domicilio social: ${P.address}.`,
           `SIREN: ${P.siren} — SIRET: ${P.siret} — inscrito en el Registro Nacional de Empresas francés (RNE) — código APE ${P.apeCode}.`,
           `N.º de IVA intracomunitario: ${P.vatNumber}.`,
-          `Contacto: ${P.email}.`,
+          `Contacto: ${P.email} — teléfono: ${phoneEs}.`,
           `Director de la publicación: ${P.publicationDirector}.`,
         ],
       },
@@ -495,12 +525,14 @@ const es: Record<LegalDocId, LegalDoc> = {
 
   cgv: {
     title: "Condiciones generales de venta y de uso",
-    intro: `Estas condiciones se aplican a todo uso de Aurevia Horizon y a toda suscripción de una oferta de pago con ${P.name}, ${P.status.es}, SIRET ${P.siret}, ${P.address}, ${P.email} («el editor»).`,
+    intro: `Estas condiciones se aplican a todo uso de Aurevia Horizon y a toda suscripción de una oferta de pago con ${P.legalName}, ${P.status.es}, SIRET ${P.siret}, ${P.address}, ${P.email} («el editor»).`,
     sections: [
       {
         title: "1. Objeto del servicio",
         paragraphs: [
-          "Aurevia Horizon permite llevar un diario de inversión declarativo, consultar fichas informativas sobre activos, analizar el solapamiento de fondos y seguir cursos de educación financiera.",
+          "Aurevia Horizon permite llevar un diario de inversión declarativo, consultar fichas informativas sobre activos, analizar el solapamiento de fondos, seguir cursos de educación financiera y, para los suscriptores, un programa intensivo de 24 lecciones (una nueva lección desbloqueada cada semana, cada una seguida de un cuestionario).",
+          "Cuando está disponible, la guía pedagógica responde a las preguntas de los miembros mediante inteligencia artificial. Sus respuestas se generan automáticamente, pueden contener errores y nunca constituyen asesoramiento de inversión.",
+          "La sección Inmobiliario presenta de forma objetiva plataformas de financiación participativa autorizadas y los proyectos que publican. Algunos enlaces a estas plataformas son enlaces de recomendación: se señalan con la mención «Publicidad» y el editor puede recibir una recompensa cuando un miembro se registra a través de ellos. Solo la información de la plataforma es determinante.",
           "El servicio es puramente informativo y pedagógico. No presta asesoramiento de inversión personalizado, no transmite órdenes, no custodia fondos y no garantiza ningún resultado financiero. Las decisiones de inversión son responsabilidad exclusiva del miembro.",
         ],
       },
@@ -509,6 +541,7 @@ const es: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "La cuenta se crea mediante un enlace de acceso enviado a la dirección de correo del miembro. El miembro responde de la exactitud de esa dirección y de la confidencialidad del acceso a su buzón.",
           "El acceso a la formación (cursos y glosario) es gratuito y sin límite de tiempo.",
+          "El servicio está reservado a personas mayores de edad (18 años o más) con capacidad para contratar.",
         ],
       },
       {
@@ -530,7 +563,8 @@ const es: Record<LegalDocId, LegalDoc> = {
         title: "5. Duración, renovación y cancelación",
         paragraphs: [
           "La suscripción se contrata por el periodo elegido (un mes o un año) y se renueva automáticamente por el mismo periodo, salvo cancelación.",
-          "El miembro puede cancelar en cualquier momento, sin coste, desde «Gestionar mi suscripción» en su espacio Cuenta. La cancelación surte efecto al final del periodo en curso; el acceso de pago se mantiene hasta esa fecha y se conserva el acceso gratuito a la formación.",
+          "Para la suscripción anual, el editor informa al miembro, mediante un correo específico enviado como pronto tres meses y como tarde un mes antes del vencimiento, de la posibilidad de no renovar el contrato (artículo L215-1 del Código de Consumo francés). En su defecto, el miembro puede cancelar gratuitamente en cualquier momento a partir de la renovación; en ese caso se le reembolsan los importes abonados por el periodo posterior a la cancelación.",
+          "El miembro puede cancelar en cualquier momento, sin coste, desde «Cancelar o gestionar mi suscripción» en su espacio Cuenta. La cancelación surte efecto al final del periodo en curso; el acceso de pago se mantiene hasta esa fecha y se conserva el acceso gratuito a la formación. Un correo confirma la cancelación y la fecha en que surte efecto (artículo L215-1-1 del Código de Consumo francés).",
         ],
       },
       {
@@ -538,6 +572,8 @@ const es: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "El miembro consumidor dispone de 14 días desde la suscripción para desistir, sin indicar el motivo (artículos L221-18 y siguientes del Código de Consumo francés).",
           `Para ejercerlo, basta con enviar una declaración clara a ${P.email} (por ejemplo: «Desisto de mi suscripción a Aurevia Horizon contratada el [fecha]»). El editor reembolsa la totalidad de los importes abonados en un plazo máximo de 14 días desde su recepción, por el mismo medio de pago.`,
+          "El miembro también puede utilizar el modelo de formulario siguiente, sin que sea obligatorio.",
+          withdrawalFormEs,
         ],
       },
       {
@@ -581,13 +617,15 @@ const es: Record<LegalDocId, LegalDoc> = {
     sections: [
       {
         title: "Responsable del tratamiento",
-        paragraphs: [`${P.name}, ${P.status.es}, ${P.address} — ${P.email}.`],
+        paragraphs: [`${P.legalName}, ${P.status.es}, ${P.address} — ${P.email}.`],
       },
       {
         title: "Datos tratados",
         paragraphs: [
           "Cuenta: dirección de correo, idioma elegido, rol, plan y fechas de suscripción.",
           "Contenidos introducidos por el miembro: líneas del diario de inversión declarativo y sus revisiones, preferencias de alertas, progreso en los cursos.",
+          "Aprendizaje: respuestas al cuestionario inicial (punto de partida, nivel percibido), resultados de los cuestionarios, inscripción y progreso en el programa intensivo.",
+          "Guía pedagógica (cuando está disponible): las preguntas planteadas y las respuestas generadas. Le rogamos que no introduzca información sensible (salud, datos bancarios, etc.).",
           "Pago: identificadores de cliente y de suscripción asignados por el proveedor de pagos, estado de los pagos. Los datos de tarjeta los trata únicamente ese proveedor.",
           "Datos técnicos: registros de acceso y de seguridad (incluida la dirección IP), contadores antiabuso, historial de envío de correos.",
           "El servicio no solicita ningún dato sobre sus cuentas bancarias o de valores reales.",
@@ -607,6 +645,7 @@ const es: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "Datos de la cuenta y contenidos: mientras exista la cuenta; después se suprimen en un plazo de 3 meses tras su cierre.",
           "Puede suprimir definitivamente las líneas de su diario en cualquier momento desde su espacio.",
+          "Conversaciones con la guía pedagógica: 30 días; después se suprimen automáticamente.",
           `Registros técnicos (eventos de pago procesados, historial de alertas): ${LOGS} días.`,
           "Documentos contables y facturas: 10 años (artículo L123-22 del Código de Comercio francés).",
         ],
@@ -620,6 +659,7 @@ const es: Record<LegalDocId, LegalDoc> = {
           `Pago: ${host(HOSTS.stripe)}.`,
           `Envío de correos: ${host(HOSTS.resend)}.`,
           `Limitación de frecuencia (antiabuso): ${host(HOSTS.upstash)}.`,
+          `Guía pedagógica (solo cuando está disponible): pasarela de IA de ${HOSTS.vercel.name} y, después, modelo de IA de ${host(HOSTS.anthropic)}. Solo se les transmiten el texto de las preguntas y el contexto pedagógico necesario.`,
         ],
       },
       {

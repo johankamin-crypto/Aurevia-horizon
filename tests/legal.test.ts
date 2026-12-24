@@ -55,3 +55,25 @@ test("pages légales : routes publiques existantes et liées dans le pied de pag
   }
   for (const key of ["mentions", "cgv", "privacy"]) assert.ok(footer.includes(`LEGAL_ROUTES.${key}`), key);
 });
+
+test("pages légales : nom suivi de « EI », formulaire de rétractation, rappel de reconduction, parrainage signalé (fr, en, es)", () => {
+  assert.match(PUBLISHER.legalName, / EI$/);
+  for (const locale of LOCALES) {
+    const all = (id: LegalDocId) => {
+      const d = getLegalDoc(locale, id);
+      return [d.intro, ...d.sections.flatMap((s) => [s.title, ...s.paragraphs])].join("\n");
+    };
+    for (const id of Object.keys(LEGAL_ROUTES) as LegalDocId[]) assert.ok(all(id).includes(PUBLISHER.legalName), `${locale}/${id} : nom avec EI`);
+    const cgv = all("cgv");
+    assert.ok(cgv.includes("R221-1") || /formulaire|form|formulario/i.test(cgv), `${locale} : formulaire de rétractation`);
+    assert.ok(cgv.includes("L215-1") && cgv.includes("L215-1-1"), `${locale} : reconduction et confirmation de résiliation`);
+    assert.match(cgv, /Publicité|Advertising|Publicidad/, `${locale} : liens de parrainage signalés`);
+    assert.match(cgv, /18/, `${locale} : réservé aux majeurs`);
+    assert.ok(all("privacy").includes("Anthropic"), `${locale} : sous-traitant du guide IA`);
+  }
+});
+
+test("paiement : Checkout en euros uniquement (pas de conversion de devise par Stripe)", () => {
+  const src = readFileSync("src/app/(member)/account/actions.ts", "utf8");
+  assert.match(src, /adaptive_pricing:\s*\{\s*enabled:\s*false\s*\}/);
+});

@@ -41,7 +41,7 @@ export const realestate = defineMessages({
     amfCheck: "Vérifier sur le registre de l'AMF",
     website: "Site officiel",
     referralCta: "S'inscrire via mon lien de parrainage",
-    referralNote: "Lien de parrainage : l'éditeur d'Aurevia Horizon peut recevoir une récompense si vous vous inscrivez.",
+    referralNote: "Publicité — lien de parrainage : l'éditeur d'Aurevia Horizon peut recevoir une récompense si vous vous inscrivez.",
     projectsTitle: "Projets repérés",
     projectsIntro:
       "Projets publiés récemment par ces plateformes, résumés de façon factuelle à partir de leurs pages publiques et relus avant publication. Les informations peuvent avoir changé : seule la page de la plateforme fait foi.",
@@ -94,7 +94,7 @@ export const realestate = defineMessages({
     amfCheck: "Check on the AMF register",
     website: "Official website",
     referralCta: "Sign up with my referral link",
-    referralNote: "Referral link: the publisher of Aurevia Horizon may receive a reward if you sign up.",
+    referralNote: "Advertising — referral link: the publisher of Aurevia Horizon may receive a reward if you sign up.",
     projectsTitle: "Projects spotted",
     projectsIntro:
       "Projects recently published by these platforms, summarised factually from their public pages and reviewed before publication. Details may have changed: only the platform's page is authoritative.",
@@ -147,7 +147,7 @@ export const realestate = defineMessages({
     amfCheck: "Comprobar en el registro de la AMF",
     website: "Sitio oficial",
     referralCta: "Registrarse con mi enlace de patrocinio",
-    referralNote: "Enlace de patrocinio: el editor de Aurevia Horizon puede recibir una recompensa si usted se registra.",
+    referralNote: "Publicidad — enlace de patrocinio: el editor de Aurevia Horizon puede recibir una recompensa si usted se registra.",
     projectsTitle: "Proyectos detectados",
     projectsIntro:
       "Proyectos publicados recientemente por estas plataformas, resumidos de forma objetiva a partir de sus páginas públicas y revisados antes de su publicación. Los datos pueden haber cambiado: solo la página de la plataforma es válida.",
