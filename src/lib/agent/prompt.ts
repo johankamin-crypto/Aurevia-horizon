@@ -52,7 +52,7 @@ const APP_FEATURES = [
   "/assets/etf : le référentiel officiel (ETF de la zone euro, actions US, actions BRVM) avec liens vers les sources officielles et bouton « Ajouter au journal ».",
   "/journal : le journal d'investissement déclaratif (abonnement) : l'utilisateur y note SES PROPRES intentions mensuelles, sa thèse et son critère de révision ; totaux séparés par devise.",
   "/overlap : le vérificateur de chevauchement entre ETF (abonnement).",
-  "/account : le compte (langue, e-mails d'alerte, abonnement à 9,99 € par mois ou 119,88 € par an).",
+  "/account : le compte (langue, e-mails d'alerte, abonnement à 12,99 € par mois ou 142,89 € par an).",
 ];
 
 /** Expressions que le contrôle de conformité bloque, même en négation : à éviter. */
