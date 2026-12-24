@@ -3,14 +3,14 @@ import Link from "next/link";
 import { localizedGlossary } from "@/lib/learn/localize";
 import { INTL_TAG } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
+import { pageSocial } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   return {
     title: t.learn.glossary.title,
     description: t.learn.glossary.intro,
-    alternates: { canonical: "/glossaire" },
-    openGraph: { title: t.learn.glossary.title, description: t.learn.glossary.intro, url: "/glossaire" },
+    ...pageSocial(t.learn.glossary.title, t.learn.glossary.intro, "/glossaire", locale),
   };
 }
 

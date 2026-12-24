@@ -26,7 +26,7 @@ test("référencement : titres et descriptions d'accueil présents, longueurs ra
   for (const locale of LOCALES) {
     const M = common[locale].meta;
     assert.ok(M.homeTitle.length >= 30 && M.homeTitle.length <= 75, `${locale} : titre ${M.homeTitle.length} car.`);
-    assert.ok(M.homeDescription.length >= 120 && M.homeDescription.length <= 230, `${locale} : description ${M.homeDescription.length} car.`);
+    assert.ok(M.homeDescription.length >= 110 && M.homeDescription.length <= 160, `${locale} : description ${M.homeDescription.length} car.`);
     assert.deepEqual(findPrescriptiveTerms(`${M.homeTitle} ${M.homeDescription} ${M.ogAlt} ${M.ogTagline} ${M.ogText}`), [], locale);
   }
 });
@@ -36,4 +36,12 @@ test("référencement : description coupée proprement à 160 caractères", () =
   const long = "Les présentes conditions s'appliquent à toute utilisation d'Aurevia Horizon et à toute souscription d'une offre payante auprès de l'éditeur, entrepreneur individuel, avec un texte encore plus long.";
   const d = metaDescription(long);
   assert.ok(d.length <= 160 && d.endsWith("…") && !d.includes("  "), d);
+});
+
+test("référencement : chaque page publique répète l'image d'aperçu (sinon elle disparaît)", () => {
+  for (const f of ["src/app/page.tsx", "src/app/glossaire/page.tsx", "src/components/legal-page.tsx"]) {
+    const src = readFileSync(f, "utf8");
+    assert.match(src, /pageSocial\(/, f);
+    assert.doesNotMatch(src, /openGraph: \{/, `${f} : openGraph défini sans image`);
+  }
 });

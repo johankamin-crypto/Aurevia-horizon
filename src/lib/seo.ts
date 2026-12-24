@@ -65,3 +65,21 @@ export function metaDescription(text: string, max = 160): string {
   const lastSpace = cut.lastIndexOf(" ");
   return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.\-–—(]+$/, "")}…`;
 }
+
+/** Image d'aperçu commune (src/app/opengraph-image.tsx), 1200 × 630. */
+export const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630 } as const;
+
+/**
+ * Aperçu de partage d'une page publique. Une page qui définit son propre
+ * « openGraph » remplace celui de la racine : l'image doit donc être répétée ici.
+ */
+/** Code de langue Open Graph de chaque interface. */
+export const OG_LOCALE = { fr: "fr_FR", en: "en_GB", es: "es_ES" } as const;
+
+export function pageSocial(title: string, description: string, path: string, locale: keyof typeof OG_LOCALE) {
+  return {
+    alternates: { canonical: path },
+    openGraph: { type: "website" as const, siteName: SITE_NAME, locale: OG_LOCALE[locale], title, description, url: path, images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image" as const, title, description, images: [OG_IMAGE.url] },
+  };
+}

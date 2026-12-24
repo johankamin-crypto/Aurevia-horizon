@@ -2,7 +2,7 @@ import { fmt, INTL_TAG } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 import { getLegalDoc, LEGAL_ROUTES, type LegalDocId } from "@/lib/legal/documents";
 import { LEGAL_UPDATED_AT, MEDIATOR } from "@/lib/legal/identity";
-import { metaDescription } from "@/lib/seo";
+import { metaDescription, pageSocial } from "@/lib/seo";
 
 /** Page légale (mentions, CGV, confidentialité) : contenu statique, fr / en / es, sans requête base. */
 export async function LegalPage({ id }: { id: LegalDocId }) {
@@ -39,7 +39,6 @@ export async function legalMetadata(id: LegalDocId) {
   return {
     title: doc.title,
     description,
-    alternates: { canonical: LEGAL_ROUTES[id] },
-    openGraph: { title: doc.title, description, url: LEGAL_ROUTES[id] },
+    ...pageSocial(doc.title, description, LEGAL_ROUTES[id], locale),
   };
 }

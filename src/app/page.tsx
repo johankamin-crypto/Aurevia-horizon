@@ -3,16 +3,15 @@ import Link from "next/link";
 import { HorizonSun } from "@/components/brand";
 import { getI18n } from "@/lib/i18n/server";
 import { getCurrentUserId } from "@/lib/auth/session";
+import { pageSocial } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const M = t.common.meta;
   return {
     title: { absolute: M.homeTitle },
     description: M.homeDescription,
-    alternates: { canonical: "/" },
-    openGraph: { title: M.homeTitle, description: M.homeDescription, url: "/" },
-    twitter: { title: M.homeTitle, description: M.homeDescription },
+    ...pageSocial(M.homeTitle, M.homeDescription, "/", locale),
   };
 }
 

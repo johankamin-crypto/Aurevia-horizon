@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/nunito-sans";
@@ -12,7 +12,10 @@ import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { getI18n } from "@/lib/i18n/server";
 import { publicEnv } from "@/lib/env.public";
-import { isIndexableHost, SITE_NAME, siteUrl } from "@/lib/seo";
+import { isIndexableHost, OG_LOCALE, SITE_NAME, siteUrl } from "@/lib/seo";
+
+/** Mobile : largeur de l'écran, zoom laissé libre (accessibilité), barre du navigateur aux couleurs du site. */
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b1830", colorScheme: "light" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getI18n();
@@ -27,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
-      locale: { fr: "fr_FR", en: "en_GB", es: "es_ES" }[locale],
+      locale: OG_LOCALE[locale],
       title: SITE_NAME,
       description: t.common.meta.description,
     },
