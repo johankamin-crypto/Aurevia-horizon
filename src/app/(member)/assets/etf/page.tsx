@@ -13,6 +13,7 @@ import {
 } from "@/lib/reference/queries";
 import { fmt, INTL_TAG } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
+import { rateLimit } from "@/lib/connectors/rate-limit";
 import { formatIsoDate } from "@/lib/domain/dates";
 import { addReferenceToJournal } from "./actions";
 
@@ -47,12 +48,16 @@ export default async function ReferencePage({
   const sp = await searchParams;
   const { t, locale } = await getI18n();
   const R = t.reference;
-  const f = parseReferenceFilters(sp);
+  const parsed = parseReferenceFilters(sp);
+  // Recherche texte non mise en cache : débit limité par membre (comme le catalogue)
+  const searchLimited = Boolean(parsed.q) && !(await rateLimit("search", profile.id)).allowed;
+  const f = searchLimited ? { ...parsed, q: null } : parsed;
   const canJournal = canUseFeature(profile, "journal");
   const { items, total, pageCount, dataAsOf } = await getReferencePage(f);
   const nf = new Intl.NumberFormat(INTL_TAG[locale]);
   const back = hrefFor(f, {});
-  const errorText = sp.error === "currency" ? R.currencyUnsupported : sp.error === "rate_limited" ? R.rateLimited : sp.error ? R.addError : null;
+  const errorText =
+    sp.error === "currency" ? R.currencyUnsupported : sp.error === "rate_limited" || searchLimited ? R.rateLimited : sp.error ? R.addError : null;
   const siteLabel: Record<OfficialSite, string> = {
     euronextParis: R.siteEuronextParis,
     euronext: R.siteEuronext,

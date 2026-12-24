@@ -58,6 +58,7 @@ export const dashboard = defineMessages({
       other: "Événement",
     },
     alertsLink: "Réglages des alertes",
+    partial: "Certaines informations n'ont pas pu être chargées. Rechargez la page dans un instant.",
   },
   en: {
     nav: "Dashboard",
@@ -111,6 +112,7 @@ export const dashboard = defineMessages({
       other: "Event",
     },
     alertsLink: "Alert settings",
+    partial: "Some information could not be loaded. Reload the page in a moment.",
   },
   es: {
     nav: "Panel",
@@ -165,5 +167,6 @@ export const dashboard = defineMessages({
       other: "Evento",
     },
     alertsLink: "Ajustes de alertas",
+    partial: "Parte de la información no se ha podido cargar. Vuelva a cargar la página en un momento.",
   },
 });

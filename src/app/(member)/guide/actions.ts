@@ -3,7 +3,7 @@
 import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { revalidatePath } from "next/cache";
 import { generateText } from "ai";
-import { hasOwnJournalEntries, requireUser } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/session";
 import { canUseFeature } from "@/lib/auth/entitlements";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { releaseAgentQuestion, saveAgentReply } from "@/lib/agent/store";
@@ -73,7 +73,6 @@ export async function askGuide(_prev: ActionState, formData: FormData): Promise<
     return { ok: false, message: C.failed };
   }
   const questionId = Number((reserved as { id?: number } | null)?.id);
-  const journalReadable = canUseFeature(profile, "journal") || (await hasOwnJournalEntries());
 
   try {
     // 2. Contexte : profil d'apprentissage, cours validés, derniers échanges
@@ -88,18 +87,17 @@ export async function askGuide(_prev: ActionState, formData: FormData): Promise<
         .order("id", { ascending: false })
         .limit(AGENT_HISTORY_MESSAGES),
       getMyProgress(userId),
-      // Journal : chiffres déclarés et noms de fiches uniquement (jamais personal_thesis ni personal_review_trigger)
-      journalReadable
-        ? supabase
-            .from("investment_journal_entries")
-            .select("account_wrapper, monthly_amount, monthly_currency, is_active, horizon, assets(name, ticker)")
-            .limit(200)
-        : Promise.resolve({ data: null, error: null }),
-      journalReadable
-        ? supabase.from("journal_reviews").select("period_month").order("period_month", { ascending: false }).limit(1).maybeSingle()
-        : Promise.resolve({ data: null, error: null }),
+      // Journal : chiffres déclarés et noms de fiches uniquement (jamais personal_thesis ni personal_review_trigger).
+      // La RLS ne renvoie que les lignes du membre : un membre sans journal reçoit une liste vide.
+      supabase
+        .from("investment_journal_entries")
+        .select("account_wrapper, monthly_amount, monthly_currency, is_active, horizon, assets(name, ticker)")
+        .limit(200),
+      supabase.from("journal_reviews").select("period_month").order("period_month", { ascending: false }).limit(1).maybeSingle(),
     ]);
     if (entriesRes.error) throw entriesRes.error;
+    // Abonné, ou ancien abonné qui a encore des lignes (lecture seule) ; sinon : pas de résumé transmis
+    const journalReadable = canUseFeature(profile, "journal") || (entriesRes.data?.length ?? 0) > 0;
     const portfolioFacts = journalReadable
       ? buildPortfolioFacts({
           entries: (entriesRes.data ?? []) as unknown as FactsEntry[],

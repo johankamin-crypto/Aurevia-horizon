@@ -12,6 +12,7 @@ import { priceIdFor } from "@/lib/stripe/plans";
 import { publicEnv } from "@/lib/env.public";
 import { ConfigError } from "@/lib/env.server";
 import { rateLimit } from "@/lib/connectors/rate-limit";
+import { checkoutIdempotencyKey } from "@/lib/billing/idempotency";
 import { captureError } from "@/lib/connectors/monitoring";
 import { userMessageForDbError } from "@/lib/db/errors";
 import { fieldErrors, profileSettingsSchema } from "@/lib/domain/schemas";
@@ -74,6 +75,9 @@ export async function startCheckout(formData: FormData): Promise<void> {
   let url: string | null = null;
   try {
     const customerId = await ensureStripeCustomer(profile);
+    const locale = profile.locale === "en" || profile.locale === "es" ? profile.locale : "fr";
+    // Double-clic, deux onglets ou rafale : mêmes paramètres => même clé => Stripe renvoie la même session
+    const idempotencyKey = checkoutIdempotencyKey(profile.id, { customerId, tier, interval, origin, next: nextParam, locale });
     const session = await getStripe().checkout.sessions.create({
       mode: "subscription",
       customer: customerId,
@@ -83,10 +87,10 @@ export async function startCheckout(formData: FormData): Promise<void> {
       allow_promotion_codes: true,
       // Paiement en euros uniquement : prix TTC des CGV, sans conversion de devise par Stripe
       adaptive_pricing: { enabled: false },
-      locale: profile.locale === "en" || profile.locale === "es" ? profile.locale : "fr",
+      locale,
       success_url: `${publicEnv.appUrl}${base}?checkout=success${nextParam}`,
       cancel_url: `${publicEnv.appUrl}${base}?checkout=cancel${nextParam}`,
-    });
+    }, { idempotencyKey });
     url = session.url;
   } catch (error) {
     captureError(error, { action: "startCheckout" });

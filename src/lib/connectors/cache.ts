@@ -1,6 +1,7 @@
 import "server-only";
 import { getRedis } from "./redis";
 import { captureError } from "./monitoring";
+import { createSingleFlight } from "./resilience";
 
 /**
  * Cache partagé côté serveur (catalogue publié, cotations, overlap, cours/quiz).
@@ -14,7 +15,7 @@ import { captureError } from "./monitoring";
  */
 
 const PREFIX = "ah:cache:v1:";
-const inflight = new Map<string, Promise<unknown>>();
+const singleFlight = createSingleFlight();
 
 export async function cached<T>(key: string, ttlSeconds: number, loader: () => Promise<T>): Promise<T> {
   const fullKey = PREFIX + key;
@@ -28,27 +29,18 @@ export async function cached<T>(key: string, ttlSeconds: number, loader: () => P
   }
 
   // Anti-stampede intra-instance : un seul chargement concurrent par clé
-  const pending = inflight.get(fullKey) as Promise<T> | undefined;
-  if (pending) return pending;
-
-  const promise = (async () => {
+  return singleFlight(fullKey, async () => {
+    const value = await loader();
+    // « Introuvable » (null) n'est jamais mis en cache : des identifiants aléatoires
+    // ne peuvent pas remplir Redis, et une fiche publiée apparaît immédiatement.
+    if (value === null || value === undefined) return value;
     try {
-      const value = await loader();
-      // « Introuvable » (null) n'est jamais mis en cache : des identifiants aléatoires
-      // ne peuvent pas remplir Redis, et une fiche publiée apparaît immédiatement.
-      if (value === null || value === undefined) return value;
-      try {
-        await redis.exec(["SET", fullKey, JSON.stringify(value), "EX", ttlSeconds]);
-      } catch (error) {
-        captureError(error, { where: "cache.set", key });
-      }
-      return value;
-    } finally {
-      inflight.delete(fullKey);
+      await redis.exec(["SET", fullKey, JSON.stringify(value), "EX", ttlSeconds]);
+    } catch (error) {
+      captureError(error, { where: "cache.set", key });
     }
-  })();
-  inflight.set(fullKey, promise);
-  return promise;
+    return value;
+  });
 }
 
 export async function invalidate(key: string): Promise<void> {

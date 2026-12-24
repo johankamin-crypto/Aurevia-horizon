@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { hasOwnJournalEntries, requireUser } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/session";
+import { settle } from "@/lib/connectors/resilience";
+import { captureError } from "@/lib/connectors/monitoring";
 import { canUseFeature } from "@/lib/auth/entitlements";
 import { summarizeJournal, type CurrencyTotal } from "@/lib/dashboard/summary";
 import { getLearningProfileRow, listDashboardEntries, listLatestEvents, listLatestReviews, reviewedEntryIds } from "@/lib/dashboard/queries";
@@ -35,18 +37,32 @@ export default async function DashboardPage() {
 
   const journalFull = canUseFeature(profile, "journal");
   const intensiveAllowed = canUseFeature(profile, "intensive_program");
-  const journalReadable = journalFull || (await hasOwnJournalEntries());
   const period = currentPeriodMonth(profile.timezone);
 
-  const [entries, reviews, reviewed, events, progress, learningRow, intensive] = await Promise.all([
-    journalReadable ? listDashboardEntries() : Promise.resolve([]),
-    journalReadable ? listLatestReviews(3) : Promise.resolve([]),
-    journalReadable ? reviewedEntryIds(period) : Promise.resolve(new Set<string>()),
-    listLatestEvents(5),
-    getMyProgress(profile.id),
-    getLearningProfileRow(),
-    intensiveAllowed ? getMyIntensiveState(profile.id) : Promise.resolve(null),
+  // Toutes les lectures partent EN PARALLÈLE (un seul aller-retour de latence) ; la RLS ne renvoie
+  // que les lignes du membre, donc un membre sans journal reçoit simplement des listes vides.
+  // Sous forte charge, une section qui échoue est remplacée par une valeur vide (page partielle
+  // signalée), au lieu de faire tomber tout le tableau de bord.
+  const report = (section: string) => (error: unknown) => captureError(error, { page: "dashboard", section });
+  const [entriesR, reviewsR, reviewedR, eventsR, progressR, learningR, intensiveR] = await Promise.all([
+    settle(() => listDashboardEntries(), [], report("entries")),
+    settle(() => listLatestReviews(3), [], report("reviews")),
+    settle(() => reviewedEntryIds(period), new Set<string>(), report("reviewed")),
+    settle(() => listLatestEvents(5), [], report("events")),
+    settle(() => getMyProgress(profile.id), new Map(), report("progress")),
+    settle(() => getLearningProfileRow(), null, report("learning")),
+    intensiveAllowed ? settle(() => getMyIntensiveState(profile.id), null, report("intensive")) : Promise.resolve({ value: null, failed: false }),
   ]);
+  const entries = entriesR.value;
+  const reviews = reviewsR.value;
+  const reviewed = reviewedR.value;
+  const events = eventsR.value;
+  const progress = progressR.value;
+  const learningRow = learningR.value;
+  const intensive = intensiveR.value;
+  const partial = [entriesR, reviewsR, reviewedR, eventsR, progressR, learningR, intensiveR].some((r) => r.failed);
+  // Ancien abonné : le journal reste lisible s'il contient des lignes (lecture seule)
+  const journalReadable = journalFull || entries.length > 0;
 
   const summary = summarizeJournal(entries);
   const entryNames = new Map(entries.map((e) => [e.id, e.assets?.name ?? t.journal.list.unavailableAsset]));
@@ -93,6 +109,12 @@ export default async function DashboardPage() {
         <h1 className="text-3xl">{name ? fmt(D.helloName, { name }) : D.hello}</h1>
         <p className="mt-1 text-sm text-ink-soft">{D.intro}</p>
       </header>
+
+      {partial && (
+        <p role="status" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          {D.partial}
+        </p>
+      )}
 
       <section aria-labelledby="contrib-title" className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-3">

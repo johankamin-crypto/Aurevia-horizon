@@ -1,5 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { isTransientAuthError, withTimeout } from "@/lib/connectors/resilience";
+
+/** Le proxy passe sur chaque page : un service d'authentification lent ne doit jamais bloquer le site. */
+const PROXY_AUTH_TIMEOUT_MS = 4_000;
 
 /**
  * Proxy Next.js 16 (ex-middleware) :
@@ -17,6 +21,7 @@ export async function proxy(request: NextRequest) {
   if (!url || !anonKey) return response;
 
   const supabase = createServerClient(url, anonKey, {
+    global: { fetch: withTimeout(PROXY_AUTH_TIMEOUT_MS) },
     cookies: {
       getAll() {
         return request.cookies.getAll();
@@ -31,8 +36,17 @@ export async function proxy(request: NextRequest) {
 
   // getClaims() vérifie la signature du JWT (JWKS en cache) : pas d'appel réseau
   // systématique à Supabase Auth — important pour tenir 20 000 utilisateurs.
-  const { data } = await supabase.auth.getClaims();
-  const isAuthenticated = Boolean(data?.claims?.sub);
+  let isAuthenticated = false;
+  try {
+    const { data, error } = await supabase.auth.getClaims();
+    // Panne passagère ou délai dépassé du service d'authentification : on ne déconnecte personne,
+    // la page décide côté serveur (requireUser) et le membre n'est pas renvoyé vers la connexion à tort.
+    if (error && isTransientAuthError(error)) return response;
+    isAuthenticated = Boolean(data?.claims?.sub);
+  } catch (error) {
+    if (isTransientAuthError(error)) return response;
+    throw error;
+  }
 
   const { pathname } = request.nextUrl;
   if (!isAuthenticated && PRIVATE_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {

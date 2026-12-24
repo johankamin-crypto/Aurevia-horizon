@@ -1,5 +1,6 @@
 import "server-only";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { cachedInNamespace, CACHE_NAMESPACES } from "@/lib/connectors/cache";
 import { sanitizeQuery } from "@/lib/assets/catalog-filters";
 
 export const REFERENCE_PAGE_SIZE = 30;
@@ -82,8 +83,19 @@ export function officialLink(row: ReferenceRow, locale: string): { href: string;
 
 const COLUMNS = "id, isin, ticker, name, currency, venue_mic, venues, first_trade_date, data_as_of, pea_eligible, market, source_url";
 
-/** Page du référentiel (lecture membre, RLS : tout membre connecté). Recherche nettoyée : aucune syntaxe PostgREST possible. */
+/**
+ * Page du référentiel (lecture membre, RLS : tout membre connecté). Recherche nettoyée : aucune syntaxe PostgREST possible.
+ * Données identiques pour tous les membres (aucune donnée personnelle) : les pages SANS recherche texte sont servies
+ * depuis le cache partagé (5 min, invalidé à chaque changement d'éligibilité PEA via bumpNamespace) ; la recherche
+ * texte n'est pas mise en cache et son débit est limité par membre (page /assets/etf).
+ */
 export async function getReferencePage(f: ReferenceFilters): Promise<ReferencePage> {
+  if (f.q) return loadReferencePage(f);
+  const key = `reference:${f.market}:${f.venue}:${f.pea ? 1 : 0}:${f.page}`;
+  return cachedInNamespace(CACHE_NAMESPACES.catalog, key, 300, () => loadReferencePage(f));
+}
+
+async function loadReferencePage(f: ReferenceFilters): Promise<ReferencePage> {
   const supabase = await createSupabaseServerClient();
   const from = (f.page - 1) * REFERENCE_PAGE_SIZE;
   const dbMarket = f.market === "brvm" ? "BRVM" : f.market === "us" ? "US" : "EU";
@@ -102,16 +114,12 @@ export async function getReferencePage(f: ReferenceFilters): Promise<ReferencePa
     const like = `"*${f.q}*"`;
     query = query.or(`name.ilike.${like},isin.ilike.${like},ticker.ilike.${like}`);
   }
-  const { data, error, count } = await query;
+  // Les deux lectures partent en parallèle (un seul aller-retour de latence)
+  const [{ data, error, count }, { data: latest }] = await Promise.all([
+    query,
+    supabase.from("reference_instruments").select("data_as_of").eq("market", dbMarket).order("data_as_of", { ascending: false }).limit(1).maybeSingle(),
+  ]);
   if (error) throw new Error(error.message);
-
-  const { data: latest } = await supabase
-    .from("reference_instruments")
-    .select("data_as_of")
-    .eq("market", dbMarket)
-    .order("data_as_of", { ascending: false })
-    .limit(1)
-    .maybeSingle();
 
   const total = count ?? 0;
   return {

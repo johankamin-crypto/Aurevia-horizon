@@ -2,6 +2,7 @@ import "server-only";
 import { headers } from "next/headers";
 import { getRedis } from "./redis";
 import { captureError } from "./monitoring";
+import { fixedWindowRateLimit, type CounterStore } from "./resilience";
 
 /**
  * Rate limiting à fenêtre fixe (INCR + EXPIRE NX) sur Redis partagé.
@@ -10,7 +11,11 @@ import { captureError } from "./monitoring";
  */
 
 export const LIMITS = {
+  // Par adresse e-mail : 5 essais / 10 min (anti-force brute sur un compte)
   login: { limit: 5, windowSeconds: 600 },
+  // Par adresse IP : plus large, car des milliers de mobiles partagent parfois la même IP
+  // publique (opérateurs, entreprises, wifi public) lors d'un afflux soudain
+  loginIp: { limit: 30, windowSeconds: 600 },
   report: { limit: 5, windowSeconds: 3600 },
   journalWrite: { limit: 30, windowSeconds: 60 },
   billing: { limit: 10, windowSeconds: 600 },
@@ -31,22 +36,22 @@ export interface RateLimitResult {
   retryAfterSeconds: number;
 }
 
-export async function rateLimit(name: LimitName, identifier: string): Promise<RateLimitResult> {
-  const { limit, windowSeconds } = LIMITS[name];
-  const window = Math.floor(Date.now() / 1000 / windowSeconds);
-  const key = `ah:rl:${name}:${identifier}:${window}`;
-  const retryAfterSeconds = (window + 1) * windowSeconds - Math.floor(Date.now() / 1000);
-
-  try {
+/** Compteur partagé : INCR + EXPIRE NX en un seul aller-retour (pipeline Upstash, atomique par commande). */
+const redisCounter: CounterStore = {
+  async incrWithExpiry(key, ttlSeconds) {
     const [count] = await getRedis().pipeline<[number, number]>([
       ["INCR", key],
-      ["EXPIRE", key, windowSeconds, "NX"],
+      ["EXPIRE", key, ttlSeconds, "NX"],
     ]);
-    return { allowed: count <= limit, remaining: Math.max(0, limit - count), retryAfterSeconds };
-  } catch (error) {
-    captureError(error, { where: "rateLimit", name });
-    return { allowed: true, remaining: limit, retryAfterSeconds: 0 };
-  }
+    return count;
+  },
+};
+
+export async function rateLimit(name: LimitName, identifier: string): Promise<RateLimitResult> {
+  const decision = await fixedWindowRateLimit(redisCounter, name, identifier, LIMITS[name], Date.now(), (error) =>
+    captureError(error, { where: "rateLimit", name }),
+  );
+  return { allowed: decision.allowed, remaining: decision.remaining, retryAfterSeconds: decision.retryAfterSeconds };
 }
 
 /** IP client (en-têtes posés par la plateforme Vercel). */

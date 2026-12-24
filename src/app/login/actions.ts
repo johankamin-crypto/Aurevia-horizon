@@ -25,7 +25,7 @@ export async function requestMagicLink(_prev: ActionState, formData: FormData): 
   const emailKey = createHash("sha256").update(email).digest("hex").slice(0, 32);
   const ip = await clientIp();
 
-  const [byIp, byEmail] = await Promise.all([rateLimit("login", `ip:${ip}`), rateLimit("login", `email:${emailKey}`)]);
+  const [byIp, byEmail] = await Promise.all([rateLimit("loginIp", ip), rateLimit("login", `email:${emailKey}`)]);
   if (!byIp.allowed || !byEmail.allowed) {
     return { ok: false, message: "Trop de tentatives. Réessayez dans quelques minutes." };
   }
@@ -62,7 +62,7 @@ export async function requestPasswordReset(_prev: ActionState, formData: FormDat
   const emailKey = createHash("sha256").update(email).digest("hex").slice(0, 32);
   const ip = await clientIp();
 
-  const [byIp, byEmail] = await Promise.all([rateLimit("login", `ip:${ip}`), rateLimit("login", `email:${emailKey}`)]);
+  const [byIp, byEmail] = await Promise.all([rateLimit("loginIp", ip), rateLimit("login", `email:${emailKey}`)]);
   if (!byIp.allowed || !byEmail.allowed) {
     return { ok: false, message: "Trop de tentatives. Réessayez dans quelques minutes." };
   }
@@ -102,7 +102,7 @@ export async function signInWithPassword(_prev: ActionState, formData: FormData)
   const email = parsed.data.email.trim().toLowerCase();
   const emailKey = createHash("sha256").update(email).digest("hex").slice(0, 32);
   const ip = await clientIp();
-  const [byIp, byEmail] = await Promise.all([rateLimit("login", `ip:${ip}`), rateLimit("login", `email:${emailKey}`)]);
+  const [byIp, byEmail] = await Promise.all([rateLimit("loginIp", ip), rateLimit("login", `email:${emailKey}`)]);
   if (!byIp.allowed || !byEmail.allowed) {
     return { ok: false, message: "Trop de tentatives. Réessayez dans quelques minutes." };
   }
