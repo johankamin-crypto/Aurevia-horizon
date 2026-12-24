@@ -383,3 +383,16 @@ Supprimez les comptes de test depuis Authentication → Users si nécessaire. Le
 - Supervision Sentry : le SDK n'est pas installé.
 - Relecture des traductions en / es par des locuteurs natifs.
 - Les tests SQL `supabase/tests/10…70` créent et suppriment des comptes et des données de test : lancez-les sur une base locale (`npm run test:db`) ou un projet jetable, **pas** sur la préproduction partagée.
+
+
+## Stripe en mode réel (préparé le 24/12/2026, non branché)
+
+Produit et prix créés en mode réel, à utiliser seulement au lancement (l'appli reste en mode test d'ici là) :
+
+| Élément | Identifiant | Variable Vercel à mettre à jour au lancement |
+|---|---|---|
+| Produit « Aurevia Horizon » | `prod_VrolkJNzaywr9s` | — |
+| Mensuel 12,99 € TTC | `price_1Uq58FLcvFKHrbkibbf9zfBH` | `STRIPE_PRICE_INVESTOR_MONTHLY` |
+| Annuel 142,89 € TTC (1 mois offert) | `price_1Uq58FLcvFKHrbkil9YFc08m` | `STRIPE_PRICE_INVESTOR_YEARLY` |
+
+Au lancement il faudra aussi, en mode réel : la clé secrète live (`STRIPE_SECRET_KEY`), un nouveau webhook et son secret (`STRIPE_WEBHOOK_SECRET`), et vider `STRIPE_PRICE_INVESTOR_LEGACY` (identifiants de test).
