@@ -62,7 +62,7 @@ export const account = defineMessages({
     },
     upgrade: {
       title: "Passer à l'offre payante",
-      intro: "Vous pouvez vous abonner à tout moment, sans avoir terminé les cours. La formation reste gratuite dans tous les cas.",
+      intro: "Vous pouvez vous abonner à tout moment, sans avoir terminé les cours. Les 8 cours de base restent gratuits dans tous les cas.",
       checkoutSuccess: "Paiement transmis. L'accès s'ouvre dès la confirmation de Stripe (quelques secondes) — rechargez la page si besoin.",
       checkoutCancel: "Paiement annulé, rien n'a été prélevé. Vous gardez l'accès gratuit à la formation.",
       deletedOk: "Vos lignes de journal et leurs révisions ont été supprimées définitivement.",
@@ -168,7 +168,7 @@ export const account = defineMessages({
     },
     upgrade: {
       title: "Switch to the paid plan",
-      intro: "You can subscribe at any time, without having finished the courses. Learning remains free in all cases.",
+      intro: "You can subscribe at any time, without having finished the courses. The 8 basic lessons remain free in all cases.",
       checkoutSuccess: "Payment sent. Access opens as soon as Stripe confirms it (a few seconds) — reload the page if needed.",
       checkoutCancel: "Payment cancelled, nothing was charged. You keep free access to learning.",
       deletedOk: "Your journal lines and their reviews have been permanently deleted.",
@@ -274,7 +274,7 @@ export const account = defineMessages({
     },
     upgrade: {
       title: "Pasar a la oferta de pago",
-      intro: "Puede suscribirse en cualquier momento, sin haber terminado los cursos. La formación sigue siendo gratuita en todos los casos.",
+      intro: "Puede suscribirse en cualquier momento, sin haber terminado los cursos. Los 8 cursos básicos siguen siendo gratuitos en todos los casos.",
       checkoutSuccess: "Pago enviado. El acceso se abre en cuanto Stripe lo confirma (unos segundos); vuelva a cargar la página si es necesario.",
       checkoutCancel: "Pago cancelado, no se ha cobrado nada. Conserva el acceso gratuito a la formación.",
       deletedOk: "Sus líneas de diario y sus revisiones se han eliminado definitivamente.",

@@ -118,7 +118,7 @@ export const common = defineMessages({
       courseLabel: "Signaler une erreur dans ce cours",
     },
     upgrade: {
-      inlineBefore: "La formation reste gratuite. Pour suivre vos lignes, comparer des ETF ou recevoir le rituel mensuel, vous pouvez",
+      inlineBefore: "Les 8 cours de base restent gratuits. Pour suivre la formation intensive, suivre vos lignes, comparer des ETF ou recevoir le rituel mensuel, vous pouvez",
       inlineLink: "passer à l'offre payante",
       inlineAfter: "à tout moment, sans terminer les cours.",
       card: "Formation gratuite et permanente. L'offre payante ajoute le Journal, les dossiers complets, l'overlap et les alertes.",
@@ -253,7 +253,7 @@ export const common = defineMessages({
       courseLabel: "Report an error in this course",
     },
     upgrade: {
-      inlineBefore: "Learning stays free. To track your lines, compare ETFs or receive the monthly ritual, you can",
+      inlineBefore: "The 8 basic lessons stay free. To follow the intensive programme, track your lines, compare ETFs or receive the monthly ritual, you can",
       inlineLink: "switch to the paid plan",
       inlineAfter: "at any time, without finishing the courses.",
       card: "Free, permanent learning. The paid plan adds the Journal, full asset files, overlap and alerts.",
@@ -388,7 +388,7 @@ export const common = defineMessages({
       courseLabel: "Informar de un error en este curso",
     },
     upgrade: {
-      inlineBefore: "La formación sigue siendo gratuita. Para seguir sus líneas, comparar ETF o recibir el ritual mensual, puede",
+      inlineBefore: "Los 8 cursos básicos siguen siendo gratuitos. Para seguir la formación intensiva, sus líneas, comparar ETF o recibir el ritual mensual, puede",
       inlineLink: "pasar a la oferta de pago",
       inlineAfter: "en cualquier momento, sin terminar los cursos.",
       card: "Formación gratuita y permanente. La oferta de pago añade el Diario, las fichas completas, el solapamiento y las alertas.",
