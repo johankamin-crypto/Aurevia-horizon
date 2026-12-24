@@ -29,6 +29,8 @@ export default async function MemberLayout({ children }: { children: React.React
         </div>
       )}
       {children}
+      {/* Réserve d'espace pour que le bouton flottant du guide ne recouvre jamais le bas de page */}
+      <div aria-hidden="true" className="h-20" />
       <GuideFab label={t.guide.fab} />
     </>
   );
