@@ -16,7 +16,7 @@ Légende : **[Johan]** = à faire par toi (compte, paiement, décision) · **[Cl
 - [ ] **[Johan]** Stripe (test) : corriger la description du produit de test (elle ne mentionne pas la formation intensive) — le connecteur ne donne plus accès au mode test.
 - [ ] **[Johan]** Stripe en mode réel : finir l'activation du compte (identité, IBAN) si Stripe le demande.
 - [x] **[Claude]** 16 fiches rédigées en brouillon le 24/12/2026 (7 ETF éligibles au PEA, 4 ETF hors PEA, 5 valeurs BRVM en XOF), sourcées et datées, contrôle anti-injonction passé.
-- [ ] **[Johan]** Relire les 16 fiches dans Admin → Fiches, puis les publier une par une (passage en relecture puis publication).
+- [x] **[Claude]** Relecture stricte puis publication des 16 fiches le 24/12/2026 (autorisée par Johan) : 17 fiches publiées au total.
 
 ## 2. Jour J — paiements en mode réel
 
