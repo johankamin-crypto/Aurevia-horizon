@@ -105,3 +105,10 @@ test("tableau de bord : page privée, accueil nominatif, alertes sans colonnes i
   const home = readFileSync("src/app/page.tsx", "utf8");
   assert.match(home, /"\/dashboard"/);
 });
+
+test("connexion : toute la zone membre ramène à la page demandée (proxy), défaut = /dashboard", () => {
+  const proxy = readFileSync("src/proxy.ts", "utf8");
+  for (const p of ["/dashboard", "/formation", "/guide", "/immobilier", "/questionnaire"]) assert.match(proxy, new RegExp(`"${p}"`));
+  assert.match(readFileSync("src/lib/auth/session.ts", "utf8"), /requireUser\(nextPath = "\/dashboard"\)/);
+  assert.match(readFileSync("src/lib/safe-redirect.ts", "utf8"), /fallback = "\/dashboard"/);
+});

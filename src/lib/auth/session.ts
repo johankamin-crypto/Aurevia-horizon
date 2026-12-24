@@ -40,7 +40,7 @@ export interface SessionContext {
 }
 
 /** Pages et server actions membres. */
-export async function requireUser(nextPath = "/journal"): Promise<SessionContext> {
+export async function requireUser(nextPath = "/dashboard"): Promise<SessionContext> {
   const profile = await getCurrentProfile();
   if (!profile) redirect(`/login?next=${encodeURIComponent(nextPath)}`);
   return { userId: profile.id, profile };

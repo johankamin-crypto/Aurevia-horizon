@@ -7,7 +7,7 @@ import { createServerClient } from "@supabase/ssr";
  *  2. redirige les visiteurs non connectés hors des zones privées (confort UX).
  * La VRAIE barrière reste côté serveur (requireUser/requireAdmin) + RLS.
  */
-const PRIVATE_PREFIXES = ["/assets", "/journal", "/overlap", "/learn", "/onboarding", "/account", "/upgrade", "/admin"];
+const PRIVATE_PREFIXES = ["/dashboard", "/assets", "/journal", "/overlap", "/learn", "/formation", "/guide", "/immobilier", "/questionnaire", "/onboarding", "/account", "/upgrade", "/admin"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
