@@ -65,7 +65,7 @@ Dashboard Supabase → **New project** :
 - région : `eu-west-3` (Paris) ;
 - mot de passe de base généré, conservé dans un gestionnaire de mots de passe (jamais dans le dépôt).
 
-### 2.2 Appliquer les 7 migrations, **dans cet ordre exact**
+### 2.2 Appliquer les migrations, **dans cet ordre exact**
 | # | Fichier | Contenu |
 |---|---|---|
 | 1 | `20261217000001_brique1_init.sql` | 10 tables, RLS, Stripe idempotent, journal d'audit en ajout seul |
@@ -75,6 +75,10 @@ Dashboard Supabase → **New project** :
 | 5 | `20261217000005_brique5_overlap.sql` | audit des compositions, totaux filtrés |
 | 6 | `20261217000006_step6_paid_access.sql` | droits payants en base, alertes réservées aux comptes payants |
 | 7 | `20261217000007_step7_i18n.sql` | `profiles.locale`, langue à l'envoi, détecteur fr/en/es |
+| 8 | `20261223000008_reference_instruments.sql` | référentiel officiel (ETF zone euro, sources gratuites) |
+| 9 | `20261223000009_reference_eu_brvm_pea.sql` | places européennes, BRVM, marquage PEA par l'admin |
+| 10 | `20261223000010_reference_us_equities.sql` | actions US (liste SEC) |
+| 11 | `20261224000011_learning_profile_agent.sql` | questionnaire de profil d'apprentissage, agent pédagogique (quota 10/jour en base, historique 30 jours) |
 
 **Option A — CLI Supabase (recommandée)**
 ```bash
@@ -220,6 +224,8 @@ Limite connue : `.Data.locale` vient des métadonnées d'**inscription**. Pour u
 | `SENTRY_ENVIRONMENT` | `preview` | non |
 
 Variables présentes dans `.env.example` mais **non lues** par le code actuel : `MARKET_*_API_KEY`, `SENTRY_DSN` (le SDK Sentry n'est pas installé ; les erreurs vont dans les logs Vercel, données personnelles masquées) et `AI_PROVIDER` / `AI_API_KEY`. Laissez-les vides.
+
+**Agent pédagogique (Vercel AI Gateway)** : aucune variable à créer. Sur Vercel, l'appel est authentifié automatiquement (jeton OIDC du déploiement). Prérequis : une carte bancaire enregistrée dans Vercel → **AI Gateway** (obligatoire même pour le crédit gratuit), et de préférence un **budget mensuel plafonné**. Modèle : `anthropic/claude-haiku-5.5` (`src/lib/agent/config.ts`). Plafonds : 10 questions par membre et par jour, 1 000 questions par jour au total (fonction `agent_reserve_message`, migration 011). Ne créez pas de variable `AI_GATEWAY_API_KEY` : si elle existe, elle remplace l'authentification OIDC.
 
 Garde-fou : au démarrage, l'application s'arrête si une variable `NEXT_PUBLIC_*` porte un nom de secret (`SECRET`, `SERVICE_ROLE`, `TOKEN`, `API_KEY`, `WEBHOOK`).
 
