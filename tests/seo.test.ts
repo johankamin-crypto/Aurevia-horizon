@@ -63,3 +63,9 @@ test("mobile : zoom laissé libre (accessibilité)", () => {
   assert.match(layout, /export const viewport/);
   assert.doesNotMatch(layout, /maximumScale|userScalable/);
 });
+
+test("parcours visiteur : le glossaire public mène aussi à la création de compte", () => {
+  const src = readFileSync("src/app/glossaire/page.tsx", "utf8");
+  assert.match(src, /"\/login\?next=%2Flearn&signup=1"/);
+  assert.match(src, /href=\{learnHref\}/);
+});

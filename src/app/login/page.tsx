@@ -6,9 +6,9 @@ import { getCurrentUserId } from "@/lib/auth/session";
 import { getI18n } from "@/lib/i18n/server";
 import { safeNextPath } from "@/lib/safe-redirect";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
-  return { title: t.common.login.title, robots: { index: false, follow: true } };
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ signup?: string }> }): Promise<Metadata> {
+  const [{ t }, { signup }] = await Promise.all([getI18n(), searchParams]);
+  return { title: signup === "1" ? t.common.login.signupTitle : t.common.login.title, robots: { index: false, follow: true } };
 }
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; signup?: string }> }) {

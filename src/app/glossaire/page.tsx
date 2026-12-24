@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { localizedGlossary } from "@/lib/learn/localize";
 import { INTL_TAG } from "@/lib/i18n/config";
+import { getCurrentUserId } from "@/lib/auth/session";
 import { getI18n } from "@/lib/i18n/server";
 import { pageSocial } from "@/lib/seo";
 
@@ -18,6 +19,14 @@ export async function generateMetadata(): Promise<Metadata> {
 // Accessible sans connexion, en fr / en / es (langue : cookie ou navigateur pour un visiteur).
 export default async function GlossaryPage() {
   const { t, locale } = await getI18n();
+  let userId: string | null = null;
+  try {
+    userId = await getCurrentUserId();
+  } catch {
+    userId = null; // session illisible : la page reste celle d'un visiteur
+  }
+  // Visiteur : le lien vers les cours ouvre la création de compte gratuite
+  const learnHref = userId ? "/learn" : "/login?next=%2Flearn&signup=1";
   const G = t.learn.glossary;
   const sorted = localizedGlossary(locale).sort((a, b) => a.term.localeCompare(b.term, INTL_TAG[locale]));
 
@@ -42,7 +51,7 @@ export default async function GlossaryPage() {
           </div>
         ))}
       </dl>
-      <Link href="/learn" className="btn-secondary">
+      <Link href={learnHref} className="btn-secondary">
         {G.courses}
       </Link>
     </div>
