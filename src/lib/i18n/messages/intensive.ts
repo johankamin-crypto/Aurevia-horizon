@@ -7,7 +7,7 @@ export const intensive = defineMessages({
     metaTitle: "Formation intensive",
     title: "Formation intensive à l'éducation financière",
     intro:
-      "24 cours intensifs, un nouveau chaque semaine pendant six mois, chacun suivi d'un quiz de 5 questions. Budget, crédit, épargne, marchés, fiscalité, protection : les bases pour décider en connaissance de cause.",
+      "24 cours intensifs, un nouveau chaque semaine pendant 24 semaines, chacun suivi d'un quiz de 5 questions. Budget, crédit, épargne, marchés, fiscalité, protection : les bases pour décider en connaissance de cause.",
     notAdvice:
       "Formation éducative : aucun cours ne constitue un conseil en investissement personnalisé ni une recommandation portant sur un produit. Les exemples chiffrés sont fictifs.",
     subscribersOnly: "Réservée aux abonnés.",
@@ -33,8 +33,8 @@ export const intensive = defineMessages({
     statusOpen: "Ouvert",
     statusDone: "Validé · {score}/5",
     statusTried: "Tenté · meilleur score {score}/5",
-    objective: "Objectif",
-    example: "Exemple",
+    objective: "Objectif :",
+    example: "Mise en pratique",
     keyPoints: "À retenir",
     limits: "Limites",
     sources: "Sources :",
@@ -62,7 +62,7 @@ export const intensive = defineMessages({
     metaTitle: "Intensive programme",
     title: "Intensive financial education programme",
     intro:
-      "24 intensive lessons, a new one each week for six months, each followed by a 5-question quiz. Budget, credit, savings, markets, tax, protection: the basics for making informed decisions.",
+      "24 intensive lessons, a new one each week for 24 weeks, each followed by a 5-question quiz. Budget, credit, savings, markets, tax, protection: the basics for making informed decisions.",
     notAdvice:
       "Educational programme: no lesson is personalised investment advice or a recommendation to buy or sell. Worked examples are fictional.",
     subscribersOnly: "Subscribers only.",
@@ -88,8 +88,8 @@ export const intensive = defineMessages({
     statusOpen: "Open",
     statusDone: "Passed · {score}/5",
     statusTried: "Attempted · best score {score}/5",
-    objective: "Objective",
-    example: "Example",
+    objective: "Objective:",
+    example: "Worked example",
     keyPoints: "Key points",
     limits: "Limits",
     sources: "Sources:",
@@ -117,7 +117,7 @@ export const intensive = defineMessages({
     metaTitle: "Formación intensiva",
     title: "Formación intensiva en educación financiera",
     intro:
-      "24 cursos intensivos, uno nuevo cada semana durante seis meses, cada uno seguido de un cuestionario de 5 preguntas. Presupuesto, crédito, ahorro, mercados, fiscalidad, protección: las bases para decidir con conocimiento de causa.",
+      "24 cursos intensivos, uno nuevo cada semana durante 24 semanas, cada uno seguido de un cuestionario de 5 preguntas. Presupuesto, crédito, ahorro, mercados, fiscalidad, protección: las bases para decidir con conocimiento de causa.",
     notAdvice:
       "Formación educativa: ningún curso constituye asesoramiento de inversión personalizado ni una recomendación sobre un producto. Los ejemplos numéricos son ficticios.",
     subscribersOnly: "Reservada a suscriptores.",
@@ -143,8 +143,8 @@ export const intensive = defineMessages({
     statusOpen: "Abierto",
     statusDone: "Superado · {score}/5",
     statusTried: "Intentado · mejor puntuación {score}/5",
-    objective: "Objetivo",
-    example: "Ejemplo",
+    objective: "Objetivo:",
+    example: "Ejemplo práctico",
     keyPoints: "Para recordar",
     limits: "Límites",
     sources: "Fuentes:",

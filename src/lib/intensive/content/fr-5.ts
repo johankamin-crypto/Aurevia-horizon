@@ -21,7 +21,7 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
       },
       {
         heading: "Compte-titres et PEA",
-        body: "Le compte-titres ordinaire (CTO) n'a ni plafond ni restriction géographique : il peut contenir actions, obligations et fonds du monde entier, mais les gains sont imposés chaque année où ils sont réalisés. Le PEA est limité aux titres européens éligibles et aux fonds qui en détiennent majoritairement, avec un plafond de versements de 150 000 €. Après cinq ans, les gains sont exonérés d'impôt sur le revenu, les prélèvements sociaux restant dus. Un retrait avant cinq ans entraîne en principe la clôture du plan.",
+        body: "Le compte-titres ordinaire (CTO) n'a ni plafond ni restriction géographique : il peut contenir actions, obligations et fonds du monde entier, mais les gains sont imposés chaque année où ils sont réalisés. Le PEA est limité aux actions européennes éligibles et aux fonds qui en détiennent au moins 75 %, avec un plafond de versements de 150 000 €. Après cinq ans, les gains sont exonérés d'impôt sur le revenu, les prélèvements sociaux restant dus. Un retrait avant cinq ans entraîne en principe la clôture du plan.",
       },
       {
         heading: "Assurance vie et PER",
@@ -42,11 +42,11 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
     ],
     sources: [SP, IMPOTS, AMF],
     quiz: [
-      q("I17-1", "Une enveloppe fiscale détermine notamment :", ["Le cours de bourse d'une action", "La fiscalité des gains et la disponibilité de l'argent", "La couleur du relevé"], "b", "L'enveloppe fixe le cadre juridique et fiscal, pas la performance du placement."),
-      q("I17-2", "Le plafond de versements d'un PEA classique est de :", ["150 000 €", "22 950 €", "Sans plafond"], "a", "Le PEA classique est plafonné à 150 000 € de versements."),
-      q("I17-3", "Le compte-titres ordinaire :", ["Est limité aux titres européens", "Est exonéré d'impôt après 5 ans", "N'a ni plafond ni restriction géographique"], "c", "Le CTO peut contenir des titres du monde entier, sans plafond."),
-      q("I17-4", "Après cinq ans, les gains retirés d'un PEA :", ["Sont totalement exonérés de tout prélèvement", "Sont exonérés d'impôt sur le revenu, les prélèvements sociaux restant dus", "Sont imposés deux fois"], "b", "L'exonération porte sur l'impôt sur le revenu ; les prélèvements sociaux restent dus."),
-      q("I17-5", "L'épargne d'un PER est en principe :", ["Disponible à tout moment", "Bloquée jusqu'à la retraite, sauf cas prévus par la loi", "Placée uniquement sur un livret"], "b", "Des déblocages anticipés existent, par exemple pour l'achat de la résidence principale."),
+      q("I17-1", "Une enveloppe fiscale détermine notamment :", ["Le cours de bourse des titres détenus", "La fiscalité et la disponibilité de l'argent", "Le niveau de risque des placements"], "b", "L'enveloppe fixe le cadre juridique et fiscal, pas la performance du placement."),
+      q("I17-2", "Le plafond de versements d'un PEA classique est de :", ["150 000 €", "22 950 €", "100 000 €"], "a", "Le PEA classique est plafonné à 150 000 € de versements."),
+      q("I17-3", "Le compte-titres ordinaire :", ["Est limité aux titres européens", "Est exonéré d'impôt après 5 ans", "N'a ni plafond ni limite géographique"], "c", "Le CTO peut contenir des titres du monde entier, sans plafond."),
+      q("I17-4", "Après cinq ans, les gains retirés d'un PEA :", ["Sont exonérés de tout prélèvement", "Ne supportent que les prélèvements sociaux", "Sont soumis au prélèvement forfaitaire"], "b", "L'exonération porte sur l'impôt sur le revenu ; les prélèvements sociaux restent dus."),
+      q("I17-5", "L'épargne d'un PER est en principe :", ["Disponible à tout moment, sans condition", "Bloquée jusqu'à la retraite, sauf cas prévus", "Disponible après cinq ans de détention"], "b", "Des déblocages anticipés existent, par exemple pour l'achat de la résidence principale."),
     ],
   },
   {
@@ -83,10 +83,10 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
     ],
     sources: [IMPOTS, SP, IEFP],
     quiz: [
-      q("I18-1", "Une plus-value latente :", ["Est imposée chaque année", "N'est pas imposée tant que le titre n'est pas vendu", "N'existe pas"], "b", "L'imposition intervient lors de la réalisation, c'est-à-dire de la vente."),
-      q("I18-2", "Par défaut, les revenus de l'épargne imposables sont soumis :", ["Au prélèvement forfaitaire unique", "À la TVA", "À aucun prélèvement"], "a", "Le PFU s'applique par défaut, avec une option possible pour le barème."),
-      q("I18-3", "Les dividendes d'une action étrangère peuvent :", ["Être exonérés partout", "Ne jamais être déclarés", "Subir une retenue à la source dans le pays d'origine"], "c", "Une retenue à la source peut s'appliquer, partiellement compensée selon les conventions fiscales."),
-      q("I18-4", "Le formulaire IFU envoyé par l'établissement sert à :", ["Ouvrir un compte", "Déclarer les revenus de l'épargne", "Obtenir un crédit"], "b", "Il récapitule les revenus à reporter sur la déclaration."),
+      q("I18-1", "Une plus-value latente :", ["Est imposée chaque 31 décembre", "N'est imposée qu'à la vente", "Est imposée au moment de l'achat"], "b", "L'imposition intervient lors de la réalisation, c'est-à-dire de la vente."),
+      q("I18-2", "Par défaut, les revenus de l'épargne imposables sont soumis :", ["Au prélèvement forfaitaire unique", "Au barème progressif, sans option", "Aux seuls prélèvements sociaux"], "a", "Le PFU s'applique par défaut, avec une option possible pour le barème."),
+      q("I18-3", "Les dividendes d'une action étrangère peuvent :", ["Être exonérés en France", "Être imposés uniquement à l'étranger", "Subir une retenue à la source"], "c", "Une retenue à la source peut s'appliquer, partiellement compensée selon les conventions fiscales."),
+      q("I18-4", "Le formulaire IFU envoyé par l'établissement sert à :", ["Ouvrir un compte-titres auprès d'une banque", "Déclarer les revenus de l'épargne", "Calculer le plafond restant du PEA"], "b", "Il récapitule les revenus à reporter sur la déclaration."),
       q("I18-5", "Dans l'exemple, la plus-value nette de Sami est de :", ["1 100 €", "800 €", "500 €"], "c", "800 € de plus-value moins 300 € de moins-value imputable : 500 €."),
     ],
   },
@@ -124,11 +124,11 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
     ],
     sources: [BCEAO, AMF, IEFP],
     quiz: [
-      q("I19-1", "Une action américaine monte de 10 % en dollars. En euros, le résultat :", ["Est toujours de +10 %", "Dépend aussi de l'évolution du dollar face à l'euro", "Est toujours négatif"], "b", "La variation du change s'ajoute ou se retranche à celle du placement."),
-      q("I19-2", "La parité entre l'euro et le franc CFA (XOF) est :", ["1 EUR = 655,957 XOF", "Variable chaque minute", "1 EUR = 100 XOF"], "a", "Le XOF a une parité fixe avec l'euro."),
-      q("I19-3", "Un fonds « couvert » contre le risque de change :", ["Garantit un gain", "N'a aucun coût", "Limite l'effet des variations de change, moyennant un coût"], "c", "La couverture a un coût et ne protège pas contre la baisse du placement lui-même."),
+      q("I19-1", "Une action américaine monte de 10 % en dollars. En euros, le résultat :", ["Est toujours de +10 %, comme en dollars", "Dépend aussi de l'évolution du dollar", "Est toujours supérieur à +10 % en euros"], "b", "La variation du change s'ajoute ou se retranche à celle du placement."),
+      q("I19-2", "La parité entre l'euro et le franc CFA (XOF) est :", ["1 EUR = 655,957 XOF", "Variable selon le marché", "1 EUR = 100 XOF"], "a", "Le XOF a une parité fixe avec l'euro."),
+      q("I19-3", "Un fonds « couvert » contre le risque de change :", ["Supprime tout risque de perte", "N'a aucun coût pour l'épargnant", "Limite l'effet du change, avec un coût"], "c", "La couverture a un coût et ne protège pas contre la baisse du placement lui-même."),
       q("I19-4", "Additionner 1 000 € et 1 000 $ sans conversion :", ["Donne 2 000 €", "N'a pas de sens", "Donne 2 000 $"], "b", "Il faut convertir à un taux et une date précis, ou présenter les totaux séparément."),
-      q("I19-5", "Dans l'exemple, pourquoi le gain en euros est-il nul ?", ["Parce que la hausse du placement est compensée par la baisse du dollar", "Parce que le placement a baissé", "Parce que l'euro a été dévalué"], "a", "+10 % en dollars, mais le dollar a perdu environ 9 % face à l'euro : 1 210 / 1,21 = 1 000 €."),
+      q("I19-5", "Dans l'exemple, pourquoi le gain en euros est-il nul ?", ["La hausse est compensée par la baisse du dollar", "Le placement a baissé en dollars sur l'année", "Les frais de change ont absorbé tout le gain"], "a", "+10 % en dollars, mais le dollar a perdu environ 9 % face à l'euro : 1 210 / 1,21 = 1 000 €."),
     ],
   },
   {
@@ -140,7 +140,7 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
     sections: [
       {
         heading: "Résidence principale et investissement locatif",
-        body: "La résidence principale est d'abord un lieu de vie ; elle n'est pas imposée à la revente en France. L'investissement locatif vise des loyers et une éventuelle plus-value. Il implique des frais d'acquisition (notaire, éventuels frais d'agence), de l'entretien, de la taxe foncière, des risques de vacance et d'impayés, et une fiscalité des loyers. Le rendement brut (loyers annuels / prix) diffère nettement du rendement net de charges et d'impôts.",
+        body: "La résidence principale est d'abord un lieu de vie ; en France, la plus-value réalisée à sa revente est exonérée d'impôt. L'investissement locatif vise des loyers et une éventuelle plus-value. Il implique des frais d'acquisition (notaire, éventuels frais d'agence), de l'entretien, de la taxe foncière, des risques de vacance et d'impayés, et une fiscalité des loyers. Le rendement brut (loyers annuels / prix) diffère nettement du rendement net de charges et d'impôts.",
       },
       {
         heading: "La pierre-papier : SCPI et fonds immobiliers",
@@ -165,11 +165,11 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
     ],
     sources: [AMF, SP, IEFP],
     quiz: [
-      q("I20-1", "Le rendement brut d'un logement locatif se calcule :", ["Loyers annuels / prix d'achat", "Loyers annuels après impôts / prix", "Prix de revente / prix d'achat"], "a", "C'est le rapport entre loyers annuels et prix, avant charges et impôts."),
-      q("I20-2", "Une SCPI :", ["Garantit la valeur de ses parts", "Achète et gère un parc d'immeubles et distribue une partie des loyers", "Est un livret réglementé"], "b", "Elle mutualise un parc immobilier ; la valeur des parts peut baisser."),
-      q("I20-3", "La revente de parts de SCPI :", ["Est toujours immédiate", "Est interdite", "Peut prendre du temps"], "c", "Il faut trouver un acquéreur ou que la SCPI dispose de liquidités."),
-      q("I20-4", "Pour du financement participatif immobilier, la plateforme doit être :", ["Agréée par l'AMF", "Simplement inscrite sur un réseau social", "Une banque obligatoirement"], "a", "Les plateformes doivent figurer sur la liste des prestataires agréés par l'AMF."),
-      q("I20-5", "Dans l'exemple, pourquoi le rendement passe-t-il de 5,2 % à environ 3,7 % ?", ["À cause des charges, de la taxe foncière et de la vacance", "À cause d'une hausse du loyer", "À cause des intérêts composés"], "a", "7 800 € − 2 300 € = 5 500 €, soit environ 3,7 % de 150 000 €."),
+      q("I20-1", "Le rendement brut d'un logement locatif se calcule :", ["Loyers annuels / prix d'achat", "Loyers nets de charges / prix", "Prix de revente / prix d'achat"], "a", "C'est le rapport entre loyers annuels et prix, avant charges et impôts."),
+      q("I20-2", "Une SCPI :", ["Garantit la valeur de ses parts à tout moment", "Gère un parc d'immeubles et reverse des loyers", "Prête de l'argent à des promoteurs immobiliers"], "b", "Elle mutualise un parc immobilier ; la valeur des parts peut baisser."),
+      q("I20-3", "La revente de parts de SCPI :", ["Est immédiate, comme une action", "Est garantie par la société de gestion", "Peut prendre du temps"], "c", "Il faut trouver un acquéreur ou que la SCPI dispose de liquidités."),
+      q("I20-4", "Pour du financement participatif immobilier, la plateforme doit être :", ["Agréée par l'AMF", "Immatriculée à l'ORIAS", "Un établissement bancaire"], "a", "Les plateformes doivent figurer sur la liste des prestataires agréés par l'AMF."),
+      q("I20-5", "Dans l'exemple, pourquoi le rendement passe-t-il de 5,2 % à environ 3,7 % ?", ["Les charges, la taxe foncière et la vacance", "L'impôt sur les revenus fonciers de l'année", "Les intérêts du crédit immobilier du studio"], "a", "7 800 € − 2 300 € = 5 500 €, soit environ 3,7 % de 150 000 €."),
     ],
   },
 ];

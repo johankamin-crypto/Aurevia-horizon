@@ -41,11 +41,11 @@ export const LESSONS_FR_3: IntensiveLesson[] = [
     ],
     sources: [SP, BDF, IEFP],
     quiz: [
-      q("I9-1", "Le taux du Livret A est fixé :", ["Par les pouvoirs publics", "Librement par chaque banque", "Par l'épargnant"], "a", "Le taux des livrets réglementés est fixé par les pouvoirs publics."),
-      q("I9-2", "Le LEP est :", ["Ouvert à tous sans condition", "Réservé aux personnes sous un seuil de revenu fiscal", "Réservé aux entreprises"], "b", "Le LEP est soumis à une condition de revenus."),
-      q("I9-3", "Les intérêts d'un livret bancaire non réglementé sont :", ["Toujours exonérés", "Interdits", "Imposables"], "c", "Contrairement aux livrets réglementés, leurs intérêts sont imposables."),
-      q("I9-4", "Le compte à terme se caractérise par :", ["Un taux connu en échange d'un blocage de la somme", "Une disponibilité totale sans contrepartie", "Une valeur qui varie chaque jour en bourse"], "a", "La somme est bloquée pour une durée définie ; un retrait anticipé est souvent pénalisé."),
-      q("I9-5", "Dans l'exemple, pourquoi le taux moyen est-il d'environ 2,1 % et non 4 % ?", ["À cause des frais de bourse", "Parce que le taux promotionnel ne dure que trois mois", "Parce que l'inflation est déduite"], "b", "Le taux de 4 % ne s'applique que trois mois ; le reste de l'année est rémunéré à 1,5 %."),
+      q("I9-1", "Le taux du Livret A est fixé :", ["Par les pouvoirs publics", "Librement par chaque banque", "Par la Banque centrale européenne"], "a", "Le taux des livrets réglementés est fixé par les pouvoirs publics."),
+      q("I9-2", "Le LEP est :", ["Ouvert à tous, sans aucune condition", "Soumis à une condition de revenus", "Réservé aux personnes de moins de 26 ans"], "b", "Le LEP est soumis à une condition de revenus."),
+      q("I9-3", "Les intérêts d'un livret bancaire non réglementé sont :", ["Exonérés, comme ceux du Livret A", "Soumis aux seuls prélèvements sociaux", "Imposables"], "c", "Contrairement aux livrets réglementés, leurs intérêts sont imposables."),
+      q("I9-4", "Le compte à terme se caractérise par :", ["Un taux connu contre un blocage de la somme", "Une disponibilité totale et un taux promotionnel", "Une valeur qui varie chaque jour en bourse"], "a", "La somme est bloquée pour une durée définie ; un retrait anticipé est souvent pénalisé."),
+      q("I9-5", "Dans l'exemple, pourquoi le taux moyen est-il d'environ 2,1 % et non 4 % ?", ["Parce que l'inflation est déduite du taux", "Parce que le taux de 4 % ne dure que trois mois", "Parce que les intérêts sont versés chaque trimestre"], "b", "Le taux de 4 % ne s'applique que trois mois ; le reste de l'année est rémunéré à 1,5 %."),
     ],
   },
   {
@@ -61,7 +61,7 @@ export const LESSONS_FR_3: IntensiveLesson[] = [
       },
       {
         heading: "Fonds en euros et unités de compte",
-        body: "Le fonds en euros protège le capital versé, net de frais : l'assureur s'engage sur sa valeur, et les intérêts acquis chaque année sont définitivement acquis dans la plupart des contrats. Son rendement est connu chaque année, a posteriori. Les unités de compte (fonds actions, obligations, immobilier, ETF) n'offrent aucune protection du capital : leur valeur monte et baisse avec les marchés. Beaucoup de contrats mélangent les deux.",
+        body: "Le fonds en euros protège en général le capital versé, net de frais : l'assureur s'engage sur sa valeur, et les intérêts acquis chaque année sont définitivement acquis dans la plupart des contrats. Son rendement est connu chaque année, a posteriori. Les unités de compte (fonds actions, obligations, immobilier, ETF) n'offrent aucune protection du capital : leur valeur monte et baisse avec les marchés. Beaucoup de contrats mélangent les deux.",
       },
       {
         heading: "Frais et fiscalité",
@@ -82,11 +82,11 @@ export const LESSONS_FR_3: IntensiveLesson[] = [
     ],
     sources: [AMF, { label: "Fonds de garantie des assurances de personnes", url: "https://www.fgap.fr" }, IEFP],
     quiz: [
-      q("I10-1", "Retirer de l'argent d'une assurance vie s'appelle :", ["Un arbitrage", "Un rachat", "Une souscription"], "b", "Le retrait est appelé rachat ; il est possible à tout moment."),
-      q("I10-2", "Sur le fonds en euros :", ["Le capital versé, net de frais, est protégé par l'assureur", "Le capital peut baisser comme une action", "Aucun intérêt n'est jamais versé"], "a", "L'assureur s'engage sur la valeur du capital, net de frais."),
-      q("I10-3", "Les unités de compte :", ["Sont garanties par l'État", "Ont un rendement fixé à l'avance", "Peuvent perdre de la valeur"], "c", "Leur valeur suit les marchés, à la hausse comme à la baisse."),
-      q("I10-4", "La fiscalité des gains d'une assurance vie devient plus favorable après :", ["1 an", "8 ans", "30 ans"], "b", "Le seuil de huit ans de détention du contrat est le repère clé."),
-      q("I10-5", "Dans l'exemple, pourquoi le contrat vaut-il moins que 20 000 € ?", ["Parce que la baisse des actions dépasse le gain du fonds en euros", "Parce que le fonds en euros a baissé", "Parce que l'assureur a fait faillite"], "a", "6 000 € d'actions baissent de 1 200 € ; 14 000 € en euros gagnent 350 € : 19 150 € au total."),
+      q("I10-1", "Retirer de l'argent d'une assurance vie s'appelle :", ["Un arbitrage", "Un rachat", "Un versement libre"], "b", "Le retrait est appelé rachat ; il est possible à tout moment."),
+      q("I10-2", "Sur le fonds en euros :", ["Le capital versé, net de frais, est protégé", "Le capital suit les variations de la bourse", "Le rendement est fixé pour toute la durée"], "a", "L'assureur s'engage sur la valeur du capital, net de frais."),
+      q("I10-3", "Les unités de compte :", ["Sont protégées par l'assureur, comme le fonds en euros", "Ont un rendement connu à l'avance chaque année", "Peuvent perdre de la valeur"], "c", "Leur valeur suit les marchés, à la hausse comme à la baisse."),
+      q("I10-4", "La fiscalité des gains d'une assurance vie devient plus favorable après :", ["4 ans", "8 ans", "12 ans"], "b", "Le seuil de huit ans de détention du contrat est le repère clé."),
+      q("I10-5", "Dans l'exemple, pourquoi le contrat vaut-il moins que 20 000 € ?", ["La baisse des actions dépasse le gain du fonds en euros", "Le fonds en euros a perdu de la valeur cette année", "Les frais d'entrée prélevés à la souscription ont absorbé 850 €"], "a", "6 000 € d'actions baissent de 1 200 € ; 14 000 € en euros gagnent 350 € : 19 150 € au total."),
     ],
   },
   {
@@ -123,11 +123,11 @@ export const LESSONS_FR_3: IntensiveLesson[] = [
     ],
     sources: [AMF, IEFP],
     quiz: [
-      q("I11-1", "Un placement qui promet rendement élevé, aucun risque et disponibilité immédiate :", ["Doit éveiller la méfiance", "Est courant et fiable", "Est obligatoirement un livret"], "a", "On ne peut généralement pas réunir les trois ; cette promesse est un signal d'alerte."),
-      q("I11-2", "L'horizon de placement est :", ["La date d'ouverture du compte", "La durée pendant laquelle l'argent peut rester placé sans besoin", "Le nombre de placements détenus"], "b", "C'est la durée pendant laquelle on peut se passer de cette somme."),
-      q("I11-3", "L'indicateur synthétique de risque européen va de :", ["0 à 100", "A à E", "1 à 7"], "c", "Il classe les produits de 1 (risque le plus faible) à 7 (risque le plus élevé)."),
-      q("I11-4", "Après une baisse de 50 %, quelle hausse faut-il pour revenir au départ ?", ["+50 %", "+100 %", "+25 %"], "b", "De 100 à 50, il faut doubler (+100 %) pour revenir à 100."),
-      q("I11-5", "Un horizon long :", ["Supprime tout risque de perte", "Laisse plus de temps aux variations pour se compenser, sans certitude", "Interdit les actions"], "b", "Il donne du temps, mais aucune compensation n'est assurée."),
+      q("I11-1", "Un placement qui promet rendement élevé, aucun risque et disponibilité immédiate :", ["Doit éveiller la méfiance", "Correspond à un livret réglementé", "Est réservé aux investisseurs avertis"], "a", "On ne peut généralement pas réunir les trois ; cette promesse est un signal d'alerte."),
+      q("I11-2", "L'horizon de placement est :", ["La durée maximale autorisée pour un placement", "La durée pendant laquelle l'argent peut rester placé", "La date à laquelle le placement sera au plus haut"], "b", "C'est la durée pendant laquelle on peut se passer de cette somme."),
+      q("I11-3", "L'indicateur synthétique de risque européen va de :", ["0 à 10", "1 à 5", "1 à 7"], "c", "Il classe les produits de 1 (risque le plus faible) à 7 (risque le plus élevé)."),
+      q("I11-4", "Après une baisse de 50 %, quelle hausse faut-il pour revenir au départ ?", ["+50 %", "+100 %", "+75 %"], "b", "De 100 à 50, il faut doubler (+100 %) pour revenir à 100."),
+      q("I11-5", "Un horizon long :", ["Supprime le risque de perte au-delà de dix ans de détention", "Laisse plus de temps aux variations, sans certitude", "Rend l'argent placé disponible plus rapidement"], "b", "Il donne du temps, mais aucune compensation n'est assurée."),
     ],
   },
   {
@@ -164,11 +164,11 @@ export const LESSONS_FR_3: IntensiveLesson[] = [
     ],
     sources: [AMF, IEFP],
     quiz: [
-      q("I12-1", "La diversification réduit principalement :", ["Le risque propre à un émetteur ou un secteur", "Tout risque de perte", "Les impôts"], "a", "Elle limite l'impact d'une défaillance isolée, pas le risque de marché global."),
-      q("I12-2", "Lors d'une crise générale :", ["Les actifs risqués ne baissent jamais ensemble", "La plupart des actifs risqués peuvent baisser ensemble", "Seuls les livrets baissent"], "b", "Le risque de marché touche une large part des actifs en même temps."),
-      q("I12-3", "Les versements programmés permettent :", ["De garantir un gain", "D'éviter toute baisse", "D'étaler le prix d'entrée dans le temps"], "c", "Ils réduisent l'impact du choix d'un moment précis, sans garantir le résultat."),
-      q("I12-4", "Le rééquilibrage consiste à :", ["Revenir à la répartition choisie", "Tout vendre chaque année", "Doubler la part qui a monté"], "a", "Il corrige la déformation de l'allocation due aux écarts de performance."),
-      q("I12-5", "Détenir cinq fonds qui contiennent les mêmes actions, c'est :", ["Une diversification maximale", "Une diversification limitée", "Impossible"], "b", "S'ils contiennent les mêmes titres, le risque reste concentré."),
+      q("I12-1", "La diversification réduit principalement :", ["Le risque propre à un émetteur ou un secteur", "Le risque de marché dans son ensemble, en cas de crise", "Les frais prélevés chaque année sur les placements"], "a", "Elle limite l'impact d'une défaillance isolée, pas le risque de marché global."),
+      q("I12-2", "Lors d'une crise générale :", ["Actions et obligations baissent toujours ensemble", "La plupart des actifs risqués peuvent baisser ensemble", "Un portefeuille diversifié ne peut pas baisser"], "b", "Le risque de marché touche une large part des actifs en même temps."),
+      q("I12-3", "Les versements programmés permettent :", ["D'obtenir le prix le plus bas de l'année", "D'éviter les baisses de marché", "D'étaler le prix d'entrée dans le temps"], "c", "Ils réduisent l'impact du choix d'un moment précis, sans garantir le résultat."),
+      q("I12-4", "Le rééquilibrage consiste à :", ["Revenir à la répartition choisie", "Augmenter la part qui a le plus monté", "Changer d'allocation chaque année"], "a", "Il corrige la déformation de l'allocation due aux écarts de performance."),
+      q("I12-5", "Détenir cinq fonds qui contiennent les mêmes actions, c'est :", ["Une diversification maximale", "Une diversification limitée", "Une diversification géographique"], "b", "S'ils contiennent les mêmes titres, le risque reste concentré."),
     ],
   },
 ];

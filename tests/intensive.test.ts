@@ -112,3 +112,27 @@ test("sécurité : réponses côté serveur seulement, cours fermé vérifié AV
     assert.doesNotMatch(readFileSync(f, "utf8"), /lessons\.data|content\/fr-/, f);
   }
 });
+
+test("qualité des quiz : la bonne réponse n'est pas systématiquement la plus longue, aucun choix fantaisiste", () => {
+  for (const loc of ["fr", "en", "es"] as const) {
+    const qs = localizedLessons(loc).flatMap((l) => l.quiz);
+    const longest = qs.filter((q) => {
+      const len = (id: string) => q.options.find((o) => o.id === id)!.label.length;
+      return q.options.every((o) => o.id === q.correct || len(o.id) < len(q.correct));
+    }).length;
+    assert.ok(longest <= qs.length * 0.45, `${loc} : ${longest}/${qs.length} bonnes réponses strictement les plus longues`);
+    const labels = qs.flatMap((q) => q.options.map((o) => o.label.toLowerCase())).join("\n");
+    assert.doesNotMatch(labels, /couleur|colour|color|beau site|nice site|bon de réduction/, loc);
+  }
+});
+
+test("typographie : un montant n'est jamais séparé de son unité, ponctuation française protégée", () => {
+  for (const loc of ["fr", "en", "es"] as const) {
+    for (const l of localizedLessons(loc)) {
+      const text = [l.example, ...l.sections.map((s) => s.body), ...l.quiz.flatMap((q) => [q.prompt, ...q.options.map((o) => o.label)])].join("\n");
+      assert.doesNotMatch(text, /\d [€%]/, `${loc} cours ${l.n}`);
+      assert.doesNotMatch(text, /\d \d{3}(?!\d)/, `${loc} cours ${l.n}`);
+      if (loc === "fr") assert.doesNotMatch(text, / [:;?!]/, `fr cours ${l.n}`);
+    }
+  }
+});

@@ -41,11 +41,11 @@ export const LESSONS_FR_1: IntensiveLesson[] = [
     ],
     sources: [BDF, IEFP],
     quiz: [
-      q("I1-1", "Pourquoi relever plusieurs mois de dépenses plutôt qu'un seul ?", ["Parce que certaines dépenses reviennent de façon irrégulière", "Parce que la banque l'exige", "Parce que les revenus ne changent jamais"], "a", "Une assurance annuelle ou une réparation peuvent fausser un mois isolé ; trois mois donnent une moyenne plus fidèle."),
-      q("I1-2", "Le patrimoine net correspond à :", ["La somme des revenus annuels", "Ce que l'on possède moins ce que l'on doit", "Le solde du compte courant"], "b", "Actif (ce que l'on possède) moins passif (ce que l'on doit) : c'est le patrimoine net."),
-      q("I1-3", "Le reste à vivre se calcule :", ["Après les loisirs", "Avant de payer le loyer", "Après les charges fixes"], "c", "Il s'agit de ce qui reste une fois payées les charges fixes : logement, crédits, assurances, énergie."),
-      q("I1-4", "Un patrimoine net négatif est-il possible ?", ["Oui, si les dettes dépassent ce que l'on possède", "Non, jamais", "Seulement pour une entreprise"], "a", "C'est fréquent en début de vie active, par exemple après un crédit étudiant ou automobile."),
-      q("I1-5", "Dans l'exemple d'Awa, d'où vient la capacité d'épargne de 150 € ?", ["De son salaire brut", "De 850 € de reste à vivre moins 700 € de dépenses variables", "De son crédit auto"], "b", "Reste à vivre (850 €) moins dépenses variables moyennes (700 €) : environ 150 € par mois."),
+      q("I1-1", "Pourquoi relever plusieurs mois de dépenses plutôt qu'un seul ?", ["Certaines dépenses ne reviennent qu'une ou deux fois par an", "Le relevé d'un seul mois est souvent incomplet côté banque", "Les revenus varient davantage que les dépenses d'un mois à l'autre"], "a", "Une assurance annuelle ou une réparation peuvent fausser un mois isolé ; trois mois donnent une moyenne plus fidèle."),
+      q("I1-2", "Le patrimoine net correspond à :", ["La somme des revenus perçus sur une année", "Ce que l'on possède moins ce que l'on doit", "Le solde moyen du compte courant sur l'année"], "b", "Actif (ce que l'on possède) moins passif (ce que l'on doit) : c'est le patrimoine net."),
+      q("I1-3", "Le reste à vivre se calcule :", ["Après les dépenses de loisirs et d'alimentation", "Avant le paiement du loyer et des crédits", "Après les charges fixes"], "c", "Il s'agit de ce qui reste une fois payées les charges fixes : logement, crédits, assurances, énergie."),
+      q("I1-4", "Un patrimoine net négatif est-il possible ?", ["Oui, si les dettes dépassent ce que l'on possède", "Non, il est au minimum égal à zéro", "Seulement pour une entreprise, pas pour un ménage"], "a", "C'est fréquent en début de vie active, par exemple après un crédit étudiant ou automobile."),
+      q("I1-5", "Dans l'exemple d'Awa, d'où vient la capacité d'épargne de 150 € ?", ["De son salaire net moins toutes ses charges fixes", "De son reste à vivre moins ses dépenses variables", "De son salaire net moins ses dépenses variables"], "b", "Reste à vivre (850 €) moins dépenses variables moyennes (700 €) : environ 150 € par mois."),
     ],
   },
   {
@@ -82,11 +82,11 @@ export const LESSONS_FR_1: IntensiveLesson[] = [
     ],
     sources: [BDF, IEFP],
     quiz: [
-      q("I2-1", "La règle « 50/30/20 » est :", ["Une obligation légale", "Un repère indicatif de répartition", "Un produit d'épargne"], "b", "C'est un repère souvent cité, à adapter à sa situation ; ce n'est ni une norme ni une loi."),
-      q("I2-2", "Dans la méthode des enveloppes :", ["Chaque catégorie a un montant maximal fixé à l'avance", "On dépense sans limite puis on fait les comptes", "Tout l'argent va à l'épargne"], "a", "Chaque catégorie reçoit un montant ; quand l'enveloppe est vide, la catégorie est épuisée pour le mois."),
-      q("I2-3", "Comment intégrer une dépense annuelle de 600 € dans un budget mensuel ?", ["L'ignorer", "La payer à crédit", "Provisionner 50 € par mois"], "c", "600 € / 12 = 50 € mis de côté chaque mois, pour ne pas déséquilibrer le mois du paiement."),
+      q("I2-1", "La règle « 50/30/20 » est :", ["Une règle fixée par la Banque de France", "Un repère indicatif de répartition", "Un plafond de dépenses imposé par les banques"], "b", "C'est un repère souvent cité, à adapter à sa situation ; ce n'est ni une norme ni une loi."),
+      q("I2-2", "Dans la méthode des enveloppes :", ["Chaque catégorie reçoit un montant maximal fixé d'avance", "Les dépenses sont notées après coup, sans aucun plafond", "Chaque euro reçoit un usage jusqu'à un solde prévu nul"], "a", "Chaque catégorie reçoit un montant ; quand l'enveloppe est vide, la catégorie est épuisée pour le mois."),
+      q("I2-3", "Comment intégrer une dépense annuelle de 600 € dans un budget mensuel ?", ["La payer le mois venu, sans préparation", "La répartir sur les trois mois suivants", "Mettre de côté 50 € chaque mois"], "c", "600 € / 12 = 50 € mis de côté chaque mois, pour ne pas déséquilibrer le mois du paiement."),
       q("I2-4", "Le carburant est généralement une dépense :", ["Fixe", "Variable", "Occasionnelle"], "b", "Son montant change d'un mois à l'autre selon les trajets et les prix."),
-      q("I2-5", "Un écart entre budget prévu et réalisé signifie :", ["Que le budget est inutile", "Qu'il faut arrêter de suivre", "Une information pour ajuster le budget suivant"], "c", "L'écart montre les dépenses réelles ; il sert à corriger les prévisions."),
+      q("I2-5", "Un écart entre budget prévu et réalisé signifie :", ["Que la méthode de budget choisie est inadaptée", "Qu'il faut reprendre le budget de zéro", "Une information pour ajuster la suite"], "c", "L'écart montre les dépenses réelles ; il sert à corriger les prévisions."),
     ],
   },
   {
@@ -106,7 +106,7 @@ export const LESSONS_FR_1: IntensiveLesson[] = [
       },
       {
         heading: "Où la placer ?",
-        body: "En France, elle est souvent placée sur des livrets réglementés (Livret A, LDDS, et LEP sous conditions de revenus) : capital disponible à tout moment, intérêts exonérés d'impôt et de prélèvements sociaux, taux fixé par les pouvoirs publics. Les dépôts bancaires sont couverts par le Fonds de garantie des dépôts et de résolution jusqu'à 100 000 € par déposant et par banque. Placer cette réserve en bourse l'exposerait à une baisse au mauvais moment.",
+        body: "En France, elle est souvent placée sur des livrets réglementés (Livret A, LDDS, et LEP sous conditions de revenus) : capital disponible à tout moment, intérêts exonérés d'impôt et de prélèvements sociaux, taux fixé par les pouvoirs publics. Les dépôts bancaires sont couverts par le Fonds de garantie des dépôts et de résolution jusqu'à 100 000 € par déposant et par banque. Placée en bourse, cette réserve pourrait subir une baisse au moment précis où elle devient nécessaire.",
       },
     ],
     example:
@@ -123,11 +123,11 @@ export const LESSONS_FR_1: IntensiveLesson[] = [
     ],
     sources: [BDF, { label: "Service-Public — Livret A", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2365" }, IEFP],
     quiz: [
-      q("I3-1", "La qualité principale d'une épargne de précaution est :", ["Un rendement élevé", "La disponibilité immédiate", "La déduction fiscale"], "b", "Elle doit pouvoir être mobilisée tout de suite, sans perte de valeur nominale."),
-      q("I3-2", "Le repère souvent cité pour son montant est :", ["Trois à six mois de dépenses courantes", "Un an de salaire brut", "Un montant fixe de 1 000 €"], "a", "Trois à six mois de dépenses, à adapter : revenu irrégulier ou charges familiales peuvent justifier plus."),
-      q("I3-3", "Pourquoi éviter de placer cette réserve en actions ?", ["Parce que c'est interdit", "Parce que les actions ne versent jamais de dividendes", "Parce qu'une baisse pourrait survenir au moment du besoin"], "c", "La valeur des actions varie ; l'imprévu peut arriver pendant une baisse."),
-      q("I3-4", "Jusqu'à quel montant les dépôts bancaires sont-ils couverts par le FGDR ?", ["10 000 € par banque", "100 000 € par déposant et par banque", "Sans limite"], "b", "La garantie des dépôts couvre jusqu'à 100 000 € par déposant et par établissement."),
-      q("I3-5", "Les intérêts du Livret A sont :", ["Exonérés d'impôt et de prélèvements sociaux", "Imposés comme un salaire", "Versés uniquement après 8 ans"], "a", "Le Livret A est exonéré d'impôt sur le revenu et de prélèvements sociaux."),
+      q("I3-1", "La qualité principale d'une épargne de précaution est :", ["Un rendement supérieur à l'inflation", "La disponibilité immédiate", "Un avantage fiscal à l'entrée"], "b", "Elle doit pouvoir être mobilisée tout de suite, sans perte de valeur nominale."),
+      q("I3-2", "Le repère souvent cité pour son montant est :", ["Trois à six mois de dépenses courantes", "Douze mois de salaire net, au minimum", "Un mois de dépenses courantes, pas plus"], "a", "Trois à six mois de dépenses, à adapter : revenu irrégulier ou charges familiales peuvent justifier plus."),
+      q("I3-3", "Pourquoi éviter de placer cette réserve en actions ?", ["Les actions ne peuvent pas être revendues rapidement", "Les gains sur actions sont imposés chaque année", "Une baisse peut survenir au moment du besoin"], "c", "La valeur des actions varie ; l'imprévu peut arriver pendant une baisse."),
+      q("I3-4", "Jusqu'à quel montant les dépôts bancaires sont-ils couverts par le FGDR ?", ["70 000 € par déposant et par banque", "100 000 € par déposant et par banque", "100 000 € par déposant, toutes banques confondues"], "b", "La garantie des dépôts couvre jusqu'à 100 000 € par déposant et par établissement."),
+      q("I3-5", "Les intérêts du Livret A sont :", ["Exonérés d'impôt et de prélèvements sociaux", "Soumis aux seuls prélèvements sociaux, sans impôt", "Soumis au prélèvement forfaitaire unique"], "a", "Le Livret A est exonéré d'impôt sur le revenu et de prélèvements sociaux."),
     ],
   },
   {
@@ -164,11 +164,11 @@ export const LESSONS_FR_1: IntensiveLesson[] = [
     ],
     sources: [INSEE, IEFP, AMF],
     quiz: [
-      q("I4-1", "En France, l'inflation est principalement mesurée par :", ["La Bourse de Paris", "L'INSEE avec l'indice des prix à la consommation", "Chaque banque séparément"], "b", "L'INSEE calcule l'indice des prix à la consommation à partir d'un panier représentatif."),
-      q("I4-2", "Un placement à 2 % avec une inflation de 3 % donne un rendement réel d'environ :", ["−1 %", "+5 %", "+2 %"], "a", "2 % − 3 % ≈ −1 % : le pouvoir d'achat recule."),
-      q("I4-3", "Le rendement nominal est :", ["Le rendement après inflation", "Le taux affiché du placement", "Le rendement après impôts uniquement"], "b", "C'est le taux affiché, avant prise en compte de l'inflation."),
-      q("I4-4", "Pour un emprunteur à taux fixe dont le revenu suit les prix, l'inflation :", ["Augmente ses mensualités", "Annule sa dette", "Allège le poids réel de ses mensualités"], "c", "Les mensualités restent identiques en euros alors que les revenus progressent."),
-      q("I4-5", "L'inflation de l'année passée permet-elle de connaître celle de l'année prochaine ?", ["Oui, elle est toujours identique", "Non, elle peut changer", "Oui, elle est fixée par la loi"], "b", "L'inflation dépend de nombreux facteurs et varie dans le temps."),
+      q("I4-1", "En France, l'inflation est principalement mesurée par :", ["La Banque centrale européenne seule", "L'INSEE, via l'indice des prix", "La Banque de France, via le taux d'usure"], "b", "L'INSEE calcule l'indice des prix à la consommation à partir d'un panier représentatif."),
+      q("I4-2", "Un placement à 2 % avec une inflation de 3 % donne un rendement réel d'environ :", ["−1 %", "+1 %", "+2 %"], "a", "2 % − 3 % ≈ −1 % : le pouvoir d'achat recule."),
+      q("I4-3", "Le rendement nominal est :", ["Le rendement après inflation", "Le taux affiché du placement", "Le rendement après impôts"], "b", "C'est le taux affiché, avant prise en compte de l'inflation."),
+      q("I4-4", "Pour un emprunteur à taux fixe dont le revenu suit les prix, l'inflation :", ["Fait augmenter ses mensualités en euros", "Réduit le capital restant dû", "Allège le poids réel de ses mensualités"], "c", "Les mensualités restent identiques en euros alors que les revenus progressent."),
+      q("I4-5", "L'inflation de l'année passée permet-elle de connaître celle de l'année prochaine ?", ["Oui, elle se reproduit d'une année sur l'autre", "Non, elle peut changer", "Oui, elle est fixée chaque année par l'État"], "b", "L'inflation dépend de nombreux facteurs et varie dans le temps."),
     ],
   },
 ];

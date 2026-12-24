@@ -23,7 +23,7 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
       },
       {
         heading: "Gains et pertes possibles",
-        body: "Le résultat pour l'actionnaire combine la variation du cours (plus-value ou moins-value) et les dividendes éventuels. La perte peut aller jusqu'à la totalité de la somme investie si l'entreprise fait faillite, mais pas au-delà pour une action détenue en direct. Indicateurs courants : le bénéfice par action, le ratio cours sur bénéfice (PER) et le rendement du dividende. Ce sont des outils de lecture, pas des signaux.",
+        body: "Le résultat pour l'actionnaire combine la variation du cours (plus-value ou moins-value) et les dividendes éventuels. La perte peut aller jusqu'à la totalité de la somme investie si l'entreprise fait faillite, mais pas au-delà pour une action détenue en direct. Indicateurs courants : le bénéfice par action, le ratio cours sur bénéfice (souvent appelé PER, sans rapport avec le plan d'épargne retraite du cours 17) et le rendement du dividende. Ce sont des outils de lecture, pas des signaux.",
       },
     ],
     example:
@@ -40,10 +40,10 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
     ],
     sources: [AMF, IEFP],
     quiz: [
-      q("I13-1", "Détenir une action, c'est :", ["Prêter de l'argent à une entreprise", "Détenir une part du capital d'une entreprise", "Ouvrir un livret"], "b", "L'actionnaire est copropriétaire de la société à hauteur de ses actions."),
-      q("I13-2", "Le dividende est :", ["Toujours versé chaque année", "Fixé par la loi", "Une part des bénéfices distribuée si l'entreprise le décide"], "c", "Rien n'oblige une entreprise à en verser, et son montant peut varier."),
-      q("I13-3", "Pour une action détenue en direct, la perte maximale est :", ["La somme investie", "Le double de la somme investie", "Illimitée"], "a", "En cas de faillite, l'action peut perdre toute sa valeur, mais pas davantage."),
-      q("I13-4", "Le prix d'une action résulte :", ["D'une décision de l'État", "De la rencontre entre ordres d'achat et de vente", "Du montant du dividende uniquement"], "b", "L'offre et la demande sur le marché fixent le prix en continu."),
+      q("I13-1", "Détenir une action, c'est :", ["Prêter de l'argent à une entreprise", "Détenir une part de son capital", "Détenir une part de ses dettes"], "b", "L'actionnaire est copropriétaire de la société à hauteur de ses actions."),
+      q("I13-2", "Le dividende est :", ["Versé chaque année, quel que soit le résultat", "Fixé par l'AMF pour chaque société", "Distribué si l'entreprise le décide"], "c", "Rien n'oblige une entreprise à en verser, et son montant peut varier."),
+      q("I13-3", "Pour une action détenue en direct, la perte maximale est :", ["La somme investie", "Le double de la somme investie", "Sans limite"], "a", "En cas de faillite, l'action peut perdre toute sa valeur, mais pas davantage."),
+      q("I13-4", "Le prix d'une action résulte :", ["D'une décision de l'AMF prise chaque matin", "De la rencontre des ordres d'achat et de vente", "Du montant du dernier dividende versé aux actionnaires"], "b", "L'offre et la demande sur le marché fixent le prix en continu."),
       q("I13-5", "Dans l'exemple, quel est le résultat avant frais et impôts ?", ["+30 €", "−80 €", "−50 €"], "c", "Moins-value de 80 € compensée en partie par 30 € de dividendes : −50 €."),
     ],
   },
@@ -81,11 +81,11 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
     ],
     sources: [AMF, IEFP],
     quiz: [
-      q("I14-1", "Détenir une obligation, c'est :", ["Être propriétaire de l'entreprise", "Avoir prêté de l'argent à un émetteur", "Détenir de l'immobilier"], "b", "L'obligataire est un prêteur, pas un propriétaire."),
-      q("I14-2", "Le coupon d'une obligation est :", ["L'intérêt versé par l'émetteur", "Le prix d'achat", "Un bon de réduction"], "a", "C'est l'intérêt prévu, versé périodiquement."),
+      q("I14-1", "Détenir une obligation, c'est :", ["Être actionnaire de l'émetteur", "Avoir prêté de l'argent à un émetteur", "Détenir une part d'un fonds immobilier"], "b", "L'obligataire est un prêteur, pas un propriétaire."),
+      q("I14-2", "Le coupon d'une obligation est :", ["L'intérêt versé par l'émetteur", "Le prix de revente sur le marché", "La note attribuée par une agence"], "a", "C'est l'intérêt prévu, versé périodiquement."),
       q("I14-3", "Si les taux d'intérêt du marché montent, le prix des obligations existantes :", ["Monte", "Ne change pas", "Baisse"], "c", "Les nouvelles émissions rapportent plus : les anciennes perdent de la valeur à la revente."),
-      q("I14-4", "Un émetteur jugé plus fragile doit en général :", ["Offrir un taux plus faible", "Offrir un taux plus élevé", "Ne verser aucun coupon"], "b", "Il compense le risque de défaut par une rémunération plus élevée."),
-      q("I14-5", "La sensibilité du prix aux taux est plus forte quand :", ["L'échéance est lointaine", "L'échéance est dans un mois", "Le coupon est versé en euros"], "a", "Plus l'échéance est éloignée, plus le prix réagit aux variations de taux."),
+      q("I14-4", "Un émetteur jugé plus fragile doit en général :", ["Offrir un taux plus faible", "Offrir un taux plus élevé", "Rembourser plus tôt"], "b", "Il compense le risque de défaut par une rémunération plus élevée."),
+      q("I14-5", "La sensibilité du prix aux taux est plus forte quand :", ["L'échéance est lointaine", "L'échéance est proche, dans moins d'un an", "Le coupon versé chaque année est élevé"], "a", "Plus l'échéance est éloignée, plus le prix réagit aux variations de taux."),
     ],
   },
   {
@@ -101,7 +101,7 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
       },
       {
         heading: "Gestion active et gestion passive",
-        body: "En gestion active, un gérant choisit les titres dans l'objectif de faire mieux qu'un indice de référence ; ses frais sont généralement plus élevés, et une partie importante des fonds actifs ne dépasse pas leur indice sur longue période. En gestion passive (ou indicielle), le fonds cherche à reproduire un indice, comme un indice des grandes entreprises européennes ou mondiales, avec des frais plus faibles.",
+        body: "En gestion active, un gérant choisit les titres dans l'objectif de faire mieux qu'un indice de référence ; ses frais sont généralement plus élevés et, d'après les études comparatives publiées régulièrement, une majorité de fonds actifs fait moins bien que son indice sur longue période, frais déduits. En gestion passive (ou indicielle), le fonds cherche à reproduire un indice, comme un indice des grandes entreprises européennes ou mondiales, avec des frais plus faibles.",
       },
       {
         heading: "L'ETF",
@@ -122,11 +122,11 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
     ],
     sources: [AMF, ESMA, IEFP],
     quiz: [
-      q("I15-1", "La valeur liquidative d'un fonds est :", ["La valeur d'une part du fonds", "Le montant des frais", "Le salaire du gérant"], "a", "Elle suit la valeur des titres détenus par le fonds."),
-      q("I15-2", "La gestion passive cherche à :", ["Battre l'indice à tout prix", "Reproduire un indice", "Éviter toute baisse"], "b", "Un fonds indiciel réplique un indice, avec des frais en général plus faibles."),
-      q("I15-3", "Un ETF se distingue d'un fonds classique car il :", ["N'a aucun frais", "Garantit le capital", "Est coté et s'échange en bourse pendant la séance"], "c", "Il s'achète et se vend comme une action, pendant les heures de cotation."),
-      q("I15-4", "La réplication synthétique passe par :", ["L'achat de tous les titres de l'indice", "Un contrat d'échange avec une banque", "Un livret réglementé"], "b", "Le fonds obtient la performance de l'indice via un contrat d'échange (swap)."),
-      q("I15-5", "Dans l'exemple, d'où vient l'écart d'environ 6 800 € ?", ["Uniquement de la différence de frais", "D'indices différents", "D'un défaut de l'émetteur"], "a", "Les deux fonds suivent le même indice ; seuls les frais diffèrent."),
+      q("I15-1", "La valeur liquidative d'un fonds est :", ["La valeur d'une part du fonds", "Le montant minimum à investir", "Le total des frais annuels"], "a", "Elle suit la valeur des titres détenus par le fonds."),
+      q("I15-2", "La gestion passive cherche à :", ["Battre l'indice grâce au choix des titres", "Reproduire un indice", "Limiter les baisses grâce à la sélection"], "b", "Un fonds indiciel réplique un indice, avec des frais en général plus faibles."),
+      q("I15-3", "Un ETF se distingue d'un fonds classique car il :", ["Ne prélève jamais de frais de gestion", "Protège le capital investi", "Est coté et s'échange en séance"], "c", "Il s'achète et se vend comme une action, pendant les heures de cotation."),
+      q("I15-4", "La réplication synthétique passe par :", ["L'achat de tous les titres de l'indice", "Un contrat d'échange avec une banque", "Une sélection des meilleurs titres"], "b", "Le fonds obtient la performance de l'indice via un contrat d'échange (swap)."),
+      q("I15-5", "Dans l'exemple, d'où vient l'écart d'environ 6 800 € ?", ["De la seule différence de frais", "D'un écart de suivi de l'indice", "D'une différence de fiscalité"], "a", "Les deux fonds suivent le même indice ; seuls les frais diffèrent."),
     ],
   },
   {
@@ -163,11 +163,11 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
     ],
     sources: [AMF, ESMA, IEFP],
     quiz: [
-      q("I16-1", "Les frais courants d'un fonds sont :", ["Prélevés directement dans la valeur du fonds", "Toujours affichés sur le relevé bancaire", "Payés une seule fois"], "a", "Ils réduisent la valeur liquidative et passent souvent inaperçus."),
-      q("I16-2", "Quel document présente les coûts d'un produit selon la durée de détention ?", ["Le relevé d'identité bancaire", "Le document d'informations clés (DIC)", "L'avis d'imposition"], "b", "Le DIC présente les coûts et leur effet sur le rendement."),
-      q("I16-3", "Pourquoi l'effet des frais augmente-t-il avec la durée ?", ["Parce que les frais doublent chaque année", "Parce que la loi l'impose", "Parce qu'ils réduisent la base qui produit des intérêts composés"], "c", "Chaque euro prélevé ne produit plus d'intérêts les années suivantes."),
-      q("I16-4", "Les frais sont prélevés :", ["Seulement les années de hausse", "Que le placement monte ou baisse", "Seulement à la sortie"], "b", "Ils s'appliquent chaque année, quelle que soit la performance."),
-      q("I16-5", "Parmi ces éléments, lequel est connu à l'avance ?", ["Les frais", "La performance des 10 prochaines années", "L'inflation future"], "a", "Les frais figurent dans les documents ; les performances futures sont inconnues."),
+      q("I16-1", "Les frais courants d'un fonds sont :", ["Prélevés dans la valeur du fonds", "Facturés à part sur le relevé", "Payés une seule fois, à l'entrée"], "a", "Ils réduisent la valeur liquidative et passent souvent inaperçus."),
+      q("I16-2", "Quel document présente les coûts d'un produit selon la durée de détention ?", ["La grille tarifaire de la banque", "Le document d'informations clés (DIC)", "Le relevé de compte envoyé chaque année"], "b", "Le DIC présente les coûts et leur effet sur le rendement."),
+      q("I16-3", "Pourquoi l'effet des frais augmente-t-il avec la durée ?", ["Parce que les frais augmentent chaque année", "Parce que la performance baisse avec le temps", "Parce qu'ils réduisent la base qui capitalise"], "c", "Chaque euro prélevé ne produit plus d'intérêts les années suivantes."),
+      q("I16-4", "Les frais sont prélevés :", ["Seulement les années de hausse", "Que le placement monte ou baisse", "Seulement au moment de la sortie du placement"], "b", "Ils s'appliquent chaque année, quelle que soit la performance."),
+      q("I16-5", "Parmi ces éléments, lequel est connu à l'avance ?", ["Les frais", "La performance future", "L'inflation future"], "a", "Les frais figurent dans les documents ; les performances futures sont inconnues."),
     ],
   },
 ];

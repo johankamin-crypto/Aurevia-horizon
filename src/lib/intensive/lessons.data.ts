@@ -35,6 +35,36 @@ export const LESSONS_FR: readonly IntensiveLesson[] = [
 
 const TRANSLATIONS: Partial<Record<Locale, IntensiveTranslation>> = { en: INTENSIVE_EN, es: INTENSIVE_ES };
 
+/**
+ * Typographie : espaces insécables pour qu'un nombre ne soit jamais séparé de son unité
+ * (« 1 900 € », « 3 % ») ni la ponctuation double de son mot en français (« : », « ? », « » »).
+ */
+const NBSP = "\u00A0";
+const NNBSP = "\u202F";
+export function typeset(text: string, locale: Locale): string {
+  let t = text
+    .replace(/(\d) (?=\d{3}(?!\d))/g, `$1${NNBSP}`)
+    .replace(/(\d) (€|%|XOF|\$)/g, `$1${NBSP}$2`)
+    .replace(/(€|\$)(\d)/g, "$1$2");
+  if (locale === "fr") t = t.replace(/ ([:;?!»])/g, `${NBSP}$1`).replace(/« /g, `«${NBSP}`);
+  if (locale === "es") t = t.replace(/« /g, `«${NBSP}`).replace(/ »/g, `${NBSP}»`);
+  return t;
+}
+
+function typesetLesson(l: IntensiveLesson, locale: Locale): IntensiveLesson {
+  const ts = (x: string) => typeset(x, locale);
+  return {
+    ...l,
+    title: ts(l.title),
+    objective: ts(l.objective),
+    sections: l.sections.map((s) => ({ heading: ts(s.heading), body: ts(s.body) })),
+    example: ts(l.example),
+    keyPoints: l.keyPoints.map(ts),
+    limits: l.limits.map(ts),
+    quiz: l.quiz.map((q) => ({ ...q, prompt: ts(q.prompt), explanation: ts(q.explanation), options: q.options.map((o) => ({ ...o, label: ts(o.label) })) })),
+  };
+}
+
 function translateLesson(base: IntensiveLesson, tr: IntensiveTranslation | undefined): IntensiveLesson {
   const t = tr?.lessons[base.n];
   if (!t) return base;
@@ -62,7 +92,7 @@ function translateLesson(base: IntensiveLesson, tr: IntensiveTranslation | undef
 
 export function localizedLessons(locale: Locale): IntensiveLesson[] {
   const tr = TRANSLATIONS[locale];
-  return LESSONS_FR.map((l) => translateLesson(l, tr));
+  return LESSONS_FR.map((l) => typesetLesson(translateLesson(l, tr), locale));
 }
 
 export function localizedModules(locale: Locale): IntensiveModule[] {

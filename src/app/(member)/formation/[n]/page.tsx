@@ -86,7 +86,7 @@ export default async function IntensiveLessonPage({ params }: { params: Promise<
         </p>
         <h1 className="text-3xl sm:text-4xl">{lesson.title}</h1>
         <p className="text-sm text-ink-soft">
-          <span className="font-semibold">{T.objective} : </span>
+          <span className="font-semibold">{T.objective} </span>
           {lesson.objective}
         </p>
         <p className="text-xs text-slate-500">{T.notAdvice}</p>
