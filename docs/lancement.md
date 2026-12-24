@@ -53,7 +53,7 @@ Elles sont toutes désactivées (aucune planification `crons` dans `vercel.json`
 
 ## 5. Domaine et e-mails
 
-- [ ] **[Johan]** Choisir le domaine définitif (aujourd'hui `aurevia-horizon.vercel.app`).
+- [x] **[Johan]** Domaine définitif confirmé le 24/12/2026 : `horizon.aureviabuild.fr` (sous-domaine de aureviabuild.fr, géré chez Gandi, déjà utilisé pour l'envoi des e-mails via Resend). À brancher le jour J seulement.
 - [ ] **[Claude]** Brancher le domaine dans Vercel, mettre à jour `NEXT_PUBLIC_APP_URL`, les URL de redirection Supabase et le webhook Stripe.
 
 ## 6. Abonnés existants et nettoyage
