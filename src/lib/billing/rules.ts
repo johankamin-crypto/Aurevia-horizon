@@ -67,6 +67,18 @@ export function isoDateIn(seconds: number, timeZone: string | null | undefined):
   }
 }
 
+/**
+ * Veille d'une date AAAA-MM-JJ (calendrier, sans fuseau). Sert de DATE LIMITE dans le
+ * rappel : Stripe renouvelle à l'heure exacte de la souscription, le jour de l'échéance ;
+ * une résiliation faite l'après-midi de ce jour-là pourrait arriver trop tard.
+ */
+export function previousDay(isoDate: string): string {
+  const y = Number(isoDate.slice(0, 4));
+  const m = Number(isoDate.slice(5, 7));
+  const d = Number(isoDate.slice(8, 10));
+  return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
+}
+
 /** Prix affiché (montant Stripe en centimes), ex. « 142,89 € » en français. */
 export function formatPrice(cents: number, currency: string, locale: string): string {
   const tag = locale === "en" ? "en-IE" : locale === "es" ? "es-ES" : "fr-FR";

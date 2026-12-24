@@ -74,6 +74,26 @@ export async function queueCancellationConfirmation(subscriptionId: string): Pro
 }
 
 /**
+ * Montant réellement prévu par Stripe pour la prochaine échéance : aperçu de la
+ * prochaine facture (lecture seule, rien n'est créé chez Stripe), remises, codes
+ * promo et changements programmés compris. En cas d'échec : null, et le rappel
+ * part sans montant plutôt qu'avec un prix catalogue peut-être faux.
+ */
+async function upcomingAmount(subscriptionId: string): Promise<{ cents: number; currency: string } | null> {
+  try {
+    const invoice = await getStripe().invoices.createPreview({ subscription: subscriptionId });
+    if (!Number.isInteger(invoice.total) || invoice.total < 0 || !invoice.currency) return null;
+    return { cents: invoice.total, currency: invoice.currency };
+  } catch (error) {
+    captureWarning("Rappel de reconduction : aperçu de facture Stripe indisponible, rappel sans montant", {
+      subscriptionId,
+      error: error instanceof Error ? error.message.slice(0, 200) : "unknown",
+    });
+    return null;
+  }
+}
+
+/**
  * Tâche quotidienne « billing-notices » : met en file un rappel pour chaque
  * abonnement ANNUEL actif dont l'échéance tombe dans 32 à 85 jours.
  * Une seule fois par échéance (clé = abonnement + date d'échéance).
@@ -102,11 +122,13 @@ export async function queueRenewalReminders(nowMs: number = Date.now()): Promise
       stats.noProfile += 1;
       continue;
     }
+    const amount = await upcomingAmount(subscription.id);
     const outcome = await enqueue(userId, `renewal_reminder:${subscription.id}:${periodEnd}`, "renewal_reminder", {
       subscription_id: subscription.id,
       period_end: periodEnd,
-      amount_cents: item?.price?.unit_amount ?? null,
-      currency: item?.price?.currency ?? null,
+      amount_cents: amount?.cents ?? null,
+      currency: amount?.currency ?? null,
+      amount_source: amount ? "upcoming_invoice" : null,
     });
     if (outcome === "created") stats.created += 1;
     else stats.duplicates += 1;

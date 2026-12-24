@@ -23,7 +23,7 @@ import {
 } from "./templates";
 import { unsubscribeUrls } from "./unsubscribe";
 import { billingNoticesEnabled } from "@/lib/billing/notices";
-import { formatPrice, isoDateIn } from "@/lib/billing/rules";
+import { formatPrice, isoDateIn, previousDay } from "@/lib/billing/rules";
 
 /**
  * Envoi (cron « alerts-dispatch », toutes les 5 min).
@@ -236,11 +236,17 @@ function build(row: ClaimedRow, ctx: Context, emailCtx: EmailContext): { email: 
       if (row.event_type === "renewal_reminder") {
         const periodEnd = num(payload.period_end);
         if (!periodEnd) return { outcome: "cancelled", error: "bad_payload" };
-        const cents = num(payload.amount_cents);
+        // Montant affiché SEULEMENT s'il vient de l'aperçu de facture Stripe (remises et changements programmés inclus)
+        const cents = payload.amount_source === "upcoming_invoice" ? num(payload.amount_cents) : null;
         const currency = typeof payload.currency === "string" ? payload.currency : null;
+        const periodEndDate = isoDateIn(periodEnd, row.timezone);
         return {
           email: renderRenewalReminder(
-            { periodEnd: isoDateIn(periodEnd, row.timezone), price: cents !== null && currency ? formatPrice(cents, currency, emailCtx.locale ?? "fr") : null },
+            {
+              periodEnd: periodEndDate,
+              deadline: previousDay(periodEndDate),
+              price: cents !== null && cents >= 0 && currency ? formatPrice(cents, currency, emailCtx.locale ?? "fr") : null,
+            },
             emailCtx,
           ),
           category: "billing",

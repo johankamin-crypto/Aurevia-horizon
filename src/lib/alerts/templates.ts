@@ -243,14 +243,18 @@ export function nextDateForDay(fromLocalDate: string, day: number): string {
 const box = (s: string) =>
   `<p style="line-height:1.5;border:2px solid #1f3a68;border-radius:8px;padding:12px 16px;font-weight:600;background:#eef2f8">${esc(s)}</p>`;
 
-/** Rappel de reconduction de l'abonnement annuel (art. L215-1). Dates AAAA-MM-JJ. */
-export function renderRenewalReminder(r: { periodEnd: string; price: string | null }, ctx: EmailContext): RenderedEmail {
+/**
+ * Rappel de reconduction de l'abonnement annuel (art. L215-1). Dates AAAA-MM-JJ.
+ * periodEnd = jour de l'échéance ; deadline = date limite affichée dans l'encadré (la veille).
+ * price = montant réellement prévu par Stripe pour cette échéance, ou null (phrase sans montant).
+ */
+export function renderRenewalReminder(r: { periodEnd: string; deadline: string; price: string | null }, ctx: EmailContext): RenderedEmail {
   const B = EMAIL_TEXT[emailLocale(ctx)].billing;
   const date = formatIsoDate(r.periodEnd);
   const title = fmt(B.renewalTitle, { date });
   const intro = fmt(B.renewalIntro, { date });
   const tacit = r.price ? fmt(B.renewalTacit, { price: r.price }) : B.renewalTacitNoPrice;
-  const boxed = fmt(B.renewalBox, { date });
+  const boxed = fmt(B.renewalBox, { date: formatIsoDate(r.deadline) });
   const body = [p(intro), p(tacit), box(boxed), p(B.renewalHow), button(`${ctx.appUrl}/account`, B.manageCta), p(B.renewalLegal)].join("\n");
   const text = `${intro}\n\n${tacit}\n\n>>> ${boxed} <<<\n\n${B.renewalHow}\n${B.manageCta} : ${ctx.appUrl}/account\n\n${B.renewalLegal}`;
   return { subject: title, ...layout(ctx, title, body, text, { unsubscribable: false }) };

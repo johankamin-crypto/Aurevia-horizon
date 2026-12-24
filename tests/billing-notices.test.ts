@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { LOCALES } from "../src/lib/i18n/config.ts";
 import { findPrescriptiveTerms } from "../src/lib/domain/compliance.ts";
-import { cancellationInfo, formatPrice, isoDateIn, renewalReminderDue, RENEWAL_REMINDER_WINDOW_DAYS } from "../src/lib/billing/rules.ts";
+import { cancellationInfo, formatPrice, isoDateIn, previousDay, renewalReminderDue, RENEWAL_REMINDER_WINDOW_DAYS } from "../src/lib/billing/rules.ts";
 import { DISCLAIMERS, renderCancellationConfirmation, renderRenewalReminder } from "../src/lib/alerts/templates.ts";
 import { alertGate } from "../src/lib/alerts/eligibility.ts";
 
@@ -41,10 +41,13 @@ test("dates et prix : fuseau du membre, format par langue", () => {
 test("gabarits : encadré de la date limite, article cité, pas de lien de désabonnement, aucun langage prescriptif (fr, en, es)", () => {
   for (const locale of LOCALES) {
     const ctx = { appUrl: "https://example.test", unsubscribeUrl: "https://example.test/unsub", locale };
-    const r = renderRenewalReminder({ periodEnd: "2027-03-15", price: "142,89 €" }, ctx);
-    assert.ok(r.subject.includes("15/03/2027"), `${locale} : date dans l'objet`);
-    assert.match(r.html, /border:2px solid[^>]*>[^<]*15\/03\/2027/, `${locale} : date limite dans un encadré apparent`);
+    const r = renderRenewalReminder({ periodEnd: "2027-03-15", deadline: "2027-03-14", price: "142,89 €" }, ctx);
+    assert.ok(r.subject.includes("15/03/2027"), `${locale} : date d'échéance dans l'objet`);
+    assert.match(r.html, /border:2px solid[^>]*>[^<]*14\/03\/2027/, `${locale} : date limite (veille) dans un encadré apparent`);
+    assert.doesNotMatch(r.html, /border:2px solid[^>]*>[^<]*15\/03\/2027/, `${locale} : l'encadré ne donne pas le jour même`);
     assert.ok(r.text.includes("L215-1") && r.text.includes("142,89 €"));
+    const noPrice = renderRenewalReminder({ periodEnd: "2027-03-15", deadline: "2027-03-14", price: null }, ctx);
+    assert.doesNotMatch(noPrice.text, /€|\{price\}/, `${locale} : sans montant fiable, aucun montant affiché`);
     const c = renderCancellationConfirmation({ requestedOn: "2027-01-15", effectiveOn: "2027-02-01" }, ctx);
     assert.ok(c.text.includes("15/01/2027") && c.text.includes("01/02/2027") && c.text.includes("L215-1-1"));
     for (const m of [r, c]) {
@@ -72,4 +75,20 @@ test("interrupteur : rien n'est mis en file ni envoyé tant que BILLING_NOTICES_
   assert.match(webhook, /queueCancellationConfirmation\(subscription\.id\)/);
   assert.match(readFileSync("src/app/api/cron/[job]/route.ts", "utf8"), /"billing-notices"\(\)/);
   assert.ok(!/"crons"/.test(readFileSync("vercel.json", "utf8")), "aucune planification active");
+});
+
+test("date limite = veille de l'échéance, y compris en début de mois et d'année", () => {
+  assert.equal(previousDay("2027-03-15"), "2027-03-14");
+  assert.equal(previousDay("2027-03-01"), "2027-02-28");
+  assert.equal(previousDay("2028-03-01"), "2028-02-29");
+  assert.equal(previousDay("2027-01-01"), "2026-12-31");
+});
+
+test("montant du rappel : aperçu de la prochaine facture Stripe, jamais le prix catalogue", () => {
+  const notices = readFileSync("src/lib/billing/notices.ts", "utf8");
+  assert.match(notices, /invoices\.createPreview\(\{ subscription: subscriptionId \}\)/);
+  assert.doesNotMatch(notices, /unit_amount/);
+  const dispatcher = readFileSync("src/lib/alerts/dispatcher.ts", "utf8");
+  assert.match(dispatcher, /payload\.amount_source === "upcoming_invoice"/);
+  assert.match(dispatcher, /deadline: previousDay\(periodEndDate\)/);
 });

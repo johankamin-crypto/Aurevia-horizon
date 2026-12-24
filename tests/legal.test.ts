@@ -77,3 +77,12 @@ test("paiement : Checkout en euros uniquement (pas de conversion de devise par S
   const src = readFileSync("src/app/(member)/account/actions.ts", "utf8");
   assert.match(src, /adaptive_pricing:\s*\{\s*enabled:\s*false\s*\}/);
 });
+
+test("CGV : téléphone de l'éditeur dans l'en-tête, même source que les mentions légales (fr, en, es)", () => {
+  const src = readFileSync("src/lib/legal/documents.ts", "utf8");
+  for (const v of ["phoneFr", "phoneEn", "phoneEs"]) assert.equal((src.match(new RegExp(`\\$\\{${v}\\}`, "g")) ?? []).length, 2, `${v} : mentions + CGV`);
+  for (const locale of LOCALES) {
+    const intro = getLegalDoc(locale, "cgv").intro;
+    assert.ok(PUBLISHER.phone ? intro.includes(PUBLISHER.phone) : /COMPL|PENDIENTE/.test(intro), `${locale} : téléphone dans l'en-tête des CGV`);
+  }
+});

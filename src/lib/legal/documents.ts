@@ -89,7 +89,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
 
   cgv: {
     title: "Conditions générales de vente et d'utilisation",
-    intro: `Les présentes conditions s'appliquent à toute utilisation d'Aurevia Horizon et à toute souscription d'une offre payante auprès de ${P.legalName}, ${P.status.fr}, SIRET ${P.siret}, ${P.address}, ${P.email} (« l'éditeur »).`,
+    intro: `Les présentes conditions s'appliquent à toute utilisation d'Aurevia Horizon et à toute souscription d'une offre payante auprès de ${P.legalName}, ${P.status.fr}, SIRET ${P.siret}, ${P.address}, ${P.email}, téléphone : ${phoneFr} (« l'éditeur »).`,
     sections: [
       {
         title: "1. Objet du service",
@@ -307,7 +307,7 @@ const en: Record<LegalDocId, LegalDoc> = {
 
   cgv: {
     title: "Terms and conditions of sale and use",
-    intro: `These terms apply to any use of Aurevia Horizon and to any subscription to a paid plan with ${P.legalName}, ${P.status.en}, SIRET ${P.siret}, ${P.address}, ${P.email} (“the publisher”).`,
+    intro: `These terms apply to any use of Aurevia Horizon and to any subscription to a paid plan with ${P.legalName}, ${P.status.en}, SIRET ${P.siret}, ${P.address}, ${P.email}, telephone: ${phoneEn} (“the publisher”).`,
     sections: [
       {
         title: "1. Purpose of the service",
@@ -525,7 +525,7 @@ const es: Record<LegalDocId, LegalDoc> = {
 
   cgv: {
     title: "Condiciones generales de venta y de uso",
-    intro: `Estas condiciones se aplican a todo uso de Aurevia Horizon y a toda suscripción de una oferta de pago con ${P.legalName}, ${P.status.es}, SIRET ${P.siret}, ${P.address}, ${P.email} («el editor»).`,
+    intro: `Estas condiciones se aplican a todo uso de Aurevia Horizon y a toda suscripción de una oferta de pago con ${P.legalName}, ${P.status.es}, SIRET ${P.siret}, ${P.address}, ${P.email}, teléfono: ${phoneEs} («el editor»).`,
     sections: [
       {
         title: "1. Objeto del servicio",
