@@ -121,7 +121,7 @@ export function LoginForm({ next, startWithSignup = false }: { next: string; sta
       </div>
       <FormMessage state={linkState} />
       <button type="submit" className={buttonClass}>
-        {L.submit}
+        {buttonClass === "btn" ? L.signupSubmit : L.submit}
       </button>
     </ActionForm>
   );
@@ -130,13 +130,8 @@ export function LoginForm({ next, startWithSignup = false }: { next: string; sta
     <div className="space-y-6">
       {startWithSignup ? (
         <>
-          <section aria-labelledby="signup-help" className="rounded-2xl bg-paper p-4">
-            <div className="space-y-3">
-              <p id="signup-help" className="text-sm text-ink-soft">
-                {L.firstTimeHelp}
-              </p>
-              {signUp("btn")}
-            </div>
+          <section aria-label={L.signupTitle} className="rounded-2xl bg-paper p-4">
+            <div className="space-y-3">{signUp("btn")}</div>
           </section>
           <details className="group rounded-2xl border border-line p-4">
             <summary className="cursor-pointer list-none text-sm font-bold text-gold marker:hidden">
