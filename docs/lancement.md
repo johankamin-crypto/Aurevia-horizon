@@ -5,7 +5,7 @@ Légende : **[Johan]** = à faire par toi (compte, paiement, décision) · **[Cl
 
 ## 1. Avant le jour J (sans urgence)
 
-- [ ] **[Johan]** Supabase → Authentication → Emails → SMTP Settings : nom d'expéditeur `Aurevia Horizon` → Save changes (laisser le mot de passe vide).
+- [x] **[Johan]** Supabase → Authentication → Emails → SMTP Settings : nom d'expéditeur `Aurevia Horizon` enregistré (confirmé par Johan le 24/12/2026).
 - [x] **[Claude]** Relecture juridique des trois documents (24/12/2026) : « EI » après le nom, téléphone des hébergeurs, formulaire type de rétractation, rappel de reconduction (L215-1) et confirmation de résiliation (L215-1-1), programme intensif, guide IA, mention « Publicité » sur les liens de parrainage, accès réservé aux majeurs, données d'apprentissage et du guide dans la confidentialité. Bouton renommé « Résilier ou gérer mon abonnement ».
 - [x] **[Claude]** Téléphone publié dans les mentions légales et l'en-tête des CGV (24/12/2026) : 06 66 31 69 23.
 - [ ] **[Johan]** TVA `FR56908351018` : confirmée par Johan le 24/12/2026, mais le service européen VIES la donne « non valide » le même jour. Vérifier auprès du SIE (service des impôts des entreprises) que le numéro est attribué et activé.
