@@ -46,7 +46,10 @@ const jobs: Record<string, () => Promise<JobResult>> = {
     const alerts = await db.from("alerts_log").delete({ count: "exact" }).lt("created_at", cutoff);
     if (billing.error) throw billing.error;
     if (alerts.error) throw alerts.error;
-    return { billingEventsDeleted: billing.count ?? 0, alertsDeleted: alerts.count ?? 0 };
+    // Échanges avec l'agent pédagogique : effacés après 30 jours (migration 011)
+    const agent = await db.rpc("agent_purge_old");
+    if (agent.error) throw agent.error;
+    return { billingEventsDeleted: billing.count ?? 0, alertsDeleted: alerts.count ?? 0, agentMessagesDeleted: Number(agent.data ?? 0) };
   },
 
   /**

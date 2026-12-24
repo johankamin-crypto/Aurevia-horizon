@@ -66,6 +66,11 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
         </div>
       </form>
 
+      <a href="/questionnaire" className="card flex flex-wrap items-center justify-between gap-3 hover:border-bleu-soft">
+        <span className="text-sm text-ink-soft">{t.guide.questionnaire.intro}</span>
+        <span className="btn-secondary">{t.guide.questionnaire.cta}</span>
+      </a>
+
       {!hasPaidAccess(profile) && <UpgradeCta variant="card" />}
 
       <p className="text-xs text-slate-500">{O.footer}</p>

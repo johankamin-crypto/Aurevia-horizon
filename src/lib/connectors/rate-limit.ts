@@ -19,6 +19,8 @@ export const LIMITS = {
   unsubscribe: { limit: 120, windowSeconds: 60 },
   // Recherche texte du catalogue (non mise en cache)
   search: { limit: 60, windowSeconds: 60 },
+  // Agent pédagogique : rafale courte (le quota quotidien fait foi en base, migration 011)
+  agent: { limit: 4, windowSeconds: 60 },
 } as const;
 
 export type LimitName = keyof typeof LIMITS;

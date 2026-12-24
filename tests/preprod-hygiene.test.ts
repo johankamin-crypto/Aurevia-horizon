@@ -69,7 +69,7 @@ test("arborescence : aucun fichier sensible ni secret en dur avant le premier pu
   }
 });
 
-test("migrations : 10 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
+test("migrations : 11 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
   const migrations = readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql")).sort();
   assert.deepEqual(migrations, [
     "20261217000001_brique1_init.sql",
@@ -82,6 +82,7 @@ test("migrations : 10 fichiers, numérotés sans trou, dans l'ordre attendu", ()
     "20261223000008_reference_instruments.sql",
     "20261223000009_reference_eu_brvm_pea.sql",
     "20261223000010_reference_us_equities.sql",
+    "20261224000011_learning_profile_agent.sql",
   ]);
   const seed = readFileSync("supabase/seed.sql", "utf8");
   assert.doesNotMatch(seed, /auth\.users/, "le seed ne crée aucun compte");
@@ -128,4 +129,29 @@ test("migration 009 : marquage PEA réservé aux admins et tracé, ajout au jour
   // Les fiches rédigées ne sont jamais modifiées par le marquage PEA
   assert.match(sql, /update public\.assets set pea_eligible = p_value\s+where isin = v_ref\.isin and origin = 'reference'/);
   assert.doesNotMatch(sql, /drop policy|alter policy|create policy/i);
+});
+
+test("migration 011 : questionnaire sans données financières, agent sans écriture directe, quota en base", () => {
+  const sql = readFileSync("supabase/migrations/20261224000011_learning_profile_agent.sql", "utf8");
+  // Le questionnaire ne stocke ni revenus, ni patrimoine, ni goût du risque
+  const tableDef = /create table public\.learning_profiles \(([\s\S]*?)\n\);/.exec(sql)?.[1] ?? "";
+  assert.ok(tableDef.includes("knowledge") && tableDef.includes("situation"));
+  assert.doesNotMatch(tableDef, /income|revenu|wealth|patrimoine|risk/i);
+  assert.match(sql, /alter table public\.learning_profiles enable row level security/);
+  assert.match(sql, /alter table public\.agent_messages enable row level security/);
+  // Aucun droit d'écriture direct sur les messages pour les membres
+  assert.match(sql, /revoke all on public\.agent_messages from anon, authenticated;\s*grant select, delete on public\.agent_messages to authenticated;/);
+  // Quota quotidien et plafond global vérifiés en base, sous verrou
+  assert.match(sql, /c_daily_limit\s+constant integer := 10/);
+  assert.match(sql, /c_global_limit\s+constant integer := \d+/);
+  assert.match(sql, /pg_advisory_xact_lock/);
+  assert.match(sql, /AUREVIA_AGENT_QUOTA/);
+  // Réponses et annulations réservées au serveur
+  assert.match(sql, /grant execute on function public\.agent_reserve_message\(text\) to authenticated;/);
+  assert.match(sql, /public\.agent_save_reply\(uuid, bigint, text, boolean\),\s*public\.agent_release_message\(uuid, bigint\),\s*public\.agent_purge_old\(\)\s*to service_role;/);
+  // Effacement après 30 jours
+  assert.match(sql, /interval '30 days'/);
+  // Aucune table ni politique existante modifiée
+  assert.doesNotMatch(sql, /alter table public\.(profiles|assets|investment_journal_entries)/);
+  assert.doesNotMatch(sql, /drop policy|alter policy/i);
 });

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth/session";
 import { getI18n } from "@/lib/i18n/server";
+import { GuideFab } from "@/components/guide-fab";
 
 /** Toute la zone membre exige une session valide (vérifiée côté serveur). */
 export default async function MemberLayout({ children }: { children: React.ReactNode }) {
@@ -28,6 +29,7 @@ export default async function MemberLayout({ children }: { children: React.React
         </div>
       )}
       {children}
+      <GuideFab label={t.guide.fab} />
     </>
   );
 }

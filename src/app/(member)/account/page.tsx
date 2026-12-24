@@ -116,9 +116,14 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             })}
           </p>
         </div>
-        <a href="/onboarding" className="btn-secondary">
-          {A.edit}
-        </a>
+        <div className="flex flex-wrap gap-2">
+          <a href="/questionnaire" className="btn-secondary">
+            {t.guide.questionnaire.ctaEdit}
+          </a>
+          <a href="/onboarding" className="btn-secondary">
+            {A.edit}
+          </a>
+        </div>
       </section>
 
       <section className="card space-y-3">

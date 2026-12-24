@@ -9,6 +9,8 @@ import { formatIsoDate } from "@/lib/domain/dates";
 import { LearningDisclaimer } from "@/components/learning-disclaimer";
 import { fmt } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isEmptyProfile, normalizeLearningProfile, suggestedCourseOrder } from "@/lib/learn/path";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -22,7 +24,19 @@ export default async function LearnPage() {
   const courses = localizedCourses(locale);
   const progress = await getMyProgress(profile.id);
   const completed = new Set([...progress.values()].filter((p) => p.completed).map((p) => p.course_code));
-  const next = nextCourse(completed, locale);
+  const supabase = await createSupabaseServerClient();
+  const { data: learningRow } = await supabase.from("learning_profiles").select("knowledge, interests, situation").maybeSingle();
+  const learning = normalizeLearningProfile(learningRow);
+  const hasLearningProfile = Boolean(learningRow) && !isEmptyProfile(learning);
+  // Avec un profil d'apprentissage : prochain cours selon l'ordre suggéré ; sinon, ordre du catalogue
+  const suggestedNext = hasLearningProfile
+    ? suggestedCourseOrder(profile.self_declared_level, learning)
+        .filter((code) => !completed.has(code))
+        .map((code) => courses.find((c) => c.code === code))
+        .find(Boolean)
+    : undefined;
+  const next = suggestedNext ?? nextCourse(completed, locale);
+  const G = t.guide;
 
   // Gamification : uniquement à partir des cours validés (jamais d'un investissement)
   const done = completed.size;
@@ -85,6 +99,15 @@ export default async function LearnPage() {
             </span>
           </Link>
         )}
+      </section>
+
+      <section className="flex flex-wrap gap-3" aria-label={G.questionnaire.pathTitle}>
+        <Link href="/questionnaire" className="btn-secondary">
+          {hasLearningProfile ? G.questionnaire.ctaEdit : G.questionnaire.cta}
+        </Link>
+        <Link href="/guide" className="btn-secondary">
+          {G.questionnaire.askGuide}
+        </Link>
       </section>
 
       <section className="space-y-3" aria-labelledby="badges-title">
