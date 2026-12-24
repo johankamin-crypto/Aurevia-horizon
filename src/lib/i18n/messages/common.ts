@@ -38,7 +38,7 @@ export const common = defineMessages({
         "Aurevia Horizon est un outil d'information, de suivi déclaratif et d'éducation financière. Aucun contenu ne constitue un conseil en investissement personnalisé ni une recommandation d'achat ou de vente. Investir comporte un risque de perte en capital.",
       footer1:
         "Les montants du journal sont des déclarations personnelles, non des positions réelles. Les totaux sont présentés séparément par devise. Repère XOF indicatif et non contractuel : 1 EUR = 655,957 XOF.",
-      footer2: "Données de démonstration signalées « [DÉMO] ». Aucune performance passée ou future n'est garantie.",
+      footer2: "Chaque fiche indique sa source et la date de ses données. Aucune performance passée ou future n'est garantie.",
     },
     legal: {
       nav: "Informations légales",
@@ -192,7 +192,7 @@ export const common = defineMessages({
         "Aurevia Horizon is a tool for information, self-reported tracking and financial education. No content constitutes personalised investment advice or a recommendation to buy or sell. Investing carries a risk of capital loss.",
       footer1:
         "Journal amounts are personal declarations, not actual positions. Totals are shown separately for each currency. Indicative, non-contractual XOF reference: 1 EUR = 655.957 XOF.",
-      footer2: "Demonstration data is marked “[DEMO]”. No past or future performance is guaranteed.",
+      footer2: "Each information sheet states its source and the date of its data. No past or future performance is guaranteed.",
     },
     legal: {
       nav: "Legal information",
@@ -346,7 +346,7 @@ export const common = defineMessages({
         "Aurevia Horizon es una herramienta de información, seguimiento declarativo y educación financiera. Ningún contenido constituye asesoramiento de inversión personalizado ni una recomendación para comprar o vender. Invertir conlleva un riesgo de pérdida de capital.",
       footer1:
         "Los importes del diario son declaraciones personales, no posiciones reales. Los totales se presentan por separado para cada divisa. Referencia XOF indicativa y no contractual: 1 EUR = 655,957 XOF.",
-      footer2: "Los datos de demostración se indican con «[DEMO]». No se garantiza ninguna rentabilidad pasada ni futura.",
+      footer2: "Cada ficha indica su fuente y la fecha de sus datos. No se garantiza ninguna rentabilidad pasada ni futura.",
     },
     legal: {
       nav: "Información legal",

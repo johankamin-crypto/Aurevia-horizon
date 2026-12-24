@@ -53,7 +53,7 @@ export default async function UpgradePage({
     rate_limited: { tone: "warn", text: U.deletedRate },
     error: { tone: "warn", text: U.deletedError },
   };
-  const freeForever = [U.free1, U.free2, U.free3, U.free4, U.free5];
+  const freeForever = [U.free1, U.free2, U.free3, U.free4, U.free6, U.free5];
   const feature = isPaidFeature(sp.feature) ? sp.feature : null;
   const rawNext = sp.next ? safeNextPath(sp.next, "") : "";
   const next = rawNext && !rawNext.startsWith("/upgrade") ? rawNext : null;

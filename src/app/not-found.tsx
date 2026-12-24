@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n/server";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t.common.notFound.title, robots: { index: false, follow: false } };
+}
 
 export default async function NotFound() {
   const { t } = await getI18n();

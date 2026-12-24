@@ -83,6 +83,7 @@ export const account = defineMessages({
       free3: "Le glossaire",
       free4: "Le catalogue publié, ses filtres de base et la synthèse de chaque fiche",
       free5: "Le signalement d'une anomalie",
+      free6: "La rubrique immobilier participatif",
       continueLearning: "Continuer la formation",
       paidTitle: "Abonnement Aurevia Horizon",
       paidNote:
@@ -189,6 +190,7 @@ export const account = defineMessages({
       free3: "The glossary",
       free4: "The published catalogue, its basic filters and the summary of each asset",
       free5: "Reporting an issue",
+      free6: "The property crowdfunding section",
       continueLearning: "Continue learning",
       paidTitle: "Aurevia Horizon subscription",
       paidNote:
@@ -295,6 +297,7 @@ export const account = defineMessages({
       free3: "El glosario",
       free4: "El catálogo publicado, sus filtros básicos y el resumen de cada ficha",
       free5: "El aviso de una incidencia",
+      free6: "La sección de inmobiliario participativo",
       continueLearning: "Continuar la formación",
       paidTitle: "Suscripción Aurevia Horizon",
       paidNote:
