@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { requestMagicLink, signInWithPassword } from "./actions";
 import { initialActionState } from "@/lib/actions";
 import { FormMessage, SubmitButton, ActionForm } from "@/components/ui";
+import { ShowPasswordToggle } from "@/components/show-password-toggle";
 import { useI18n } from "@/components/i18n-provider";
 
 /**
@@ -14,6 +15,7 @@ import { useI18n } from "@/components/i18n-provider";
 export function LoginForm({ next }: { next: string }) {
   const [pwState, pwAction] = useActionState(signInWithPassword, initialActionState);
   const [linkState, linkAction] = useActionState(requestMagicLink, initialActionState);
+  const [showPassword, setShowPassword] = useState(false);
   const { t } = useI18n();
   const L = t.common.login;
 
@@ -31,7 +33,16 @@ export function LoginForm({ next }: { next: string }) {
           <label htmlFor="password" className="label">
             {L.password}
           </label>
-          <input id="password" name="password" type="password" required autoComplete="current-password" className="field" maxLength={200} />
+          <input
+            id="password"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            required
+            autoComplete="current-password"
+            className="field"
+            maxLength={200}
+          />
+          <ShowPasswordToggle id="show-password" checked={showPassword} onChange={setShowPassword} label={L.showPassword} />
         </div>
         <FormMessage state={pwState} />
         <SubmitButton pendingLabel={t.common.ui.loading}>{L.passwordSubmit}</SubmitButton>
