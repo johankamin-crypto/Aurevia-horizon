@@ -72,3 +72,52 @@ export function findPrescriptiveTerms(text: string | null | undefined): string[]
 export function containsPrescriptiveLanguage(text: string | null | undefined): boolean {
   return findPrescriptiveTerms(text).length > 0;
 }
+
+/**
+ * Appréciations et consignes sur la RÉPARTITION du membre (fr, en, es), propres aux réponses
+ * du guide sur son journal. Liste distincte : elle ne s'applique pas aux fiches publiées
+ * (la fonction SQL de publication reste inchangée).
+ */
+const PORTFOLIO_PATTERNS: RegExp[] = [
+  // français
+  /r(é|e)(é|e)quilibr(ez|er (votre|vos|ce|cette|la|le|les|l.)|age de (votre|vos))/,
+  /(sur|sous)[- ]?pond(é|e)r/,
+  /all(é|e)g(ez|er) (votre|vos|ce|cette|la|le|les|l.)/,
+  /renforcer (votre|vos|ce|cette|la|le|les|l.)/,
+  /trop concentr(é|e)/,
+  /(bien|mal|peu|insuffisamment|pas assez|trop peu) diversifi/,
+  /vous devriez (acheter|vendre|investir|augmenter|r(é|e)duire|diminuer|ajouter|arbitrer|r(é|e)(é|e)quilibrer|conserver|garder|renforcer|all(é|e)ger|privil(é|e)gier)/,
+  /je vous (conseille|recommande|sugg(è|e)re) d(e |.)(acheter|vendre|investir|augmenter|r(é|e)duire|diminuer|ajouter|arbitrer|r(é|e)(é|e)quilibrer|conserver|garder|renforcer|all(é|e)ger|privil(é|e)gier)/,
+  /(augmentez|diminuez|r(é|e)duisez) (votre|vos|la|le) (part|exposition|poids|versement|allocation)/,
+  /votre (portefeuille|journal|r(é|e)partition|allocation) (est|semble|para(î|i)t) (bien|mal|trop|peu|assez|(dé|de)s?(é|e)quilibr|(é|e)quilibr|risqu|prudent|agressif|coh(é|e)rent|incoh(é|e)rent)/,
+  // anglais
+  /rebalanc(e|ing) (your|this)/,
+  /(over|under)[- ]?weight/,
+  /(reduce|increase|lower|raise) your (exposure|allocation|weighting|position)/,
+  /too concentrated/,
+  /(well|poorly|not|under|insufficiently) diversified/,
+  /you should (buy|sell|invest|increase|reduce|add|move|switch|rebalance|hold|keep|trim)/,
+  /i (recommend|suggest|advise) (you )?(buy|sell|invest|increase|reduce|add|move|switch|rebalance|hold|keep|trim)/,
+  /your (portfolio|journal|allocation) (is|looks|seems) (well|too|poorly|balanced|unbalanced|imbalanced|risky|safe|aggressive|conservative)/,
+  // espagnol
+  /reequilibr(e|ar|ando) (su|sus|esta|este)/,
+  /(sobre|infra)ponder/,
+  /demasiado concentrad/,
+  /(bien|mal|poco|insuficientemente) diversificad/,
+  /deber(í|i)a(s)? (comprar|vender|invertir|aumentar|reducir|a(ñ|n)adir|mantener|reequilibrar)/,
+  /le (recomiendo|aconsejo|sugiero) (comprar|vender|invertir|aumentar|reducir|a(ñ|n)adir|mantener|reequilibrar)/,
+  /(reduzca|aumente|disminuya) su (exposici(ó|o)n|asignaci(ó|o)n|peso|posici(ó|o)n)/,
+  /su (cartera|diario|asignaci(ó|o)n) (es|est(á|a)|parece) (bien|mal|demasiado|equilibrad|desequilibrad|arriesgad|prudente|agresiv)/,
+];
+
+/** Appréciations ou consignes de répartition trouvées (vide = conforme). */
+export function findPortfolioAdviceTerms(text: string | null | undefined): string[] {
+  if (!text) return [];
+  const lower = text.toLowerCase();
+  const found: string[] = [];
+  for (const re of PORTFOLIO_PATTERNS) {
+    const m = re.exec(lower);
+    if (m) found.push(m[0].trim());
+  }
+  return found;
+}

@@ -69,7 +69,7 @@ test("arborescence : aucun fichier sensible ni secret en dur avant le premier pu
   }
 });
 
-test("migrations : 13 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
+test("migrations : 14 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
   const migrations = readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql")).sort();
   assert.deepEqual(migrations, [
     "20261217000001_brique1_init.sql",
@@ -85,6 +85,7 @@ test("migrations : 13 fichiers, numérotés sans trou, dans l'ordre attendu", ()
     "20261224000011_learning_profile_agent.sql",
     "20261224000012_real_estate_projects.sql",
     "20261224000013_intensive_program.sql",
+    "20261224000014_agent_quota_by_plan.sql",
   ]);
   const seed = readFileSync("supabase/seed.sql", "utf8");
   assert.doesNotMatch(seed, /auth\.users/, "le seed ne crée aucun compte");

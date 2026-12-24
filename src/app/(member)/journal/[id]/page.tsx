@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { requireFeature } from "@/lib/auth/session";
+import { requireJournalRead } from "@/lib/auth/session";
 import { getJournalEntry, getPublishedAssetOptions, listJournalReviews } from "@/lib/journal/queries";
 import { formatMoney } from "@/lib/domain/money";
 import { currentPeriodMonth, formatPeriodMonth } from "@/lib/domain/dates";
@@ -30,7 +30,7 @@ export default async function JournalEntryPage({
 }) {
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
-  const { profile } = await requireFeature("journal", `/journal/${id}`);
+  const { profile, readOnly } = await requireJournalRead(`/journal/${id}`);
   const sp = await searchParams;
   const { t, locale } = await getI18n();
   const D = t.journal.detail;
@@ -39,7 +39,7 @@ export default async function JournalEntryPage({
   if (!entry) notFound(); // inexistante OU appartenant à un autre membre (RLS)
 
   const [assets, { reviews, nextCursor, hasPrevious }] = await Promise.all([
-    getPublishedAssetOptions(),
+    readOnly ? Promise.resolve([] as AssetOptionRow[]) : getPublishedAssetOptions(),
     listJournalReviews(id, sp.cursor),
   ]);
 
@@ -67,6 +67,15 @@ export default async function JournalEntryPage({
         {t.journal.form.back}
       </Link>
 
+      {readOnly && (
+        <p role="note" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          {t.dashboard.readOnly}{" "}
+          <Link href={`/upgrade?feature=journal&next=${encodeURIComponent(`/journal/${entry.id}`)}`} className="font-semibold underline">
+            {t.dashboard.reactivate}
+          </Link>
+        </p>
+      )}
+
       {sp.created && (
         <p role="status" className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
           {D.created}
@@ -91,30 +100,30 @@ export default async function JournalEntryPage({
       </header>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="card" aria-labelledby="edit-title">
-          <h2 id="edit-title" className="mb-4 font-semibold">
-            {D.edit}
-          </h2>
-          <JournalEntryForm
-            action={updateJournalEntry.bind(null, entry.id)}
-            assets={options}
-            entry={entry}
-            timezone={profile.timezone}
-            submitLabel={D.save}
-          />
-        </section>
+        {!readOnly && (
+          <section className="card" aria-labelledby="edit-title">
+            <h2 id="edit-title" className="mb-4 font-semibold">
+              {D.edit}
+            </h2>
+            <JournalEntryForm
+              action={updateJournalEntry.bind(null, entry.id)}
+              assets={options}
+              entry={entry}
+              timezone={profile.timezone}
+              submitLabel={D.save}
+            />
+          </section>
+        )}
 
         <section className="space-y-6">
-          <div className="card" aria-labelledby="review-title">
-            <h2 id="review-title" className="mb-4 font-semibold">
-              {D.review}
-            </h2>
-            <ReviewForm
-              entryId={entry.id}
-              defaultPeriod={currentPeriodMonth(profile.timezone)}
-              defaultCurrency={entry.monthly_currency}
-            />
-          </div>
+          {!readOnly && (
+            <div className="card" aria-labelledby="review-title">
+              <h2 id="review-title" className="mb-4 font-semibold">
+                {D.review}
+              </h2>
+              <ReviewForm entryId={entry.id} defaultPeriod={currentPeriodMonth(profile.timezone)} defaultCurrency={entry.monthly_currency} />
+            </div>
+          )}
 
           <div className="card">
             <h2 className="mb-3 font-semibold">{D.history}</h2>
@@ -126,6 +135,7 @@ export default async function JournalEntryPage({
                   <li key={r.id} className="border-l-2 border-gold pl-3">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-semibold capitalize">{formatPeriodMonth(r.period_month, locale)}</p>
+                      {/* Suppression volontaire : toujours permise, même en lecture seule (voir guard("delete")) */}
                       <form action={deleteJournalReview.bind(null, r.id, entry.id)}>
                         <button type="submit" className="text-xs text-slate-400 hover:text-red-700">
                           {D.delete}

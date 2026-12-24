@@ -190,6 +190,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
           "Contenus saisis par le membre : lignes du journal d'investissement déclaratif et leurs révisions, préférences d'alertes, progression dans les cours.",
           "Apprentissage : réponses au questionnaire de départ (point de départ, niveau ressenti), résultats des quiz, inscription et progression dans le programme intensif.",
           "Guide pédagogique (lorsqu'il est disponible) : les questions posées et les réponses générées. Merci de ne pas y saisir d'informations sensibles (santé, coordonnées bancaires, etc.).",
+          "Résumé du journal par le guide : pour les membres qui ont un journal, le guide reçoit à chaque question un résumé chiffré de leurs déclarations (versements mensuels déclarés par enveloppe et par devise, horizons, noms des fiches suivies, mois de la dernière note). Il ne reçoit jamais les thèses personnelles ni les critères de révision.",
           "Paiement : identifiants client et d'abonnement attribués par le prestataire de paiement, statut des paiements. Les données de carte sont traitées uniquement par ce prestataire.",
           "Données techniques : journaux de connexion et de sécurité (dont l'adresse IP), compteurs anti-abus, historique d'envoi des e-mails.",
           "Le service ne demande aucune donnée relative à vos comptes bancaires ou titres réels.",
@@ -199,6 +200,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
         title: "Finalités et bases légales",
         paragraphs: [
           "Fournir le service, gérer le compte et l'abonnement, envoyer les e-mails de connexion et les alertes choisies : exécution du contrat.",
+          "Répondre aux questions posées au guide pédagogique, y compris le résumé factuel du journal : exécution du contrat (fonction utilisée à la demande du membre).",
           "Facturation et comptabilité : obligation légale.",
           "Sécurité, prévention des abus et traçabilité des actions d'administration : intérêt légitime de l'éditeur.",
           "Aucune donnée n'est vendue, ni utilisée pour de la publicité ciblée ou pour une décision automatisée produisant des effets juridiques.",
@@ -223,7 +225,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
           `Paiement : ${host(HOSTS.stripe)}.`,
           `Envoi des e-mails : ${host(HOSTS.resend)}.`,
           `Limitation de débit (anti-abus) : ${host(HOSTS.upstash)}.`,
-          `Guide pédagogique (uniquement lorsqu'il est disponible) : passerelle d'IA de ${HOSTS.vercel.name}, puis modèle d'IA de ${host(HOSTS.anthropic)}. Seuls le texte des questions et le contexte pédagogique nécessaire leur sont transmis.`,
+          `Guide pédagogique (uniquement lorsqu'il est disponible) : passerelle d'IA de ${HOSTS.vercel.name}, puis modèle d'IA de ${host(HOSTS.anthropic)}. Seuls leur sont transmis le texte des questions, le contexte pédagogique nécessaire et, pour les membres qui ont un journal, le résumé chiffré décrit plus haut (sans thèses personnelles ni critères de révision). L'adresse e-mail et le nom du membre ne leur sont pas transmis.`,
         ],
       },
       {
@@ -408,6 +410,7 @@ const en: Record<LegalDocId, LegalDoc> = {
           "Content entered by the member: self-reported investment journal lines and their reviews, alert preferences, course progress.",
           "Learning: answers to the starting questionnaire (starting point, self-assessed level), quiz results, enrolment and progress in the intensive programme.",
           "Learning guide (when available): the questions asked and the generated answers. Please do not enter sensitive information (health, bank details, etc.).",
+          "Journal summary by the guide: for members who have a journal, the guide receives with each question a figures-only summary of their entries (declared monthly contributions by account and currency, horizons, names of the information sheets followed, month of the latest note). It never receives personal theses or review criteria.",
           "Payment: customer and subscription identifiers assigned by the payment provider, payment status. Card data is processed only by that provider.",
           "Technical data: sign-in and security logs (including IP address), anti-abuse counters, e-mail sending history.",
           "The service does not ask for any data about your actual bank or securities accounts.",
@@ -417,6 +420,7 @@ const en: Record<LegalDocId, LegalDoc> = {
         title: "Purposes and legal bases",
         paragraphs: [
           "Providing the service, managing the account and subscription, sending sign-in e-mails and the alerts you choose: performance of the contract.",
+          "Answering questions put to the learning guide, including the factual journal summary: performance of the contract (a feature used at the member's request).",
           "Invoicing and accounting: legal obligation.",
           "Security, abuse prevention and traceability of administrative actions: the publisher's legitimate interest.",
           "No data is sold, or used for targeted advertising or for automated decisions producing legal effects.",
@@ -441,7 +445,7 @@ const en: Record<LegalDocId, LegalDoc> = {
           `Payment: ${host(HOSTS.stripe)}.`,
           `E-mail delivery: ${host(HOSTS.resend)}.`,
           `Rate limiting (anti-abuse): ${host(HOSTS.upstash)}.`,
-          `Learning guide (only when available): AI gateway of ${HOSTS.vercel.name}, then AI model of ${host(HOSTS.anthropic)}. Only the text of the questions and the necessary learning context are sent to them.`,
+          `Learning guide (only when available): AI gateway of ${HOSTS.vercel.name}, then AI model of ${host(HOSTS.anthropic)}. Only the text of the questions, the necessary learning context and, for members who have a journal, the figures-only summary described above (without personal theses or review criteria) are sent to them. The member's email address and name are not sent to them.`,
         ],
       },
       {
@@ -626,6 +630,7 @@ const es: Record<LegalDocId, LegalDoc> = {
           "Contenidos introducidos por el miembro: líneas del diario de inversión declarativo y sus revisiones, preferencias de alertas, progreso en los cursos.",
           "Aprendizaje: respuestas al cuestionario inicial (punto de partida, nivel percibido), resultados de los cuestionarios, inscripción y progreso en el programa intensivo.",
           "Guía pedagógica (cuando está disponible): las preguntas planteadas y las respuestas generadas. Le rogamos que no introduzca información sensible (salud, datos bancarios, etc.).",
+          "Resumen del diario por la guía: para los miembros que tienen un diario, la guía recibe con cada pregunta un resumen numérico de sus declaraciones (aportaciones mensuales declaradas por cuenta y por divisa, horizontes, nombres de las fichas seguidas, mes de la última nota). Nunca recibe las tesis personales ni los criterios de revisión.",
           "Pago: identificadores de cliente y de suscripción asignados por el proveedor de pagos, estado de los pagos. Los datos de tarjeta los trata únicamente ese proveedor.",
           "Datos técnicos: registros de acceso y de seguridad (incluida la dirección IP), contadores antiabuso, historial de envío de correos.",
           "El servicio no solicita ningún dato sobre sus cuentas bancarias o de valores reales.",
@@ -635,6 +640,7 @@ const es: Record<LegalDocId, LegalDoc> = {
         title: "Finalidades y bases jurídicas",
         paragraphs: [
           "Prestar el servicio, gestionar la cuenta y la suscripción, enviar los correos de acceso y las alertas elegidas: ejecución del contrato.",
+          "Responder a las preguntas planteadas a la guía pedagógica, incluido el resumen factual del diario: ejecución del contrato (función utilizada a petición del miembro).",
           "Facturación y contabilidad: obligación legal.",
           "Seguridad, prevención de abusos y trazabilidad de las acciones de administración: interés legítimo del editor.",
           "Ningún dato se vende ni se utiliza para publicidad dirigida o para decisiones automatizadas con efectos jurídicos.",
@@ -659,7 +665,7 @@ const es: Record<LegalDocId, LegalDoc> = {
           `Pago: ${host(HOSTS.stripe)}.`,
           `Envío de correos: ${host(HOSTS.resend)}.`,
           `Limitación de frecuencia (antiabuso): ${host(HOSTS.upstash)}.`,
-          `Guía pedagógica (solo cuando está disponible): pasarela de IA de ${HOSTS.vercel.name} y, después, modelo de IA de ${host(HOSTS.anthropic)}. Solo se les transmiten el texto de las preguntas y el contexto pedagógico necesario.`,
+          `Guía pedagógica (solo cuando está disponible): pasarela de IA de ${HOSTS.vercel.name} y, después, modelo de IA de ${host(HOSTS.anthropic)}. Solo se les transmiten el texto de las preguntas, el contexto pedagógico necesario y, para los miembros que tienen un diario, el resumen numérico descrito más arriba (sin tesis personales ni criterios de revisión). No se les transmiten la dirección de correo ni el nombre del miembro.`,
         ],
       },
       {

@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getI18n } from "@/lib/i18n/server";
 import { fmt } from "@/lib/i18n/config";
-import { AGENT_DAILY_LIMIT, AGENT_RETENTION_DAYS } from "@/lib/agent/config";
+import { agentDailyLimit, AGENT_RETENTION_DAYS } from "@/lib/agent/config";
 import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { GuideChat, type GuideMessage } from "./guide-chat";
 
@@ -69,7 +69,8 @@ export default async function GuidePage() {
   ]);
 
   const messages = ((messagesRes.data ?? []) as GuideMessage[]).reverse();
-  const remaining = Math.max(0, AGENT_DAILY_LIMIT - (todayRes.count ?? 0));
+  const dailyLimit = agentDailyLimit(profile);
+  const remaining = Math.max(0, dailyLimit - (todayRes.count ?? 0));
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
@@ -99,8 +100,8 @@ export default async function GuidePage() {
           sending: C.sending,
           you: C.you,
           guide: C.guide,
-          remaining: fmt(C.remaining, { n: remaining, limit: AGENT_DAILY_LIMIT }),
-          quota: fmt(C.quota, { limit: AGENT_DAILY_LIMIT }),
+          remaining: fmt(C.remaining, { n: remaining, limit: dailyLimit }),
+          quota: fmt(C.quota, { limit: dailyLimit }),
           flaggedNote: C.flaggedNote,
           clear: C.clear,
           clearConfirm: C.clearConfirm,

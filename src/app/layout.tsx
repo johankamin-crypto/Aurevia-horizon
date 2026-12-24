@@ -54,11 +54,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </a>
           <header className="sticky top-0 z-30 border-b-2 border-line bg-white/95 backdrop-blur">
             <div className="mx-auto flex max-w-6xl items-center gap-x-3 px-3 py-3 sm:gap-x-6 sm:px-6">
-              <Link href={profile ? "/learn" : "/"} className="shrink-0 rounded-md" aria-label="Aurevia Horizon">
+              <Link href={profile ? "/dashboard" : "/"} className="shrink-0 rounded-md" aria-label="Aurevia Horizon">
                 <BrandLogo tone="dark" />
               </Link>
               {profile && (
                 <nav className="hidden items-center gap-1 md:flex" aria-label={t.common.nav.main}>
+                  <NavLink href="/dashboard">{t.dashboard.nav}</NavLink>
                   <NavLink href="/learn">{t.common.nav.learn}</NavLink>
                   <NavLink href="/formation">{t.intensive.nav}</NavLink>
                   <NavLink href="/journal">{t.common.nav.journal}</NavLink>
@@ -114,10 +115,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <TabBar
               label={t.common.nav.main}
               items={[
+                { href: "/dashboard", label: t.dashboard.nav, icon: "dashboard" },
                 { href: "/learn", label: t.common.nav.learn, icon: "learn" },
                 { href: "/assets", label: t.common.nav.catalog, icon: "catalog" },
                 { href: "/journal", label: t.common.nav.journal, icon: "journal" },
-                { href: "/overlap", label: t.common.nav.overlap, icon: "overlap" },
                 { href: "/account", label: t.common.nav.account, icon: "account" },
               ]}
             />

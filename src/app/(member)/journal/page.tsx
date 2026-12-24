@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireFeature } from "@/lib/auth/session";
+import { requireJournalRead } from "@/lib/auth/session";
 import { getJournalTotals, listJournalEntries } from "@/lib/journal/queries";
 import { formatMoney, indicativeXofFromEur } from "@/lib/domain/money";
 import { ACCOUNT_WRAPPERS, CURRENCIES, HORIZONS } from "@/lib/domain/enums";
@@ -34,12 +34,8 @@ function FilterSelect({ name, label, value, options }: { name: string; label: st
   );
 }
 
-export default async function JournalPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const { profile } = await requireFeature("journal", "/journal");
+export default async function JournalPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { profile, readOnly } = await requireJournalRead("/journal");
   const sp = await searchParams;
   const { t, locale } = await getI18n();
   const J = t.journal.list;
@@ -60,10 +56,21 @@ export default async function JournalPage({
           <h1 className="text-2xl font-semibold">{J.title}</h1>
           <p className="text-sm text-ink-soft">{fmt(J.intro, { tz: profile.timezone })}</p>
         </div>
-        <Link href="/journal/new" className="btn">
-          {J.newLine}
-        </Link>
+        {!readOnly && (
+          <Link href="/journal/new" className="btn">
+            {J.newLine}
+          </Link>
+        )}
       </div>
+
+      {readOnly && (
+        <p role="note" className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          {t.dashboard.readOnly}{" "}
+          <Link href="/upgrade?feature=journal&next=%2Fjournal" className="font-semibold underline">
+            {t.dashboard.reactivate}
+          </Link>
+        </p>
+      )}
 
       {sp.welcome === "direct" && (
         <p role="status" className="rounded-md bg-sky-50 px-3 py-2 text-sm text-sky-900">
@@ -89,15 +96,15 @@ export default async function JournalPage({
         <h2 id="totals-title" className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
           {filtered ? J.totalsTitleFiltered : J.totalsTitle}
         </h2>
-        {filters.status === "archived" && (
-          <p className="mb-3 text-xs text-slate-500">{J.totalsArchivedNote}</p>
-        )}
+        {filters.status === "archived" && <p className="mb-3 text-xs text-slate-500">{J.totalsArchivedNote}</p>}
         {totals.length === 0 ? (
           <div className="card flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-slate-500">{filtered ? J.noActiveFiltered : J.noActive}</p>
-            <Link href="/journal/new" className="btn-aurore">
-              {J.newLine}
-            </Link>
+            {!readOnly && (
+              <Link href="/journal/new" className="btn-aurore">
+                {J.newLine}
+              </Link>
+            )}
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-3">
@@ -140,9 +147,24 @@ export default async function JournalPage({
               ["archived", J.statusArchived],
             ]}
           />
-          <FilterSelect name="wrapper" label={J.wrapper} value={filters.wrapper} options={[["all", J.all], ...ACCOUNT_WRAPPERS.map((w): [string, string] => [w, t.labels.wrapper[w]])]} />
-          <FilterSelect name="horizon" label={J.horizon} value={filters.horizon} options={[["all", J.allM], ...HORIZONS.map((h): [string, string] => [h, t.labels.horizon[h]])]} />
-          <FilterSelect name="currency" label={J.currency} value={filters.currency} options={[["all", J.all], ...CURRENCIES.map((c): [string, string] => [c, c])]} />
+          <FilterSelect
+            name="wrapper"
+            label={J.wrapper}
+            value={filters.wrapper}
+            options={[["all", J.all], ...ACCOUNT_WRAPPERS.map((w): [string, string] => [w, t.labels.wrapper[w]])]}
+          />
+          <FilterSelect
+            name="horizon"
+            label={J.horizon}
+            value={filters.horizon}
+            options={[["all", J.allM], ...HORIZONS.map((h): [string, string] => [h, t.labels.horizon[h]])]}
+          />
+          <FilterSelect
+            name="currency"
+            label={J.currency}
+            value={filters.currency}
+            options={[["all", J.all], ...CURRENCIES.map((c): [string, string] => [c, c])]}
+          />
           <div className="flex items-end gap-2">
             <button type="submit" className="btn w-full">
               {J.filter}
@@ -168,7 +190,9 @@ export default async function JournalPage({
                     </p>
                     <p className="text-xs text-slate-500">
                       {t.labels.wrapper[e.account_wrapper]} · {t.labels.horizon[e.horizon]} · {fmt(J.dayOfMonth, { day: e.investment_day_of_month })}
-                      {e.is_active && <> · {fmt(J.next, { date: formatIsoDate(nextInvestmentDate(e.investment_day_of_month, profile.timezone), locale) })}</>}
+                      {e.is_active && (
+                        <> · {fmt(J.next, { date: formatIsoDate(nextInvestmentDate(e.investment_day_of_month, profile.timezone), locale) })}</>
+                      )}
                     </p>
                   </div>
                   <p className="font-semibold tabular-nums">{formatMoney(e.monthly_amount, e.monthly_currency, locale)}</p>
@@ -177,12 +201,7 @@ export default async function JournalPage({
             ))}
           </ul>
         )}
-        <CursorPagination
-          basePath="/journal"
-          nextCursor={nextCursor}
-          hasPrevious={hasPrevious}
-          extraParams={journalExtraParams(filters)}
-        />
+        <CursorPagination basePath="/journal" nextCursor={nextCursor} hasPrevious={hasPrevious} extraParams={journalExtraParams(filters)} />
       </section>
     </div>
   );

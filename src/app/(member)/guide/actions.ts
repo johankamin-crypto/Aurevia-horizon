@@ -3,9 +3,11 @@
 import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { revalidatePath } from "next/cache";
 import { generateText } from "ai";
-import { requireUser } from "@/lib/auth/session";
+import { hasOwnJournalEntries, requireUser } from "@/lib/auth/session";
+import { canUseFeature } from "@/lib/auth/entitlements";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { releaseAgentQuestion, saveAgentReply } from "@/lib/agent/store";
+import { buildPortfolioFacts, type FactsEntry } from "@/lib/agent/facts";
 import { rateLimit } from "@/lib/connectors/rate-limit";
 import { captureError, captureWarning } from "@/lib/connectors/monitoring";
 import { localizedCourses, localizedGlossary } from "@/lib/learn/catalog";
@@ -15,7 +17,7 @@ import { COURSE_CODES, type CourseCode } from "@/lib/domain/enums";
 import { buildAgentInstructions } from "@/lib/agent/prompt";
 import { reviewAgentReply } from "@/lib/agent/guard";
 import {
-  AGENT_DAILY_LIMIT,
+  agentDailyLimit,
   AGENT_HISTORY_MESSAGES,
   AGENT_MAX_OUTPUT_TOKENS,
   AGENT_MAX_QUESTION_CHARS,
@@ -30,13 +32,17 @@ import type { ActionState } from "@/lib/actions";
 /*
  * Agent pédagogique — tout se passe côté serveur :
  *  - le membre est celui de la session vérifiée ;
- *  - la question est d'abord RÉSERVÉE en base (quota quotidien + plafond global,
- *    agent_reserve_message) : sans réservation, aucun appel à l'IA ;
+ *  - la question est d'abord RÉSERVÉE en base (quota quotidien selon la formule + plafond
+ *    global, agent_reserve_message_v2) : sans réservation, aucun appel à l'IA ;
+ *  - toutes les LECTURES (profil, historique, journal, révisions, fiches) passent par le
+ *    client de session, donc par la RLS : jamais par la clé de service ;
+ *  - le journal n'est résumé que par des chiffres et des noms de fiches : la thèse
+ *    personnelle et le critère de révision ne sont jamais lus ni transmis à l'IA ;
  *  - l'appel passe par Vercel AI Gateway (authentification OIDC du déploiement :
  *    aucune clé dans le code ni côté client) ;
  *  - la réponse est contrôlée (langage prescriptif) puis enregistrée par le rôle
- *    serveur (agent_save_reply) ; en cas d'échec de l'IA, la question est retirée
- *    et n'est pas décomptée (agent_release_message).
+ *    serveur (agent_save_reply, via src/lib/agent/store.ts) ; en cas d'échec de l'IA,
+ *    la question est retirée et n'est pas décomptée (agent_release_message).
  */
 
 type Role = "user" | "assistant";
@@ -58,21 +64,21 @@ export async function askGuide(_prev: ActionState, formData: FormData): Promise<
 
   // 1. Réservation en base (fait foi pour le quota)
   const supabase = await createSupabaseServerClient();
-  const { data: reserved, error: reserveError } = await supabase.rpc("agent_reserve_message", { p_content: question });
+  const { data: reserved, error: reserveError } = await supabase.rpc("agent_reserve_message_v2", { p_content: question });
   if (reserveError) {
-    if (reserveError.message?.includes("AUREVIA_AGENT_QUOTA")) return { ok: false, message: fmt(C.quota, { limit: AGENT_DAILY_LIMIT }) };
+    if (reserveError.message?.includes("AUREVIA_AGENT_QUOTA")) return { ok: false, message: fmt(C.quota, { limit: agentDailyLimit(profile) }) };
     if (reserveError.message?.includes("AUREVIA_AGENT_BUSY")) return { ok: false, message: C.busy };
     if (reserveError.message?.includes("AUREVIA_AGENT_INVALID")) return { ok: false, message: C.tooLong };
     captureError(reserveError, { action: "askGuide.reserve" });
     return { ok: false, message: C.failed };
   }
   const questionId = Number((reserved as { id?: number } | null)?.id);
-  const admin = createSupabaseAdminClient();
+  const journalReadable = canUseFeature(profile, "journal") || (await hasOwnJournalEntries());
 
   try {
     // 2. Contexte : profil d'apprentissage, cours validés, derniers échanges
     const since = new Date(Date.now() - AGENT_RETENTION_DAYS * 86_400_000).toISOString();
-    const [learningRes, historyRes, progress] = await Promise.all([
+    const [learningRes, historyRes, progress, entriesRes, lastReviewRes] = await Promise.all([
       supabase.from("learning_profiles").select("knowledge, interests, situation").maybeSingle(),
       supabase
         .from("agent_messages")
@@ -82,7 +88,24 @@ export async function askGuide(_prev: ActionState, formData: FormData): Promise<
         .order("id", { ascending: false })
         .limit(AGENT_HISTORY_MESSAGES),
       getMyProgress(userId),
+      // Journal : chiffres déclarés et noms de fiches uniquement (jamais personal_thesis ni personal_review_trigger)
+      journalReadable
+        ? supabase
+            .from("investment_journal_entries")
+            .select("account_wrapper, monthly_amount, monthly_currency, is_active, horizon, assets(name, ticker)")
+            .limit(200)
+        : Promise.resolve({ data: null, error: null }),
+      journalReadable
+        ? supabase.from("journal_reviews").select("period_month").order("period_month", { ascending: false }).limit(1).maybeSingle()
+        : Promise.resolve({ data: null, error: null }),
     ]);
+    if (entriesRes.error) throw entriesRes.error;
+    const portfolioFacts = journalReadable
+      ? buildPortfolioFacts({
+          entries: (entriesRes.data ?? []) as unknown as FactsEntry[],
+          lastReviewMonth: (lastReviewRes.data as { period_month?: string } | null)?.period_month ?? null,
+        })
+      : undefined;
 
     const completed = COURSE_CODES.filter((c) => progress.get(c)?.completed) as CourseCode[];
     const instructions = buildAgentInstructions({
@@ -101,6 +124,7 @@ export async function askGuide(_prev: ActionState, formData: FormData): Promise<
       })),
       glossary: localizedGlossary(locale).map((g) => ({ term: g.term, definition: g.definition })),
       today: new Date().toISOString().slice(0, 10),
+      portfolioFacts,
     });
 
     const history = ((historyRes.data ?? []) as Array<{ role: Role; content: string }>).reverse();
@@ -120,17 +144,11 @@ export async function askGuide(_prev: ActionState, formData: FormData): Promise<
     // 3. Contrôle de conformité, puis enregistrement par le rôle serveur
     const reviewed = reviewAgentReply(result.text, C.flaggedReply);
     if (reviewed.flagged) captureWarning("agent reply replaced", { terms: reviewed.terms.join(",") });
-    const { error: saveError } = await admin.rpc("agent_save_reply", {
-      p_user_id: userId,
-      p_question_id: questionId,
-      p_content: reviewed.text,
-      p_flagged: reviewed.flagged,
-    });
-    if (saveError) throw saveError;
+    await saveAgentReply(userId, questionId, reviewed.text, reviewed.flagged);
   } catch (error) {
     captureError(error, { action: "askGuide.generate" });
     // La question n'est pas décomptée si l'IA n'a pas répondu
-    const { error: releaseError } = await admin.rpc("agent_release_message", { p_user_id: userId, p_question_id: questionId });
+    const { error: releaseError } = await releaseAgentQuestion(userId, questionId);
     if (releaseError) captureError(releaseError, { action: "askGuide.release" });
     revalidatePath("/guide");
     return { ok: false, message: C.failed };

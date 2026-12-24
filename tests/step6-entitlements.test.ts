@@ -112,9 +112,16 @@ function walk(dir: string): string[] {
 test("routes payantes protégées côté serveur par requireFeature ; formation et /upgrade jamais", () => {
   const app = "src/app";
   const read = (p: string) => readFileSync(join(app, p), "utf8");
-  for (const p of ["(member)/journal/page.tsx", "(member)/journal/new/page.tsx", "(member)/journal/[id]/page.tsx", "(member)/overlap/page.tsx"]) {
+  for (const p of ["(member)/journal/new/page.tsx", "(member)/overlap/page.tsx"]) {
     assert.match(read(p), /requireFeature\("(journal|overlap)"/, p);
   }
+  // Journal (liste et ligne) : abonné = complet ; ancien abonné avec des lignes = lecture seule ; sinon offre (v2)
+  for (const p of ["(member)/journal/page.tsx", "(member)/journal/[id]/page.tsx"]) {
+    assert.match(read(p), /requireJournalRead\(/, p);
+  }
+  const session = readFileSync("src/lib/auth/session.ts", "utf8");
+  assert.match(session, /if \(canUseFeature\(ctx\.profile, "journal"\)\) return \{ \.\.\.ctx, readOnly: false \}/);
+  assert.match(session, /redirect\(upgradePath\("journal", nextPath\)\)/);
   // Fiche : dossier complet conditionné côté serveur
   assert.match(read("(member)/assets/[id]/page.tsx"), /canUseFeature\(profile, "asset_dossier"\)/);
   assert.match(read("(member)/assets/page.tsx"), /stripAdvancedFilters/);

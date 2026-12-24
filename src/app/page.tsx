@@ -43,11 +43,12 @@ export default async function HomePage() {
             <h1 className="text-[2.6rem] leading-[1.05] tracking-tight sm:text-6xl">{h.title}</h1>
             <p className="mt-6 max-w-xl text-base text-white/75 sm:text-lg">{h.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={learnHref} className="btn-aurore">
-                {h.ctaLearn}
+              {/* Membre : « Mon tableau de bord » en premier ; visiteur : création de compte puis glossaire */}
+              <Link href={userId ? "/dashboard" : learnHref} className="btn-aurore">
+                {userId ? t.dashboard.cta : h.ctaLearn}
               </Link>
-              <Link href={userId ? "/journal" : "/glossaire"} className="btn-ghost">
-                {userId ? h.ctaJournal : h.ctaGlossary}
+              <Link href={userId ? "/learn" : "/glossaire"} className="btn-ghost">
+                {userId ? h.ctaLearn : h.ctaGlossary}
               </Link>
             </div>
           </div>

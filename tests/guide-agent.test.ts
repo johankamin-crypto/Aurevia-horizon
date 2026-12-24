@@ -13,7 +13,7 @@ import { findPrescriptiveTerms } from "../src/lib/domain/compliance.ts";
 import { localizedCourses, localizedGlossary } from "../src/lib/learn/localize.ts";
 import { COURSES } from "../src/lib/learn/courses.data.ts";
 import { getMessages } from "../src/lib/i18n/messages/index.ts";
-import { AGENT_DAILY_LIMIT, AGENT_MODEL } from "../src/lib/agent/config.ts";
+import { AGENT_DAILY_LIMITS, AGENT_MODEL } from "../src/lib/agent/config.ts";
 
 const profile = (p: Partial<LearningProfile>): LearningProfile => ({ ...EMPTY_LEARNING_PROFILE, ...p });
 
@@ -98,11 +98,16 @@ test("agent : le profil transmis ne contient que des données pédagogiques déc
   assert.match(s, /Cours déjà validés : 0\.1/);
 });
 
-test("agent : modèle via la passerelle et quota affiché = quota en base (10)", () => {
+test("agent : modèle via la passerelle et quota affiché = quota en base (v2 : 3 gratuit, 15 abonné)", () => {
   assert.match(AGENT_MODEL, /^anthropic\//);
-  assert.equal(AGENT_DAILY_LIMIT, 10);
-  const sql = readFileSync("supabase/migrations/20261224000011_learning_profile_agent.sql", "utf8");
-  assert.match(sql, new RegExp(`c_daily_limit\\s+constant integer := ${AGENT_DAILY_LIMIT}`));
+  assert.deepEqual(AGENT_DAILY_LIMITS, { free: 3, paid: 15 });
+  const sql = readFileSync("supabase/migrations/20261224000014_agent_quota_by_plan.sql", "utf8");
+  assert.match(sql, new RegExp(`c_free_limit\\s+constant integer := ${AGENT_DAILY_LIMITS.free};`));
+  assert.match(sql, new RegExp(`c_paid_limit\\s+constant integer := ${AGENT_DAILY_LIMITS.paid};`));
+  assert.match(sql, /public\.profile_has_paid_access\(v_uid\)/);
+  // La version 1 reste en place, inchangée (10 par jour) : plus appelée par l'application
+  const v1 = readFileSync("supabase/migrations/20261224000011_learning_profile_agent.sql", "utf8");
+  assert.match(v1, /c_daily_limit\s+constant integer := 10/);
 });
 
 // ------------------------------------------------------------------ filet de conformité
@@ -155,7 +160,8 @@ test("interrupteur IA : guide, bouton flottant, menu, robot et cron en pause tan
   const page = readFileSync("src/app/(member)/guide/page.tsx", "utf8");
   assert.ok(page.indexOf("if (!aiFeaturesEnabled())") < page.indexOf("createSupabaseServerClient()"), "page du guide");
   const action = readFileSync("src/app/(member)/guide/actions.ts", "utf8");
-  assert.ok(action.indexOf("if (!aiFeaturesEnabled())") < action.indexOf('supabase.rpc("agent_reserve_message"'), "action du guide : pause avant toute réservation de quota");
+  const reserveAt = action.indexOf('supabase.rpc("agent_reserve_message_v2"');
+  assert.ok(reserveAt > 0 && action.indexOf("if (!aiFeaturesEnabled())") < reserveAt, "action du guide : pause avant toute réservation de quota");
   assert.match(readFileSync("src/app/(member)/layout.tsx", "utf8"), /aiFeaturesEnabled\(\) && \(/);
   assert.match(readFileSync("src/app/layout.tsx", "utf8"), /aiFeaturesEnabled\(\) && <NavLink href="\/guide">/);
   assert.match(readFileSync("src/app/api/cron/[job]/route.ts", "utf8"), /if \(!aiFeaturesEnabled\(\)\) return \{ skipped: "ai_features_disabled" \}/);

@@ -86,3 +86,13 @@ test("CGV : téléphone de l'éditeur dans l'en-tête, même source que les ment
     assert.ok(PUBLISHER.phone ? intro.includes(PUBLISHER.phone) : /COMPL|PENDIENTE/.test(intro), `${locale} : téléphone dans l'en-tête des CGV`);
   }
 });
+
+test("confidentialité : le résumé du journal transmis au guide est décrit en fr / en / es (sans thèses personnelles)", () => {
+  const src = readFileSync("src/lib/legal/documents.ts", "utf8");
+  assert.match(src, /Résumé du journal par le guide/);
+  assert.match(src, /Journal summary by the guide/);
+  assert.match(src, /Resumen del diario por la guía/);
+  assert.match(src, /sans thèses personnelles ni critères de révision/);
+  assert.match(src, /without personal theses or review criteria/);
+  assert.match(src, /sin tesis personales ni criterios de revisión/);
+});

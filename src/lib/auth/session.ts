@@ -77,6 +77,26 @@ export async function requireFeature(feature: PaidFeature, nextPath: string): Pr
   return ctx;
 }
 
+/**
+ * Lecture du journal : abonné → accès complet ; ancien abonné (ou membre gratuit) qui a
+ * encore des lignes → LECTURE SEULE ; sinon → écran d'offre.
+ * Le décompte passe par la RLS (le membre ne compte que ses propres lignes) ; l'écriture
+ * reste fermée en base (politiques journal_paid_insert / journal_paid_update).
+ */
+export const hasOwnJournalEntries = cache(async (): Promise<boolean> => {
+  const supabase = await createSupabaseServerClient();
+  const { count, error } = await supabase.from("investment_journal_entries").select("id", { count: "exact", head: true });
+  if (error) return false;
+  return (count ?? 0) > 0;
+});
+
+export async function requireJournalRead(nextPath: string): Promise<SessionContext & { readOnly: boolean }> {
+  const ctx = await requireUser(nextPath);
+  if (canUseFeature(ctx.profile, "journal")) return { ...ctx, readOnly: false };
+  if (await hasOwnJournalEntries()) return { ...ctx, readOnly: true };
+  redirect(upgradePath("journal", nextPath));
+}
+
 /** Variante par plan minimal (fonctions futures réservées à Pro, par exemple). */
 export async function requireTier(min: PaidTier, nextPath = "/account"): Promise<SessionContext> {
   const ctx = await requireUser(nextPath);

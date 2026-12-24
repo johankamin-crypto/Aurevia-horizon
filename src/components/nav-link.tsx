@@ -24,9 +24,15 @@ export function NavLink({ href, children, exact = false }: { href: string; child
   );
 }
 
-type TabIcon = "learn" | "catalog" | "journal" | "overlap" | "account";
+type TabIcon = "dashboard" | "learn" | "catalog" | "journal" | "overlap" | "account";
 
 const ICONS: Record<TabIcon, React.ReactNode> = {
+  dashboard: (
+    <>
+      <path d="M3 11l9-7 9 7" />
+      <path d="M5 10v10h14V10" />
+    </>
+  ),
   learn: (
     <>
       <path d="M3 7l9-4 9 4-9 4z" />

@@ -15,8 +15,9 @@ import { reference } from "./reference.ts";
 import { guide } from "./guide.ts";
 import { realestate } from "./realestate.ts";
 import { intensive } from "./intensive.ts";
+import { dashboard } from "./dashboard.ts";
 
-const NAMESPACES = { common, labels, learn, account, journal, assets, reference, guide, realestate, intensive } as const;
+const NAMESPACES = { common, labels, learn, account, journal, assets, reference, guide, realestate, intensive, dashboard } as const;
 
 type Namespaces = typeof NAMESPACES;
 export type Messages = { [K in keyof Namespaces]: Namespaces[K]["fr"] };
