@@ -49,6 +49,41 @@ export async function requestMagicLink(_prev: ActionState, formData: FormData): 
   return { ok: true, message: "Si cette adresse est valide, un lien de connexion vient de vous être envoyé." };
 }
 
+/**
+ * Mot de passe oublié : envoie un lien à usage unique qui ouvre directement le choix
+ * d'un nouveau mot de passe. Ne crée jamais de compte. Réponse identique que le compte
+ * existe ou non (anti-énumération) ; mêmes limites de débit que la connexion.
+ */
+export async function requestPasswordReset(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const parsed = schema.safeParse({ email: formData.get("email"), next: formData.get("next") ?? undefined });
+  if (!parsed.success) return { ok: false, message: "Adresse e-mail invalide." };
+
+  const email = parsed.data.email.trim().toLowerCase();
+  const emailKey = createHash("sha256").update(email).digest("hex").slice(0, 32);
+  const ip = await clientIp();
+
+  const [byIp, byEmail] = await Promise.all([rateLimit("login", `ip:${ip}`), rateLimit("login", `email:${emailKey}`)]);
+  if (!byIp.allowed || !byEmail.allowed) {
+    return { ok: false, message: "Trop de tentatives. Réessayez dans quelques minutes." };
+  }
+
+  const next = `/account/password?next=${encodeURIComponent(safeNextPath(parsed.data.next))}`;
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: {
+      emailRedirectTo: `${publicEnv.appUrl}/auth/callback?next=${encodeURIComponent(next)}`,
+      shouldCreateUser: false,
+    },
+  });
+  // Adresse inconnue : Supabase refuse (4xx) — volontairement silencieux pour ne rien révéler.
+  if (error && error.status && error.status >= 500) {
+    captureWarning("requestPasswordReset a échoué", { status: error.status, code: error.code });
+  }
+
+  return { ok: true, message: "Si un compte existe pour cette adresse, un lien pour choisir un nouveau mot de passe vient de vous être envoyé." };
+}
+
 const passwordSchema = z.object({
   email: z.email("Adresse e-mail invalide").max(254),
   password: z.string().min(1).max(200),

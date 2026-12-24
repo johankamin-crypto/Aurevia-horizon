@@ -18,6 +18,10 @@ export const PHRASES: Record<string, Pair> = {
     en: "If this address is valid, a sign-in link has just been sent to you.",
     es: "Si esta dirección es válida, acabamos de enviarle un enlace de acceso.",
   },
+  "Si un compte existe pour cette adresse, un lien pour choisir un nouveau mot de passe vient de vous être envoyé.": {
+    en: "If an account exists for this address, a link to choose a new password has just been sent to you.",
+    es: "Si existe una cuenta con esta dirección, acabamos de enviarle un enlace para elegir una nueva contraseña.",
+  },
   "E-mail ou mot de passe incorrect.": { en: "Incorrect email or password.", es: "Correo electrónico o contraseña incorrectos." },
   "Le mot de passe doit contenir au moins 10 caractères.": {
     en: "The password must contain at least 10 characters.",
