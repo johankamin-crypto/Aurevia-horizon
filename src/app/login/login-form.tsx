@@ -23,8 +23,8 @@ export function LoginForm({ next, startWithSignup = false }: { next: string; sta
   const { t } = useI18n();
   const L = t.common.login;
 
-  return (
-    <div className="space-y-6">
+  const signIn = (
+    <>
       <ActionForm action={pwAction} className="space-y-4">
         <input type="hidden" name="next" value={next} />
         <div>
@@ -106,28 +106,60 @@ export function LoginForm({ next, startWithSignup = false }: { next: string; sta
           </ActionForm>
         </section>
       )}
+    </>
+  );
 
-      <details className="group rounded-2xl bg-paper p-4" open={startWithSignup}>
-        <summary className="cursor-pointer list-none text-sm font-bold text-gold marker:hidden">
-          <span className="underline-offset-4 group-open:underline">{L.firstTime}</span>
-        </summary>
-        <div className="mt-3 space-y-3">
-          <p className="text-sm text-ink-soft">{L.firstTimeHelp}</p>
-          <ActionForm action={linkAction} className="space-y-3">
-            <input type="hidden" name="next" value={next} />
-            <div>
-              <label htmlFor="link-email" className="label">
-                {L.email}
-              </label>
-              <input id="link-email" name="email" type="email" required autoComplete="email" className="field" maxLength={254} />
+  // Création de compte : lien à usage unique (bouton principal quand elle passe en premier)
+  const signUp = (buttonClass: "btn" | "btn-secondary") => (
+    <ActionForm action={linkAction} className="space-y-3">
+      <input type="hidden" name="next" value={next} />
+      <div>
+        <label htmlFor="link-email" className="label">
+          {L.email}
+        </label>
+        <input id="link-email" name="email" type="email" required autoComplete="email" className="field" maxLength={254} />
+      </div>
+      <FormMessage state={linkState} />
+      <button type="submit" className={buttonClass}>
+        {L.submit}
+      </button>
+    </ActionForm>
+  );
+
+  return (
+    <div className="space-y-6">
+      {startWithSignup ? (
+        <>
+          <section aria-labelledby="signup-help" className="rounded-2xl bg-paper p-4">
+            <div className="space-y-3">
+              <p id="signup-help" className="text-sm text-ink-soft">
+                {L.firstTimeHelp}
+              </p>
+              {signUp("btn")}
             </div>
-            <FormMessage state={linkState} />
-            <button type="submit" className="btn-secondary">
-              {L.submit}
-            </button>
-          </ActionForm>
-        </div>
-      </details>
+          </section>
+          <details className="group rounded-2xl border border-line p-4">
+            <summary className="cursor-pointer list-none text-sm font-bold text-gold marker:hidden">
+              <span className="underline-offset-4 group-open:underline">{L.haveAccount}</span>
+            </summary>
+            <div className="mt-4 space-y-6">{signIn}</div>
+          </details>
+        </>
+      ) : (
+        <>
+          {signIn}
+
+          <details className="group rounded-2xl bg-paper p-4">
+            <summary className="cursor-pointer list-none text-sm font-bold text-gold marker:hidden">
+              <span className="underline-offset-4 group-open:underline">{L.firstTime}</span>
+            </summary>
+            <div className="mt-3 space-y-3">
+              <p className="text-sm text-ink-soft">{L.firstTimeHelp}</p>
+              {signUp("btn-secondary")}
+            </div>
+          </details>
+        </>
+      )}
     </div>
   );
 }

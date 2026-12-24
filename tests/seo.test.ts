@@ -45,3 +45,21 @@ test("référencement : chaque page publique répète l'image d'aperçu (sinon e
     assert.doesNotMatch(src, /openGraph: \{/, `${f} : openGraph défini sans image`);
   }
 });
+
+test("parcours visiteur : « Commencer » et « Voir l'offre » ouvrent la création de compte en premier", () => {
+  const home = readFileSync("src/app/page.tsx", "utf8");
+  assert.match(home, /"\/login\?next=%2Flearn&signup=1"/);
+  assert.match(home, /"\/login\?next=%2Fupgrade&signup=1"/);
+  assert.match(home, /href=\{upgradeHref\}/);
+  const page = readFileSync("src/app/login/page.tsx", "utf8");
+  assert.match(page, /signupFirst \? t\.common\.login\.signupTitle/);
+  const form = readFileSync("src/app/login/login-form.tsx", "utf8");
+  assert.match(form, /startWithSignup \?/);
+  assert.match(form, /L\.haveAccount/);
+});
+
+test("mobile : zoom laissé libre (accessibilité)", () => {
+  const layout = readFileSync("src/app/layout.tsx", "utf8");
+  assert.match(layout, /export const viewport/);
+  assert.doesNotMatch(layout, /maximumScale|userScalable/);
+});

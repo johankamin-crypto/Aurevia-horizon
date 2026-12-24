@@ -16,6 +16,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const target = safeNextPath(next);
   if (await getCurrentUserId()) redirect(target);
   const { t } = await getI18n();
+  // Arrivée depuis « Commencer » ou « Voir l'offre » : la création de compte passe en premier
+  const signupFirst = signup === "1";
 
   return (
     <div className="mx-auto max-w-md overflow-hidden rounded-2xl border border-line bg-white sm:mt-6">
@@ -24,14 +26,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       </div>
       <div className="horizon-line" />
       <div className="p-6 sm:p-8">
-        <h1 className="text-3xl">{t.common.login.title}</h1>
-        <p className="mb-6 mt-2 text-sm text-ink-soft">{t.common.login.intro}</p>
+        <h1 className="text-3xl">{signupFirst ? t.common.login.signupTitle : t.common.login.title}</h1>
+        <p className="mb-6 mt-2 text-sm text-ink-soft">{signupFirst ? t.common.login.signupIntro : t.common.login.intro}</p>
         {error && (
           <p role="alert" className="mb-4 rounded-[10px] bg-red-50 px-3 py-2 text-sm text-red-800">
             {t.common.login.invalidLink}
           </p>
         )}
-        <LoginForm next={target} startWithSignup={signup === "1"} />
+        <LoginForm next={target} startWithSignup={signupFirst} />
       </div>
     </div>
   );

@@ -26,6 +26,8 @@ export default async function HomePage() {
   const h = t.common.home;
   // Visiteur : « Commencer » ouvre directement la création de compte gratuite, puis ramène aux cours
   const learnHref = userId ? "/learn" : "/login?next=%2Flearn&signup=1";
+  // Visiteur : « Voir l'offre » ouvre aussi la création de compte, puis ramène à la page de l'abonnement
+  const upgradeHref = userId ? "/upgrade" : "/login?next=%2Fupgrade&signup=1";
   const features = [
     [h.card4Title, h.card4],
     [h.card1Title, h.card1],
@@ -95,7 +97,7 @@ export default async function HomePage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <Link href="/upgrade" className="btn mt-auto self-start">
+            <Link href={upgradeHref} className="btn mt-auto self-start">
               {h.paidCta}
             </Link>
           </div>
