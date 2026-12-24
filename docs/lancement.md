@@ -40,7 +40,8 @@ Les prix réels existent déjà (créés le 24/12/2026) :
 Elles sont en « Bientôt disponible » tant que `AI_FEATURES_ENABLED` n'est pas à `true`.
 
 - [ ] **[Johan]** Vercel → AI Gateway : acheter du crédit (budget du projet déjà plafonné à 5 $/mois, alertes à 50/75/100 %).
-- [ ] **[Claude]** Vercel : créer `AI_FEATURES_ENABLED=true` (Production), redéployer, poser une question test au guide.
+- [x] **[Claude]** Vercel : `AI_FEATURES_ENABLED=true` créé en Production et redéployé le 24/12/2026 (accord de Johan).
+- [ ] **[Johan]** Question test au guide avec un compte gratuit (aucun compte gratuit n'existe encore ; création par lien e-mail).
 - [ ] **[Claude]** Lancer une recherche du robot immobilier depuis l'admin et relire les brouillons avec toi.
 
 ## 4. Jour J — tâches automatiques (alertes, rituel mensuel, nettoyage, robot)
@@ -73,7 +74,7 @@ Elles sont toutes désactivées (aucune planification `crons` dans `vercel.json`
 - [ ] **[Claude]** Parcours complet en ligne : inscription, connexion, cours gratuits, abonnement réel, formation intensive (démarrage, quiz), journal, alertes, désabonnement, guide.
 - [ ] **[Claude]** Contrôle des alertes de sécurité Supabase et des erreurs Vercel des 24 premières heures.
 
-## 8. Après le lancement (v2) — notes de conception
+## 8. v2 — livrée le 24/12/2026 (tableau de bord /dashboard, guide par profil, quota 3/15 par jour, migration 014)
 
 - **Assistant IA par profil = prolongement du guide pédagogique existant**, pas un deuxième assistant. On garde le même socle : tables `learning_profiles` et `agent_messages`, RLS, conservation 30 jours, limite anti-abus, garde-fous anti-conseil, interrupteur `AI_FEATURES_ENABLED`.
   - Ajouts : (1) synthèse factuelle des déclarations du membre par enveloppe, totaux séparés par devise, sans appréciation ; (2) aide pour se repérer dans l'appli.
