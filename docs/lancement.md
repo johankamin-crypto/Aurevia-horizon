@@ -15,7 +15,8 @@ Légende : **[Johan]** = à faire par toi (compte, paiement, décision) · **[Cl
 - [x] **[Claude]** Paiement en euros uniquement : Adaptive Pricing désactivé dans le code de la session Checkout (24/12/2026), page de paiement dans la langue du membre.
 - [ ] **[Johan]** Stripe (test) : corriger la description du produit de test (elle ne mentionne pas la formation intensive) — le connecteur ne donne plus accès au mode test.
 - [ ] **[Johan]** Stripe en mode réel : finir l'activation du compte (identité, IBAN) si Stripe le demande.
-- [ ] **[Claude]** Compléter le catalogue publié : les fiches de démonstration ont été archivées le 24/12/2026, il ne reste qu'une fiche publiée (le référentiel de 9 333 instruments reste consultable).
+- [x] **[Claude]** 16 fiches rédigées en brouillon le 24/12/2026 (7 ETF éligibles au PEA, 4 ETF hors PEA, 5 valeurs BRVM en XOF), sourcées et datées, contrôle anti-injonction passé.
+- [ ] **[Johan]** Relire les 16 fiches dans Admin → Fiches, puis les publier une par une (passage en relecture puis publication).
 
 ## 2. Jour J — paiements en mode réel
 
@@ -66,6 +67,8 @@ Elles sont toutes désactivées (aucune planification `crons` dans `vercel.json`
 - [ ] **[Johan]** Supabase → Authentication : activer la protection contre les mots de passe divulgués (avertissement de sécurité restant).
 
 ## 7. Vérification finale
+
+- [x] **[Claude]** Référencement prêt (titres, descriptions, aperçu de partage, sitemap, robots) : l'indexation s'ouvre automatiquement quand `NEXT_PUBLIC_APP_URL` pointe vers le domaine définitif ; d'ici là tout reste en « noindex ».
 
 - [ ] **[Claude]** Parcours complet en ligne : inscription, connexion, cours gratuits, abonnement réel, formation intensive (démarrage, quiz), journal, alertes, désabonnement, guide.
 - [ ] **[Claude]** Contrôle des alertes de sécurité Supabase et des erreurs Vercel des 24 premières heures.
