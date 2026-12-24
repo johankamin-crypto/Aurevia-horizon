@@ -8,6 +8,7 @@ import { getRedis } from "@/lib/connectors/redis";
 import { captureError } from "@/lib/connectors/monitoring";
 import { runPlanner } from "@/lib/alerts/planner";
 import { runDispatch } from "@/lib/alerts/dispatcher";
+import { runRealEstateScan } from "@/lib/realestate/scan";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -106,6 +107,11 @@ const jobs: Record<string, () => Promise<JobResult>> = {
   /** Envoi par lots des alertes en file (idempotent, débit limité, reprise des bloquées). */
   async "alerts-dispatch"() {
     return { ...(await runDispatch({ timeBudgetMs: 45_000 })) };
+  },
+
+  /** Repérage des projets immobiliers (Bricks, Tantiem) : brouillons seulement, publiés par l'admin. */
+  async "realestate-scan"() {
+    return { platforms: await runRealEstateScan() };
   },
 
   /** Ancien nom (Brique 1) conservé pour compatibilité : alias de alerts-plan. */

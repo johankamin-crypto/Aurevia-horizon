@@ -42,6 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <NavLink href="/assets">{t.common.nav.catalog}</NavLink>
                   <NavLink href="/overlap">{t.common.nav.overlap}</NavLink>
                   <NavLink href="/glossaire">{t.common.nav.glossary}</NavLink>
+                  <NavLink href="/immobilier">{t.realestate.nav}</NavLink>
                   <NavLink href="/guide">{t.guide.nav}</NavLink>
                 </nav>
               )}

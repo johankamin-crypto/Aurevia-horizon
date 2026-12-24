@@ -69,7 +69,7 @@ test("arborescence : aucun fichier sensible ni secret en dur avant le premier pu
   }
 });
 
-test("migrations : 11 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
+test("migrations : 12 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
   const migrations = readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql")).sort();
   assert.deepEqual(migrations, [
     "20261217000001_brique1_init.sql",
@@ -83,6 +83,7 @@ test("migrations : 11 fichiers, numérotés sans trou, dans l'ordre attendu", ()
     "20261223000009_reference_eu_brvm_pea.sql",
     "20261223000010_reference_us_equities.sql",
     "20261224000011_learning_profile_agent.sql",
+    "20261224000012_real_estate_projects.sql",
   ]);
   const seed = readFileSync("supabase/seed.sql", "utf8");
   assert.doesNotMatch(seed, /auth\.users/, "le seed ne crée aucun compte");
@@ -153,5 +154,19 @@ test("migration 011 : questionnaire sans données financières, agent sans écri
   assert.match(sql, /interval '30 days'/);
   // Aucune table ni politique existante modifiée
   assert.doesNotMatch(sql, /alter table public\.(profiles|assets|investment_journal_entries)/);
+  assert.doesNotMatch(sql, /drop policy|alter policy/i);
+});
+
+test("migration 012 : projets immobiliers en brouillon, publication par l'admin seulement, contrôle anti-injonction", () => {
+  const sql = readFileSync("supabase/migrations/20261224000012_real_estate_projects.sql", "utf8");
+  assert.match(sql, /alter table public\.real_estate_projects enable row level security/);
+  assert.match(sql, /using \(status = 'published' or public\.is_admin\(\)\)/);
+  assert.match(sql, /revoke all on public\.real_estate_projects from anon, authenticated;\s*grant select on public\.real_estate_projects to authenticated;/);
+  assert.match(sql, /status\s+text not null default 'draft'/);
+  assert.match(sql, /AUREVIA_PUBLISH_BLOCKED:prescriptive_language/);
+  assert.match(sql, /AUREVIA_PUBLISH_BLOCKED:risks_json/);
+  assert.match(sql, /if not public\.is_admin\(\) then/);
+  assert.match(sql, /log_admin_action\('real_estate\.status'/);
+  assert.match(sql, /log_admin_action\('real_estate\.update'/);
   assert.doesNotMatch(sql, /drop policy|alter policy/i);
 });

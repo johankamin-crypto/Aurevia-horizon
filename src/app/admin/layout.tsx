@@ -19,6 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             ["/admin", "Tableau de bord"],
             ["/admin/assets", "Fiches"],
             ["/admin/reference", "Référentiel PEA"],
+            ["/admin/immobilier", "Immobilier"],
             ["/admin/reports", "Signalements"],
             ["/admin/alerts", "Alertes"],
             ["/admin/billing", "Flux Stripe"],

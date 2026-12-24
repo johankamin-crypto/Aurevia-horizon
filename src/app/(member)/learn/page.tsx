@@ -108,6 +108,9 @@ export default async function LearnPage() {
         <Link href="/guide" className="btn-secondary">
           {G.questionnaire.askGuide}
         </Link>
+        <Link href="/immobilier" className="btn-secondary">
+          {t.realestate.title}
+        </Link>
       </section>
 
       <section className="space-y-3" aria-labelledby="badges-title">
