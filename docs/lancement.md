@@ -11,7 +11,7 @@ Légende : **[Johan]** = à faire par toi (compte, paiement, décision) · **[Cl
 - [ ] **[Johan]** Confirmer le numéro de TVA intracommunautaire `FR56908351018` dans l'espace professionnel impots.gouv.fr.
 - [ ] **[Johan]** Faire relire les documents par un avocat ou un juriste avant la première vente (la relecture de Claude ne remplace pas un conseil juridique), ainsi que les contenus réglementaires des cours et les conditions de parrainage Bricks et Tantiem.
 - [ ] **[Johan]** Adhérer à un médiateur de la consommation (recommandé : CM2C, cm2c.net), puis me donner son nom, son adresse et son site pour les CGV.
-- [ ] **[Claude]** BLOQUANT avant la première vente : e-mail dédié de rappel de reconduction pour l'abonnement annuel (entre 3 mois et 1 mois avant l'échéance) et e-mail de confirmation de résiliation avec sa date d'effet. Les CGV les annoncent déjà.
+- [x] **[Claude]** E-mails exigés par les CGV programmés le 24/12/2026, **désactivés** : rappel de reconduction de l'abonnement annuel (L215-1, envoyé entre 85 et 32 jours avant l'échéance, date limite dans un encadré) et confirmation de résiliation avec sa date d'effet (L215-1-1, déclenchée par le webhook Stripe). Interrupteur : variable `BILLING_NOTICES_ENABLED` (absente = coupé).
 - [x] **[Claude]** Paiement en euros uniquement : Adaptive Pricing désactivé dans le code de la session Checkout (24/12/2026), page de paiement dans la langue du membre.
 - [ ] **[Johan]** Stripe (test) : corriger la description du produit de test (elle ne mentionne pas la formation intensive) — le connecteur ne donne plus accès au mode test.
 - [ ] **[Johan]** Stripe en mode réel : finir l'activation du compte (identité, IBAN) si Stripe le demande.
@@ -47,7 +47,8 @@ Elles sont en « Bientôt disponible » tant que `AI_FEATURES_ENABLED` n'est pas
 Elles sont toutes désactivées (aucune planification `crons` dans `vercel.json`).
 
 - [ ] **[Johan]** Donner ton accord explicite pour l'envoi de vrais e-mails aux membres.
-- [ ] **[Claude]** Ajouter les planifications dans `vercel.json` : nettoyage, réconciliation Stripe, préparation et envoi des alertes, rituel mensuel, robot immobilier (hebdomadaire). Vérifier le premier passage dans les journaux Vercel.
+- [ ] **[Johan]** Feu vert pour les e-mails d'abonnement, puis **[Claude]** créer `BILLING_NOTICES_ENABLED=true` (Production) et redéployer. BLOQUANT avant la première vente.
+- [ ] **[Claude]** Ajouter les planifications dans `vercel.json` (dont `billing-notices`, une fois par jour) : nettoyage, réconciliation Stripe, préparation et envoi des alertes, rituel mensuel, robot immobilier (hebdomadaire). Vérifier le premier passage dans les journaux Vercel.
 
 ## 5. Domaine et e-mails
 

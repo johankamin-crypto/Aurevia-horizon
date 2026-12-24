@@ -5,6 +5,7 @@ import { syncSubscriptionFromStripe } from "@/lib/stripe/sync";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { optionalServerEnv } from "@/lib/env.server";
 import { captureError, captureWarning } from "@/lib/connectors/monitoring";
+import { queueCancellationConfirmation } from "@/lib/billing/notices";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -45,6 +46,15 @@ async function handleEvent(event: Stripe.Event): Promise<"processed" | "ignored"
     const outcome = await syncSubscriptionFromStripe(subscription.id);
     if (outcome === "profile_not_found") {
       captureWarning("Webhook Stripe : aucun profil pour ce client", { eventId: event.id, subscriptionId: subscription.id });
+    }
+    // Confirmation de résiliation (art. L215-1-1). Inactive tant que BILLING_NOTICES_ENABLED != "true" ;
+    // une erreur ici ne fait jamais échouer la synchronisation de l'abonnement.
+    if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
+      try {
+        await queueCancellationConfirmation(subscription.id);
+      } catch (error) {
+        captureError(error, { route: "stripe-webhook", step: "cancellation_confirmation", eventId: event.id });
+      }
     }
     return outcome === "applied" ? "processed" : "ignored";
   }

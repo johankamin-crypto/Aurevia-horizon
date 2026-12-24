@@ -8,6 +8,23 @@ import { defineMessages } from "../i18n/define.ts";
 
 export const EMAIL_TEXT = defineMessages({
   fr: {
+    billing: {
+      renewalTitle: "Votre abonnement annuel arrive à échéance le {date}",
+      renewalIntro: "Votre abonnement annuel Aurevia Horizon arrive au terme de sa période le {date}.",
+      renewalTacit: "Sans démarche de votre part, il sera reconduit automatiquement pour un an, au tarif en vigueur de {price}.",
+      renewalTacitNoPrice: "Sans démarche de votre part, il sera reconduit automatiquement pour un an, au tarif en vigueur.",
+      renewalBox: "Vous pouvez choisir de ne pas reconduire votre abonnement, sans frais. Date limite : le {date}.",
+      renewalHow: "Pour cela, ouvrez votre espace Compte puis « Résilier ou gérer mon abonnement ». L'accès payant reste ouvert jusqu'à l'échéance, et votre compte reste ouvert au plan gratuit ensuite.",
+      renewalLegal: "Ce message vous est adressé en application de l'article L215-1 du Code de la consommation.",
+      manageCta: "Gérer mon abonnement",
+      cancelTitle: "Confirmation de la résiliation de votre abonnement",
+      cancelIntro: "La résiliation de votre abonnement Aurevia Horizon a bien été enregistrée le {date}.",
+      cancelEffective: "Elle prend effet le {date}. L'accès payant reste ouvert jusqu'à cette date et aucun nouveau prélèvement n'aura lieu.",
+      cancelFree: "Votre compte reste ouvert au plan gratuit : la formation et le glossaire restent accessibles et votre journal est conservé.",
+      cancelUndo: "Si vous changez d'avis avant cette date, vous pouvez reprendre votre abonnement depuis votre espace Compte.",
+      cancelLegal: "Ce message vous est adressé en application de l'article L215-1-1 du Code de la consommation.",
+      accountCta: "Ouvrir mon compte",
+    },
     disclaimer:
       "Information, pas conseil : ce message rappelle vos propres déclarations et des informations factuelles. Il ne constitue ni une recommandation d'achat ou de vente, ni un conseil en investissement personnalisé.",
     unsubscribe: "Ne plus recevoir ces e-mails",
@@ -65,6 +82,23 @@ export const EMAIL_TEXT = defineMessages({
     },
   },
   en: {
+    billing: {
+      renewalTitle: "Your annual subscription renews on {date}",
+      renewalIntro: "Your annual Aurevia Horizon subscription reaches the end of its period on {date}.",
+      renewalTacit: "Unless you take action, it will renew automatically for one year at the current price of {price}.",
+      renewalTacitNoPrice: "Unless you take action, it will renew automatically for one year at the current price.",
+      renewalBox: "You can choose not to renew your subscription, free of charge. Deadline: {date}.",
+      renewalHow: "To do so, open your Account area, then “Cancel or manage my subscription”. Paid access stays open until the renewal date, and your account then stays open on the free plan.",
+      renewalLegal: "This message is sent to you under Article L215-1 of the French Consumer Code.",
+      manageCta: "Manage my subscription",
+      cancelTitle: "Confirmation that your subscription is cancelled",
+      cancelIntro: "The cancellation of your Aurevia Horizon subscription was recorded on {date}.",
+      cancelEffective: "It takes effect on {date}. Paid access stays open until that date and no further payment will be taken.",
+      cancelFree: "Your account stays open on the free plan: learning and the glossary remain available and your journal is kept.",
+      cancelUndo: "If you change your mind before that date, you can resume your subscription from your Account area.",
+      cancelLegal: "This message is sent to you under Article L215-1-1 of the French Consumer Code.",
+      accountCta: "Open my account",
+    },
     disclaimer:
       "Information, not advice: this message reminds you of your own declarations and of factual information. It is neither a recommendation to buy or sell nor personalised investment advice.",
     unsubscribe: "Stop receiving these emails",
@@ -122,6 +156,23 @@ export const EMAIL_TEXT = defineMessages({
     },
   },
   es: {
+    billing: {
+      renewalTitle: "Su suscripción anual vence el {date}",
+      renewalIntro: "Su suscripción anual a Aurevia Horizon llega al final de su periodo el {date}.",
+      renewalTacit: "Si no hace ninguna gestión, se renovará automáticamente por un año al precio vigente de {price}.",
+      renewalTacitNoPrice: "Si no hace ninguna gestión, se renovará automáticamente por un año al precio vigente.",
+      renewalBox: "Puede optar por no renovar su suscripción, sin coste. Fecha límite: {date}.",
+      renewalHow: "Para ello, abra su espacio Cuenta y luego «Cancelar o gestionar mi suscripción». El acceso de pago se mantiene hasta el vencimiento y, después, su cuenta sigue abierta con el plan gratuito.",
+      renewalLegal: "Este mensaje se le envía en aplicación del artículo L215-1 del Código de Consumo francés.",
+      manageCta: "Gestionar mi suscripción",
+      cancelTitle: "Confirmación de la cancelación de su suscripción",
+      cancelIntro: "La cancelación de su suscripción a Aurevia Horizon quedó registrada el {date}.",
+      cancelEffective: "Surte efecto el {date}. El acceso de pago se mantiene hasta esa fecha y no se realizará ningún cargo más.",
+      cancelFree: "Su cuenta sigue abierta con el plan gratuito: la formación y el glosario siguen disponibles y su diario se conserva.",
+      cancelUndo: "Si cambia de opinión antes de esa fecha, puede reanudar su suscripción desde su espacio Cuenta.",
+      cancelLegal: "Este mensaje se le envía en aplicación del artículo L215-1-1 del Código de Consumo francés.",
+      accountCta: "Abrir mi cuenta",
+    },
     disclaimer:
       "Información, no asesoramiento: este mensaje le recuerda sus propias declaraciones e información factual. No constituye una recomendación para comprar o vender ni asesoramiento de inversión personalizado.",
     unsubscribe: "Dejar de recibir estos correos",

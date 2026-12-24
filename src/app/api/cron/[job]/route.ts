@@ -10,6 +10,7 @@ import { captureError } from "@/lib/connectors/monitoring";
 import { runPlanner } from "@/lib/alerts/planner";
 import { runDispatch } from "@/lib/alerts/dispatcher";
 import { runRealEstateScan } from "@/lib/realestate/scan";
+import { queueRenewalReminders } from "@/lib/billing/notices";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -114,6 +115,14 @@ const jobs: Record<string, () => Promise<JobResult>> = {
   async "realestate-scan"() {
     if (!aiFeaturesEnabled()) return { skipped: "ai_features_disabled" };
     return { platforms: await runRealEstateScan() };
+  },
+
+  /**
+   * Rappel de reconduction des abonnements annuels (art. L215-1), une fois par jour.
+   * Inactif tant que BILLING_NOTICES_ENABLED != "true" : ne lit même pas Stripe.
+   */
+  async "billing-notices"() {
+    return { ...(await queueRenewalReminders()) };
   },
 
   /** Ancien nom (Brique 1) conservé pour compatibilité : alias de alerts-plan. */

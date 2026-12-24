@@ -16,7 +16,13 @@ export interface GateRow {
 
 export type GateOutcome = { outcome: "suppressed" | "cancelled"; error?: string } | null;
 
-export const FREE_EVENT_TYPES: readonly string[] = ["onboarding_welcome"];
+/**
+ * Messages qui ne sont pas des alertes payantes : envoyés quel que soit le plan
+ * et même si le membre a coupé les e-mails d'alerte (bienvenue, et e-mails
+ * contractuels de l'abonnement exigés par les articles L215-1 et L215-1-1).
+ * Une adresse supprimée (rebond, plainte) reste toujours bloquée.
+ */
+export const FREE_EVENT_TYPES: readonly string[] = ["onboarding_welcome", "renewal_reminder", "cancellation_confirmation"];
 
 export function alertGate(row: GateRow): GateOutcome {
   if (!row.email) return { outcome: "suppressed", error: "no_email" };

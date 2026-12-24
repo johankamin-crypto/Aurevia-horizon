@@ -237,3 +237,32 @@ export function nextDateForDay(fromLocalDate: string, day: number): string {
   }
   return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
+
+// ------------------------------------------------------------------ abonnement (e-mails contractuels)
+/** Encadré apparent (exigé par l'art. L215-1 pour la date limite de non-reconduction). */
+const box = (s: string) =>
+  `<p style="line-height:1.5;border:2px solid #1f3a68;border-radius:8px;padding:12px 16px;font-weight:600;background:#eef2f8">${esc(s)}</p>`;
+
+/** Rappel de reconduction de l'abonnement annuel (art. L215-1). Dates AAAA-MM-JJ. */
+export function renderRenewalReminder(r: { periodEnd: string; price: string | null }, ctx: EmailContext): RenderedEmail {
+  const B = EMAIL_TEXT[emailLocale(ctx)].billing;
+  const date = formatIsoDate(r.periodEnd);
+  const title = fmt(B.renewalTitle, { date });
+  const intro = fmt(B.renewalIntro, { date });
+  const tacit = r.price ? fmt(B.renewalTacit, { price: r.price }) : B.renewalTacitNoPrice;
+  const boxed = fmt(B.renewalBox, { date });
+  const body = [p(intro), p(tacit), box(boxed), p(B.renewalHow), button(`${ctx.appUrl}/account`, B.manageCta), p(B.renewalLegal)].join("\n");
+  const text = `${intro}\n\n${tacit}\n\n>>> ${boxed} <<<\n\n${B.renewalHow}\n${B.manageCta} : ${ctx.appUrl}/account\n\n${B.renewalLegal}`;
+  return { subject: title, ...layout(ctx, title, body, text, { unsubscribable: false }) };
+}
+
+/** Confirmation de résiliation (art. L215-1-1). Dates AAAA-MM-JJ. */
+export function renderCancellationConfirmation(c: { requestedOn: string; effectiveOn: string }, ctx: EmailContext): RenderedEmail {
+  const B = EMAIL_TEXT[emailLocale(ctx)].billing;
+  const title = B.cancelTitle;
+  const intro = fmt(B.cancelIntro, { date: formatIsoDate(c.requestedOn) });
+  const effective = fmt(B.cancelEffective, { date: formatIsoDate(c.effectiveOn) });
+  const body = [p(intro), box(effective), p(B.cancelFree), p(B.cancelUndo), button(`${ctx.appUrl}/account`, B.accountCta), p(B.cancelLegal)].join("\n");
+  const text = `${intro}\n\n${effective}\n\n${B.cancelFree}\n${B.cancelUndo}\n${B.accountCta} : ${ctx.appUrl}/account\n\n${B.cancelLegal}`;
+  return { subject: title, ...layout(ctx, title, body, text, { unsubscribable: false }) };
+}

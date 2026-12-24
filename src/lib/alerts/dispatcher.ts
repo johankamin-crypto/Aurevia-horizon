@@ -12,6 +12,8 @@ import {
   renderAssetEvent,
   renderDailyBrief,
   renderMonthlyDigest,
+  renderRenewalReminder,
+  renderCancellationConfirmation,
   renderWelcome,
   type DigestLine,
   type EmailContext,
@@ -20,6 +22,8 @@ import {
   type RenderedEmail,
 } from "./templates";
 import { unsubscribeUrls } from "./unsubscribe";
+import { billingNoticesEnabled } from "@/lib/billing/notices";
+import { formatPrice, isoDateIn } from "@/lib/billing/rules";
 
 /**
  * Envoi (cron « alerts-dispatch », toutes les 5 min).
@@ -224,6 +228,32 @@ function build(row: ClaimedRow, ctx: Context, emailCtx: EmailContext): { email: 
         category: "daily_brief",
       };
     }
+    case "renewal_reminder":
+    case "cancellation_confirmation": {
+      // Double sécurité : même déjà en file, rien ne part tant que l'interrupteur est coupé
+      if (!billingNoticesEnabled()) return { outcome: "cancelled", error: "billing_notices_disabled" };
+      const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+      if (row.event_type === "renewal_reminder") {
+        const periodEnd = num(payload.period_end);
+        if (!periodEnd) return { outcome: "cancelled", error: "bad_payload" };
+        const cents = num(payload.amount_cents);
+        const currency = typeof payload.currency === "string" ? payload.currency : null;
+        return {
+          email: renderRenewalReminder(
+            { periodEnd: isoDateIn(periodEnd, row.timezone), price: cents !== null && currency ? formatPrice(cents, currency, emailCtx.locale ?? "fr") : null },
+            emailCtx,
+          ),
+          category: "billing",
+        };
+      }
+      const requested = num(payload.requested_at);
+      const effective = num(payload.effective_at);
+      if (!requested || !effective) return { outcome: "cancelled", error: "bad_payload" };
+      return {
+        email: renderCancellationConfirmation({ requestedOn: isoDateIn(requested, row.timezone), effectiveOn: isoDateIn(effective, row.timezone) }, emailCtx),
+        category: "billing",
+      };
+    }
     default:
       return { outcome: "cancelled", error: `unknown_event_type:${row.event_type}` };
   }
@@ -247,7 +277,7 @@ async function processRow(row: ClaimedRow, ctx: Context): Promise<{ id: string; 
     text: built.email.text,
     category: built.category,
     idempotencyKey: `alert-${row.id}`,
-    unsubscribeUrl: built.category === "onboarding_welcome" ? undefined : (urls.oneClick ?? undefined),
+    unsubscribeUrl: built.category === "onboarding_welcome" || built.category === "billing" ? undefined : (urls.oneClick ?? undefined),
   });
   switch (res.status) {
     case "sent":
