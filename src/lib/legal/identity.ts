@@ -19,8 +19,11 @@ export const PUBLISHER = {
    * Téléphone : obligatoire pour une personne physique (LCEN art. 6, III, 1, a ;
    * Code de la consommation art. L221-5 et R111-1). null = à compléter par l'éditeur.
    */
-  phone: null as string | null,
-  /** Numéro calculé à partir du SIREN : à confirmer sur impots.gouv.fr (espace professionnel). */
+  phone: "06 66 31 69 23 (+33 6 66 31 69 23)" as string | null,
+  /**
+   * Confirmé par l'éditeur le 24/12/2026. Attention : le service européen VIES le déclarait
+   * « non valide » le même jour (contrôle public, 24/12/2026 15 h 57) — à vérifier auprès du SIE.
+   */
   vatNumber: "FR56908351018",
   vatRate: "20 %",
   publicationDirector: "Kamin Mema Johan Habib",

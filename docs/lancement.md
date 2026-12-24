@@ -7,8 +7,8 @@ Légende : **[Johan]** = à faire par toi (compte, paiement, décision) · **[Cl
 
 - [ ] **[Johan]** Supabase → Authentication → Emails → SMTP Settings : nom d'expéditeur `Aurevia Horizon` → Save changes (laisser le mot de passe vide).
 - [x] **[Claude]** Relecture juridique des trois documents (24/12/2026) : « EI » après le nom, téléphone des hébergeurs, formulaire type de rétractation, rappel de reconduction (L215-1) et confirmation de résiliation (L215-1-1), programme intensif, guide IA, mention « Publicité » sur les liens de parrainage, accès réservé aux majeurs, données d'apprentissage et du guide dans la confidentialité. Bouton renommé « Résilier ou gérer mon abonnement ».
-- [ ] **[Johan]** Me donner un numéro de téléphone à publier (obligatoire pour un entrepreneur individuel : LCEN art. 6 et Code de la consommation L221-5). Un numéro professionnel distinct est possible.
-- [ ] **[Johan]** Confirmer le numéro de TVA intracommunautaire `FR56908351018` dans l'espace professionnel impots.gouv.fr.
+- [x] **[Claude]** Téléphone publié dans les mentions légales et l'en-tête des CGV (24/12/2026) : 06 66 31 69 23.
+- [ ] **[Johan]** TVA `FR56908351018` : confirmée par Johan le 24/12/2026, mais le service européen VIES la donne « non valide » le même jour. Vérifier auprès du SIE (service des impôts des entreprises) que le numéro est attribué et activé.
 - [ ] **[Johan]** Faire relire les documents par un avocat ou un juriste avant la première vente (la relecture de Claude ne remplace pas un conseil juridique), ainsi que les contenus réglementaires des cours et les conditions de parrainage Bricks et Tantiem.
 - [ ] **[Johan]** Adhérer à un médiateur de la consommation (recommandé : CM2C, cm2c.net), puis me donner son nom, son adresse et son site pour les CGV.
 - [x] **[Claude]** E-mails exigés par les CGV programmés le 24/12/2026, **désactivés** : rappel de reconduction de l'abonnement annuel (L215-1, envoyé entre 85 et 32 jours avant l'échéance, date limite dans un encadré) et confirmation de résiliation avec sa date d'effet (L215-1-1, déclenchée par le webhook Stripe). Interrupteur : variable `BILLING_NOTICES_ENABLED` (absente = coupé).
