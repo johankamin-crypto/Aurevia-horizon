@@ -11,13 +11,28 @@ import { NavLink, TabBar } from "@/components/nav-link";
 import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { getI18n } from "@/lib/i18n/server";
+import { publicEnv } from "@/lib/env.public";
+import { isIndexableHost, SITE_NAME, siteUrl } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
+  const indexable = isIndexableHost(publicEnv.appUrl);
   return {
-    title: { default: "Aurevia Horizon", template: "%s · Aurevia Horizon" },
+    metadataBase: siteUrl(publicEnv.appUrl),
+    title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
     description: t.common.meta.description,
-    robots: { index: false, follow: false },
+    applicationName: SITE_NAME,
+    // Indexation seulement sur le domaine définitif (voir src/lib/seo.ts) ; préproduction toujours fermée
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      locale: { fr: "fr_FR", en: "en_GB", es: "es_ES" }[locale],
+      title: SITE_NAME,
+      description: t.common.meta.description,
+    },
+    twitter: { card: "summary_large_image", title: SITE_NAME, description: t.common.meta.description },
+    formatDetection: { telephone: false },
     // L'interface existe déjà en fr/en/es : la traduction automatique du navigateur
     // (Chrome/Google Traduction) réécrit le DOM et fait planter React à la mise à jour.
     other: { google: "notranslate" },

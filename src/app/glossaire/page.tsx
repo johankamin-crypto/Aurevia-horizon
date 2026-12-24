@@ -6,7 +6,12 @@ import { getI18n } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
-  return { title: t.learn.glossary.title };
+  return {
+    title: t.learn.glossary.title,
+    description: t.learn.glossary.intro,
+    alternates: { canonical: "/glossaire" },
+    openGraph: { title: t.learn.glossary.title, description: t.learn.glossary.intro, url: "/glossaire" },
+  };
 }
 
 // Contenu statique compilé avec l'application, mémoïsé par langue : aucune requête base.

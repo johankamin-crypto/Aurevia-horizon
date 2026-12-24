@@ -8,7 +8,7 @@ import { safeNextPath } from "@/lib/safe-redirect";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
-  return { title: t.common.login.title };
+  return { title: t.common.login.title, robots: { index: false, follow: true } };
 }
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {

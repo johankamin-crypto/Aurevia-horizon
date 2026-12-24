@@ -5,6 +5,12 @@ export const common = defineMessages({
   fr: {
     meta: {
       description: "Suivi déclaratif, analyse factuelle et éducation financière. Aucun conseil en investissement personnalisé.",
+      homeTitle: "Aurevia Horizon · Éducation financière et suivi de vos placements",
+      homeDescription:
+        "Cours gratuits, glossaire, fiches datées et sourcées sur des ETF éligibles au PEA et des valeurs de la BRVM, journal d'investissement déclaratif. Information et éducation, jamais de conseil personnalisé.",
+      ogAlt: "Aurevia Horizon : éducation financière et suivi déclaratif de vos placements",
+      ogTagline: "Comprendre l'investissement, pas à pas.",
+      ogText: "Cours gratuits, fiches ETF PEA et BRVM datées et sourcées, journal de vos placements. Information, jamais de conseil personnalisé.",
     },
     nav: {
       catalog: "Catalogue",
@@ -151,6 +157,12 @@ export const common = defineMessages({
   en: {
     meta: {
       description: "Self-reported tracking, factual analysis and financial education. No personalised investment advice.",
+      homeTitle: "Aurevia Horizon · Financial education and investment tracking",
+      homeDescription:
+        "Free courses, a glossary, dated and sourced information sheets on PEA-eligible ETFs and BRVM shares, and a self-reported investment journal. Information and education, never personalised advice.",
+      ogAlt: "Aurevia Horizon: financial education and self-reported investment tracking",
+      ogTagline: "Understand investing, step by step.",
+      ogText: "Free courses, dated and sourced PEA ETF and BRVM sheets, a journal of your investments. Information, never personalised advice.",
     },
     nav: {
       catalog: "Catalogue",
@@ -297,6 +309,12 @@ export const common = defineMessages({
   es: {
     meta: {
       description: "Seguimiento declarativo, análisis factual y educación financiera. Sin asesoramiento de inversión personalizado.",
+      homeTitle: "Aurevia Horizon · Educación financiera y seguimiento de sus inversiones",
+      homeDescription:
+        "Cursos gratuitos, glosario, fichas fechadas y con fuentes sobre ETF elegibles al PEA y acciones de la BRVM, y un diario de inversión declarativo. Información y educación, nunca asesoramiento personalizado.",
+      ogAlt: "Aurevia Horizon: educación financiera y seguimiento declarativo de sus inversiones",
+      ogTagline: "Entender la inversión, paso a paso.",
+      ogText: "Cursos gratuitos, fichas de ETF PEA y de la BRVM fechadas y con fuentes, un diario de sus inversiones. Información, nunca asesoramiento personalizado.",
     },
     nav: {
       catalog: "Catálogo",

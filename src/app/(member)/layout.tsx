@@ -1,8 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth/session";
 import { getI18n } from "@/lib/i18n/server";
 import { GuideFab } from "@/components/guide-fab";
 import { aiFeaturesEnabled } from "@/lib/agent/availability";
+
+/** Espace membre : jamais proposé aux moteurs de recherche. */
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 /** Toute la zone membre exige une session valide (vérifiée côté serveur). */
 export default async function MemberLayout({ children }: { children: React.ReactNode }) {

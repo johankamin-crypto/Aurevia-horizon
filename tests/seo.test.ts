@@ -1,0 +1,39 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { absoluteUrl, isIndexableHost, metaDescription, PRIVATE_PREFIXES, PUBLIC_PATHS } from "../src/lib/seo.ts";
+import { LOCALES } from "../src/lib/i18n/config.ts";
+import { findPrescriptiveTerms } from "../src/lib/domain/compliance.ts";
+import { common } from "../src/lib/i18n/messages/common.ts";
+
+test("référencement : jamais d'indexation hors domaine définitif en https", () => {
+  for (const url of ["https://aurevia-horizon.vercel.app", "http://localhost:3000", "https://preview-x.vercel.app", "http://horizon.aureviabuild.fr", "https://127.0.0.1", "pas une url"]) {
+    assert.equal(isIndexableHost(url), false, url);
+  }
+  assert.equal(isIndexableHost("https://horizon.aureviabuild.fr"), true);
+  assert.equal(absoluteUrl("https://horizon.aureviabuild.fr", "/cgv"), "https://horizon.aureviabuild.fr/cgv");
+});
+
+test("référencement : pages publiques et espaces privés ne se recouvrent pas", () => {
+  for (const p of PUBLIC_PATHS as readonly string[]) assert.ok(!(PRIVATE_PREFIXES as readonly string[]).some((x) => p === x || p.startsWith(`${x}/`)), p);
+  const member = readFileSync("src/app/(member)/layout.tsx", "utf8");
+  assert.match(member, /robots: \{ index: false, follow: false \}/, "espace membre en noindex");
+  assert.match(readFileSync("src/app/admin/layout.tsx", "utf8"), /robots: \{ index: false/);
+  assert.match(readFileSync("src/app/layout.tsx", "utf8"), /isIndexableHost\(publicEnv\.appUrl\)/);
+});
+
+test("référencement : titres et descriptions d'accueil présents, longueurs raisonnables, sans langage injonctif (fr, en, es)", () => {
+  for (const locale of LOCALES) {
+    const M = common[locale].meta;
+    assert.ok(M.homeTitle.length >= 30 && M.homeTitle.length <= 75, `${locale} : titre ${M.homeTitle.length} car.`);
+    assert.ok(M.homeDescription.length >= 120 && M.homeDescription.length <= 230, `${locale} : description ${M.homeDescription.length} car.`);
+    assert.deepEqual(findPrescriptiveTerms(`${M.homeTitle} ${M.homeDescription} ${M.ogAlt} ${M.ogTagline} ${M.ogText}`), [], locale);
+  }
+});
+
+test("référencement : description coupée proprement à 160 caractères", () => {
+  assert.equal(metaDescription("Court."), "Court.");
+  const long = "Les présentes conditions s'appliquent à toute utilisation d'Aurevia Horizon et à toute souscription d'une offre payante auprès de l'éditeur, entrepreneur individuel, avec un texte encore plus long.";
+  const d = metaDescription(long);
+  assert.ok(d.length <= 160 && d.endsWith("…") && !d.includes("  "), d);
+});

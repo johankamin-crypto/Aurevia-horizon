@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth/session";
 import { NavLink } from "@/components/nav-link";
 
-export const metadata: Metadata = { title: { default: "Admin", template: "%s · Admin" } };
+export const metadata: Metadata = { title: { default: "Admin", template: "%s · Admin" }, robots: { index: false, follow: false } };
 
 /**
  * Espace d'administration interne (même application, rôle vérifié côté serveur).

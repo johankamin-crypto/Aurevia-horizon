@@ -1,6 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { HorizonSun } from "@/components/brand";
 import { getI18n } from "@/lib/i18n/server";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  const M = t.common.meta;
+  return {
+    title: { absolute: M.homeTitle },
+    description: M.homeDescription,
+    alternates: { canonical: "/" },
+    openGraph: { title: M.homeTitle, description: M.homeDescription, url: "/" },
+    twitter: { title: M.homeTitle, description: M.homeDescription },
+  };
+}
 
 export default async function HomePage() {
   const { t } = await getI18n();
