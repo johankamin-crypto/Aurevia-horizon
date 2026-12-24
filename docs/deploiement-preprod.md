@@ -79,6 +79,7 @@ Dashboard Supabase → **New project** :
 | 9 | `20261223000009_reference_eu_brvm_pea.sql` | places européennes, BRVM, marquage PEA par l'admin |
 | 10 | `20261223000010_reference_us_equities.sql` | actions US (liste SEC) |
 | 11 | `20261224000011_learning_profile_agent.sql` | questionnaire de profil d'apprentissage, agent pédagogique (quota 10/jour en base, historique 30 jours) |
+| 12 | `20261224000012_real_estate_projects.sql` | rubrique immobilier : projets repérés (brouillons, publication par un admin seulement, contrôle anti-injonction et risques obligatoires) |
 
 **Option A — CLI Supabase (recommandée)**
 ```bash
@@ -226,6 +227,8 @@ Limite connue : `.Data.locale` vient des métadonnées d'**inscription**. Pour u
 Variables présentes dans `.env.example` mais **non lues** par le code actuel : `MARKET_*_API_KEY`, `SENTRY_DSN` (le SDK Sentry n'est pas installé ; les erreurs vont dans les logs Vercel, données personnelles masquées) et `AI_PROVIDER` / `AI_API_KEY`. Laissez-les vides.
 
 **Agent pédagogique (Vercel AI Gateway)** : aucune variable à créer. Sur Vercel, l'appel est authentifié automatiquement (jeton OIDC du déploiement). Prérequis : une carte bancaire enregistrée dans Vercel → **AI Gateway** (obligatoire même pour le crédit gratuit), et de préférence un **budget mensuel plafonné**. Modèle : `anthropic/claude-haiku-5.5` (`src/lib/agent/config.ts`). Plafonds : 10 questions par membre et par jour, 1 000 questions par jour au total (fonction `agent_reserve_message`, migration 011). Ne créez pas de variable `AI_GATEWAY_API_KEY` : si elle existe, elle remplace l'authentification OIDC.
+
+**Robot immobilier** (`/api/cron/realestate-scan`, ou bouton « Chercher maintenant » dans `/admin/immobilier`) : lit les pages publiques de Bricks.co et Tantiem en respectant leur robots.txt, au plus 2 nouveaux projets par plateforme et par passage, et crée uniquement des **brouillons** à relire. Rien n'est publié sans validation d'un admin. Il utilise le même AI Gateway que l'agent (crédit payant requis pour les modèles Claude) et n'est pas planifié dans `vercel.json`.
 
 Garde-fou : au démarrage, l'application s'arrête si une variable `NEXT_PUBLIC_*` porte un nom de secret (`SECRET`, `SERVICE_ROLE`, `TOKEN`, `API_KEY`, `WEBHOOK`).
 
