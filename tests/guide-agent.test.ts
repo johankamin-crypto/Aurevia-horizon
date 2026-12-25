@@ -106,7 +106,7 @@ test("agent : modèle via la passerelle et quota affiché = quota en base (v3 : 
   assert.match(sql, new RegExp(`c_paid_limit\\s+constant integer := ${AGENT_DAILY_LIMITS.paid};`));
   assert.match(sql, /public\.profile_has_paid_access\(v_uid\)/);
   // La version 1 reste en place, inchangée (10 par jour) : plus appelée par l'application
-  const v1 = readFileSync("supabase/migrations/20261224000011_learning_profile_agent.sql", "utf8");
+  const v1 = readFileSync("supabase/migrations/20261224041932_learning_profile_agent.sql", "utf8");
   assert.match(v1, /c_daily_limit\s+constant integer := 10/);
 });
 

@@ -397,7 +397,7 @@ test("sélecteur et préférences : branchés sur le serveur (liste blanche, coo
   assert.match(readFileSync("src/app/layout.tsx", "utf8"), /<html lang=\{locale\}[ >]/);
   assert.match(readFileSync("src/app/(member)/account/page.tsx", "utf8"), /<LocaleSwitcher variant="settings" \/>/);
   assert.match(readFileSync("src/lib/auth/session.ts", "utf8"), /email_suppression_reason, locale"/);
-  const mig = readFileSync("supabase/migrations/20261217000007_step7_i18n.sql", "utf8");
+  const mig = readFileSync("supabase/migrations/20261222014847_step7_i18n.sql", "utf8");
   assert.match(mig, /check \(locale in \('fr', 'en', 'es'\)\)/);
   assert.match(mig, /grant update \(locale\) on public\.profiles to authenticated/);
   assert.doesNotMatch(mig, /create table/i);

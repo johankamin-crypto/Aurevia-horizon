@@ -7,7 +7,7 @@ Vérifications exécutées : 143 assertions SQL sur PostgreSQL 16 (21 nouvelles)
 
 | Volet | Fichiers |
 |---|---|
-| Migration | `supabase/migrations/20261217000004_brique4_alerts.sql` |
+| Migration | `supabase/migrations/20261222014720_brique4_alerts.sql` |
 | Tests SQL | `supabase/tests/40_brique4_tests.sql` |
 | Tests unitaires | `tests/brique4.test.ts` |
 | Planification | `src/lib/alerts/planner.ts` → `enqueue_monthly_digests()`, `enqueue_daily_briefs()` |

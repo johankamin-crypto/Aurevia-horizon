@@ -7,7 +7,7 @@ Vérifications exécutées : 98 assertions SQL sur PostgreSQL 16 (`npm run test:
 
 | Volet | Fichiers |
 |---|---|
-| Migration | `supabase/migrations/20261217000002_brique2_catalog.sql` |
+| Migration | `supabase/migrations/20261222014546_brique2_catalog.sql` |
 | Catalogue `/assets` | `src/app/(member)/assets/page.tsx`, `src/lib/assets/{catalog-filters,queries}.ts` |
 | Fiche `/assets/[id]` | `src/app/(member)/assets/[id]/{page,asset-actions}.tsx`, `src/lib/assets/content.ts` |
 | Ajout au journal | `src/app/(member)/journal/new/page.tsx` (`?asset=`), `entry-form.tsx` |

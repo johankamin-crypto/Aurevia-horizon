@@ -7,7 +7,7 @@ Vérifications exécutées : 122 assertions SQL sur PostgreSQL 16 (dont 24 nouve
 
 | Volet | Fichiers |
 |---|---|
-| Migration | `supabase/migrations/20261217000003_brique3_learning.sql` |
+| Migration | `supabase/migrations/20261222014609_brique3_learning.sql` |
 | Tests SQL | `supabase/tests/30_brique3_tests.sql` |
 | Tests unitaires | `tests/brique3.test.ts` |
 | Contenu | `src/lib/learn/courses.data.ts`, `glossary.data.ts`, `grading.ts`, `catalog.ts` (server-only) |

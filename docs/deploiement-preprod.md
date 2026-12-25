@@ -68,19 +68,19 @@ Dashboard Supabase → **New project** :
 ### 2.2 Appliquer les migrations, **dans cet ordre exact**
 | # | Fichier | Contenu |
 |---|---|---|
-| 1 | `20261217000001_brique1_init.sql` | 10 tables, RLS, Stripe idempotent, journal d'audit en ajout seul |
-| 2 | `20261217000002_brique2_catalog.sql` | catalogue, workflow éditorial, détecteur d'injonctions (fr) |
-| 3 | `20261217000003_brique3_learning.sql` | onboarding, progression, quiz idempotents |
-| 4 | `20261217000004_brique4_alerts.sql` | file d'alertes, anti-doublon, récapitulatif mensuel |
-| 5 | `20261217000005_brique5_overlap.sql` | audit des compositions, totaux filtrés |
-| 6 | `20261217000006_step6_paid_access.sql` | droits payants en base, alertes réservées aux comptes payants |
-| 7 | `20261217000007_step7_i18n.sql` | `profiles.locale`, langue à l'envoi, détecteur fr/en/es |
-| 8 | `20261223000008_reference_instruments.sql` | référentiel officiel (ETF zone euro, sources gratuites) |
-| 9 | `20261223000009_reference_eu_brvm_pea.sql` | places européennes, BRVM, marquage PEA par l'admin |
-| 10 | `20261223000010_reference_us_equities.sql` | actions US (liste SEC) |
-| 11 | `20261224000011_learning_profile_agent.sql` | questionnaire de profil d'apprentissage, agent pédagogique (quota 10/jour en base, historique 30 jours) |
-| 12 | `20261224000012_real_estate_projects.sql` | rubrique immobilier : projets repérés (brouillons, publication par un admin seulement, contrôle anti-injonction et risques obligatoires) |
-| 13 | `20261224000013_intensive_program.sql` | formation intensive (24 cours, 1 par semaine) : démarrage et quiz réservés aux abonnés, déblocage hebdomadaire vérifié en base |
+| 1 | `20261222014458_brique1_init.sql` | 10 tables, RLS, Stripe idempotent, journal d'audit en ajout seul |
+| 2 | `20261222014546_brique2_catalog.sql` | catalogue, workflow éditorial, détecteur d'injonctions (fr) |
+| 3 | `20261222014609_brique3_learning.sql` | onboarding, progression, quiz idempotents |
+| 4 | `20261222014720_brique4_alerts.sql` | file d'alertes, anti-doublon, récapitulatif mensuel |
+| 5 | `20261222014735_brique5_overlap.sql` | audit des compositions, totaux filtrés |
+| 6 | `20261222014814_step6_paid_access.sql` | droits payants en base, alertes réservées aux comptes payants |
+| 7 | `20261222014847_step7_i18n.sql` | `profiles.locale`, langue à l'envoi, détecteur fr/en/es |
+| 8 | `20261223030605_reference_instruments.sql` | référentiel officiel (ETF zone euro, sources gratuites) |
+| 9 | `20261223033330_reference_eu_brvm_pea.sql` | places européennes, BRVM, marquage PEA par l'admin |
+| 10 | `20261223033948_reference_us_equities.sql` | actions US (liste SEC) |
+| 11 | `20261224041932_learning_profile_agent.sql` | questionnaire de profil d'apprentissage, agent pédagogique (quota 10/jour en base, historique 30 jours) |
+| 12 | `20261224044823_real_estate_projects.sql` | rubrique immobilier : projets repérés (brouillons, publication par un admin seulement, contrôle anti-injonction et risques obligatoires) |
+| 13 | `20261224050857_intensive_program.sql` | formation intensive (24 cours, 1 par semaine) : démarrage et quiz réservés aux abonnés, déblocage hebdomadaire vérifié en base |
 
 **Option A — CLI Supabase (recommandée)**
 ```bash
