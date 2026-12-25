@@ -48,12 +48,13 @@ async function handleEvent(event: Stripe.Event): Promise<"processed" | "ignored"
       captureWarning("Webhook Stripe : aucun profil pour ce client", { eventId: event.id, subscriptionId: subscription.id });
     }
     // Confirmation de résiliation (art. L215-1-1). Inactive tant que BILLING_NOTICES_ENABLED != "true" ;
-    // une erreur ici ne fait jamais échouer la synchronisation de l'abonnement.
+    // si une mise en file échoue, demander une nouvelle livraison Stripe : la synchronisation est idempotente.
     if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
       try {
         await queueCancellationConfirmation(subscription.id);
       } catch (error) {
         captureError(error, { route: "stripe-webhook", step: "cancellation_confirmation", eventId: event.id });
+        throw error;
       }
     }
     return outcome === "applied" ? "processed" : "ignored";
@@ -105,15 +106,17 @@ export async function POST(request: Request) {
   // 2. Traitement
   try {
     const result = await handleEvent(event);
-    await db.rpc("finish_billing_event", { p_provider_event_id: event.id, p_status: result, p_error: null });
+    const {error:finishError}=await db.rpc("finish_billing_event", { p_provider_event_id: event.id, p_status: result, p_error: null });
+    if(finishError)throw finishError;
     return NextResponse.json({ received: true, result });
   } catch (error) {
     captureError(error, { route: "stripe-webhook", step: "handle", eventId: event.id, type: event.type });
-    await db.rpc("finish_billing_event", {
+    const {error:recordError}=await db.rpc("finish_billing_event", {
       p_provider_event_id: event.id,
       p_status: "failed",
       p_error: error instanceof Error ? error.message.slice(0, 500) : "unknown",
     });
+    if(recordError)captureError(recordError,{route:"stripe-webhook",step:"finish_failed",eventId:event.id});
     return NextResponse.json({ error: "processing_failed" }, { status: 500 });
   }
 }

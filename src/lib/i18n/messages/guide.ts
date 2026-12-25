@@ -62,7 +62,7 @@ export const guide = defineMessages({
       intro:
         "Posez vos questions sur les cours, le glossaire ou l'utilisation d'Aurevia Horizon. Le guide explique ; il ne dit jamais quoi acheter ou vendre.",
       notAdvice:
-        "Réponses générées par une IA, à visée pédagogique : elles peuvent contenir des erreurs. Ce n'est pas un conseil en investissement personnalisé. Vérifiez les règles fiscales et réglementaires auprès des sources officielles.",
+        "Réponses pédagogiques issues de contenus éditoriaux ; une IA peut uniquement orienter vers ces contenus. Ce n'est pas un conseil en investissement personnalisé. Vérifiez les règles fiscales et réglementaires auprès des sources officielles.",
       empty: "Aucun échange pour l'instant. Commencez par une question, ou choisissez une suggestion.",
       suggestionsLabel: "Suggestions",
       suggestions: [
@@ -77,8 +77,8 @@ export const guide = defineMessages({
       sending: "Le guide réfléchit…",
       you: "Vous",
       guide: "Guide",
-      remaining: "Questions restantes aujourd'hui : {n} sur {limit}",
-      quota: "Vous avez posé vos {limit} questions du jour. Le compteur repart à zéro demain.",
+      remaining: "Questions restantes sur 24 h glissantes : {n} sur {limit}",
+      quota: "Vous avez utilisé vos {limit} questions sur les dernières 24 heures. Le quota se libère progressivement.",
       busy: "Le guide est très sollicité en ce moment. Réessayez un peu plus tard.",
       tooLong: "Votre question est trop longue (1 000 caractères maximum).",
       failed: "Le guide n'a pas pu répondre. Votre question n'a pas été décomptée : réessayez.",
@@ -90,7 +90,7 @@ export const guide = defineMessages({
       clearConfirm: "Effacer définitivement tout l'historique avec le guide ?",
       cleared: "Historique effacé.",
       retention: "Vos échanges sont conservés 30 jours, puis effacés automatiquement.",
-      profileHint: "Le guide adapte ses explications à votre profil d'apprentissage.",
+      profileHint: "Le guide peut suggérer un parcours selon votre profil pédagogique.",
       profileLink: "Compléter mon profil",
     },
   },
@@ -154,7 +154,7 @@ export const guide = defineMessages({
       intro:
         "Ask your questions about the courses, the glossary or how to use Aurevia Horizon. The guide explains; it never tells you what to buy or sell.",
       notAdvice:
-        "AI-generated answers for educational purposes: they may contain mistakes. This is not personalised investment advice. Check tax and regulatory rules with official sources.",
+        "Educational answers come from reviewed content; AI may only route to that content. This is not personalised investment advice. Check tax and regulatory rules with official sources.",
       empty: "No conversation yet. Start with a question, or pick a suggestion.",
       suggestionsLabel: "Suggestions",
       suggestions: [
@@ -169,8 +169,8 @@ export const guide = defineMessages({
       sending: "The guide is thinking…",
       you: "You",
       guide: "Guide",
-      remaining: "Questions left today: {n} of {limit}",
-      quota: "You have asked your {limit} questions for today. The counter resets tomorrow.",
+      remaining: "Questions left in a rolling 24-hour window: {n} of {limit}",
+      quota: "You have used your {limit} questions in the last 24 hours. Capacity returns progressively.",
       busy: "The guide is very busy right now. Please try again a little later.",
       tooLong: "Your question is too long (1,000 characters maximum).",
       failed: "The guide could not answer. Your question was not counted: please try again.",
@@ -182,7 +182,7 @@ export const guide = defineMessages({
       clearConfirm: "Permanently delete your whole history with the guide?",
       cleared: "History cleared.",
       retention: "Your conversations are kept for 30 days, then deleted automatically.",
-      profileHint: "The guide adapts its explanations to your learning profile.",
+      profileHint: "The guide can suggest a learning path based on your learning profile.",
       profileLink: "Complete my profile",
     },
   },
@@ -246,7 +246,7 @@ export const guide = defineMessages({
       intro:
         "Haga sus preguntas sobre los cursos, el glosario o el uso de Aurevia Horizon. La guía explica; nunca le dice qué comprar o vender.",
       notAdvice:
-        "Respuestas generadas por una IA, con fines educativos: pueden contener errores. No es asesoramiento de inversión personalizado. Compruebe las normas fiscales y reglamentarias en las fuentes oficiales.",
+        "Respuestas educativas de contenido revisado; la IA solo puede orientar a dicho contenido. No es asesoramiento de inversión personalizado. Compruebe las normas fiscales y reglamentarias en las fuentes oficiales.",
       empty: "Todavía no hay conversación. Empiece con una pregunta o elija una sugerencia.",
       suggestionsLabel: "Sugerencias",
       suggestions: [
@@ -261,8 +261,8 @@ export const guide = defineMessages({
       sending: "La guía está pensando…",
       you: "Usted",
       guide: "Guía",
-      remaining: "Preguntas restantes hoy: {n} de {limit}",
-      quota: "Ya ha hecho sus {limit} preguntas de hoy. El contador se reinicia mañana.",
+      remaining: "Preguntas restantes en 24 horas móviles: {n} de {limit}",
+      quota: "Ha utilizado sus {limit} preguntas en las últimas 24 horas. El cupo se libera progresivamente.",
       busy: "La guía está muy solicitada en este momento. Inténtelo un poco más tarde.",
       tooLong: "Su pregunta es demasiado larga (1000 caracteres como máximo).",
       failed: "La guía no ha podido responder. Su pregunta no se ha contado: inténtelo de nuevo.",
@@ -274,7 +274,7 @@ export const guide = defineMessages({
       clearConfirm: "¿Borrar definitivamente todo el historial con la guía?",
       cleared: "Historial borrado.",
       retention: "Sus conversaciones se conservan 30 días y luego se borran automáticamente.",
-      profileHint: "La guía adapta sus explicaciones a su perfil de aprendizaje.",
+      profileHint: "La guía puede sugerir un recorrido según su perfil de aprendizaje.",
       profileLink: "Completar mi perfil",
     },
   },

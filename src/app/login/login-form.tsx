@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { LEGAL_UPDATED_AT } from "@/lib/legal/version";
 import { useActionState, useState } from "react";
 import { requestMagicLink, requestPasswordReset, signInWithPassword } from "./actions";
 import { initialActionState } from "@/lib/actions";
@@ -119,6 +121,10 @@ export function LoginForm({ next, startWithSignup = false }: { next: string; sta
         </label>
         <input id="link-email" name="email" type="email" required autoComplete="email" className="field" maxLength={254} />
       </div>
+      <label className="flex items-start gap-2 text-xs text-ink-soft">
+        <input type="checkbox" name="adult_terms" value={LEGAL_UPDATED_AT} required className="mt-1" />
+        <span>{L.acceptTerms} <Link href="/cgv" target="_blank" rel="noopener noreferrer" className="underline">{L.termsLink}</Link> · <Link href="/confidentialite" target="_blank" rel="noopener noreferrer" className="underline">{L.privacyLink}</Link></span>
+      </label>
       <FormMessage state={linkState} />
       <button type="submit" className={buttonClass}>
         {buttonClass === "btn" ? L.signupSubmit : L.submit}

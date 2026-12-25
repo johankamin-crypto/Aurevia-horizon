@@ -95,7 +95,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
         title: "1. Objet du service",
         paragraphs: [
           "Aurevia Horizon permet de tenir un journal d'investissement déclaratif, de consulter des fiches d'information sur des actifs, d'analyser le chevauchement de fonds, de suivre des cours d'éducation financière et, pour les abonnés, un programme intensif de 24 cours (un nouveau cours débloqué chaque semaine, chacun suivi d'un quiz).",
-          "Lorsqu'il est disponible, le guide pédagogique répond aux questions des membres à l'aide d'une intelligence artificielle. Ses réponses sont générées automatiquement, peuvent contenir des erreurs et ne constituent jamais un conseil en investissement.",
+          "Lorsqu'il est disponible, le guide pédagogique répond à partir de contenus éditoriaux prédéfinis ; une intelligence artificielle facultative peut sélectionner un contenu, sans produire de réponse libre. Il ne constitue pas un conseil en investissement.",
           "La rubrique Immobilier présente de façon factuelle des plateformes de financement participatif agréées et des projets publiés par elles. Certains liens vers ces plateformes sont des liens de parrainage : ils sont signalés par la mention « Publicité » et l'éditeur peut percevoir une récompense lorsqu'un membre s'inscrit par leur intermédiaire. Seules les informations de la plateforme font foi.",
           "Le service est purement informatif et pédagogique. Il ne fournit aucun conseil en investissement personnalisé, ne passe aucun ordre, ne détient aucun fonds et ne garantit aucun résultat financier. Les décisions d'investissement relèvent de la seule responsabilité du membre.",
         ],
@@ -190,7 +190,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
           "Contenus saisis par le membre : lignes du journal d'investissement déclaratif et leurs révisions, préférences d'alertes, progression dans les cours.",
           "Apprentissage : réponses au questionnaire de départ (point de départ, niveau ressenti), résultats des quiz, inscription et progression dans le programme intensif.",
           "Guide pédagogique (lorsqu'il est disponible) : les questions posées et les réponses générées. Merci de ne pas y saisir d'informations sensibles (santé, coordonnées bancaires, etc.).",
-          "Résumé du journal par le guide : pour les membres qui ont un journal, le guide reçoit à chaque question un résumé chiffré de leurs déclarations (versements mensuels déclarés par enveloppe et par devise, horizons, noms des fiches suivies, mois de la dernière note). Il ne reçoit jamais les thèses personnelles ni les critères de révision.",
+          "Résumé du journal par le guide : à la demande du membre, les montants déclarés sont calculés dans l’application par enveloppe et par devise, sans thèses personnelles ni critères de révision. Aucun résumé du journal ni historique de conversation n’est transmis au fournisseur IA.",
           "Paiement : identifiants client et d'abonnement attribués par le prestataire de paiement, statut des paiements. Les données de carte sont traitées uniquement par ce prestataire.",
           "Données techniques : journaux de connexion et de sécurité (dont l'adresse IP), compteurs anti-abus, historique d'envoi des e-mails.",
           "Le service ne demande aucune donnée relative à vos comptes bancaires ou titres réels.",
@@ -211,7 +211,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "Données du compte et contenus : pendant toute la durée du compte, puis supprimées dans un délai de 3 mois après la clôture du compte.",
           "Vous pouvez supprimer à tout moment et définitivement vos lignes de journal depuis votre espace.",
-          "Échanges avec le guide pédagogique : 30 jours, puis suppression automatique.",
+          "Échanges avec le guide pédagogique : 30 jours, puis suppression automatique ; métadonnées de consommation sans contenu (identifiant de compte, date, état) conservées 48 heures pour les quotas, distinctes de l’historique effaçable.",
           `Journaux techniques (événements de paiement traités, historique des alertes) : ${LOGS} jours.`,
           "Pièces comptables et factures : 10 ans (article L123-22 du Code de commerce).",
         ],
@@ -225,7 +225,7 @@ const fr: Record<LegalDocId, LegalDoc> = {
           `Paiement : ${host(HOSTS.stripe)}.`,
           `Envoi des e-mails : ${host(HOSTS.resend)}.`,
           `Limitation de débit (anti-abus) : ${host(HOSTS.upstash)}.`,
-          `Guide pédagogique (uniquement lorsqu'il est disponible) : passerelle d'IA de ${HOSTS.vercel.name}, puis modèle d'IA de ${host(HOSTS.anthropic)}. Seuls leur sont transmis le texte des questions, le contexte pédagogique nécessaire et, pour les membres qui ont un journal, le résumé chiffré décrit plus haut (sans thèses personnelles ni critères de révision). L'adresse e-mail et le nom du membre ne leur sont pas transmis.`,
+          `Routage IA facultatif (uniquement s’il est activé) : passerelle de ${HOSTS.vercel.name}, puis modèle de ${host(HOSTS.anthropic)}. Une question générale peut être transmise pour choisir un contenu pédagogique. Aucun résumé du journal, profil, historique de conversation, adresse e-mail ou nom de compte n’est ajouté à cet envoi. N’indiquez pas d’informations personnelles dans les questions.`,
         ],
       },
       {
@@ -315,7 +315,7 @@ const en: Record<LegalDocId, LegalDoc> = {
         title: "1. Purpose of the service",
         paragraphs: [
           "Aurevia Horizon lets members keep a self-reported investment journal, read information sheets on assets, analyse fund overlap, follow financial education courses and, for subscribers, an intensive programme of 24 lessons (a new lesson unlocked each week, each followed by a quiz).",
-          "When available, the learning guide answers members' questions using artificial intelligence. Its answers are generated automatically, may contain errors and never constitute investment advice.",
+          "When available, the learning guide replies from predefined editorial content; optional artificial intelligence may select that content without generating free-form answers. It does not provide investment advice.",
           "The Real estate section presents, factually, authorised crowdfunding platforms and the projects they publish. Some links to these platforms are referral links: they are marked “Advertising” and the publisher may receive a reward when a member signs up through them. Only the platform's own information is authoritative.",
           "The service is purely informative and educational. It provides no personalised investment advice, places no orders, holds no funds and guarantees no financial outcome. Investment decisions remain the member's sole responsibility.",
         ],
@@ -410,7 +410,7 @@ const en: Record<LegalDocId, LegalDoc> = {
           "Content entered by the member: self-reported investment journal lines and their reviews, alert preferences, course progress.",
           "Learning: answers to the starting questionnaire (starting point, self-assessed level), quiz results, enrolment and progress in the intensive programme.",
           "Learning guide (when available): the questions asked and the generated answers. Please do not enter sensitive information (health, bank details, etc.).",
-          "Journal summary by the guide: for members who have a journal, the guide receives with each question a figures-only summary of their entries (declared monthly contributions by account and currency, horizons, names of the information sheets followed, month of the latest note). It never receives personal theses or review criteria.",
+          "Journal summary by the guide: at the member’s request, declared amounts are calculated within the application by account and currency, without personal theses or review criteria. Neither journal summaries nor conversation history are sent to the AI provider.",
           "Payment: customer and subscription identifiers assigned by the payment provider, payment status. Card data is processed only by that provider.",
           "Technical data: sign-in and security logs (including IP address), anti-abuse counters, e-mail sending history.",
           "The service does not ask for any data about your actual bank or securities accounts.",
@@ -431,7 +431,7 @@ const en: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "Account data and content: for as long as the account exists, then deleted within 3 months of account closure.",
           "You can permanently delete your journal lines at any time from your area.",
-          "Conversations with the learning guide: 30 days, then automatically deleted.",
+          "Conversations with the learning guide: 30 days, then automatically deleted; content-free usage metadata (account identifier, date, state) are kept for 48 hours for quotas, separately from deletable history.",
           `Technical logs (processed payment events, alert history): ${LOGS} days.`,
           "Accounting records and invoices: 10 years (Article L123-22 of the French Commercial Code).",
         ],
@@ -445,7 +445,7 @@ const en: Record<LegalDocId, LegalDoc> = {
           `Payment: ${host(HOSTS.stripe)}.`,
           `E-mail delivery: ${host(HOSTS.resend)}.`,
           `Rate limiting (anti-abuse): ${host(HOSTS.upstash)}.`,
-          `Learning guide (only when available): AI gateway of ${HOSTS.vercel.name}, then AI model of ${host(HOSTS.anthropic)}. Only the text of the questions, the necessary learning context and, for members who have a journal, the figures-only summary described above (without personal theses or review criteria) are sent to them. The member's email address and name are not sent to them.`,
+          `Optional AI routing (only when enabled): gateway of ${HOSTS.vercel.name}, then model of ${host(HOSTS.anthropic)}. A general question may be sent to select educational content. No journal summary, profile, conversation history, account email or name is added to that request. Do not enter personal information in questions.`,
         ],
       },
       {
@@ -535,7 +535,7 @@ const es: Record<LegalDocId, LegalDoc> = {
         title: "1. Objeto del servicio",
         paragraphs: [
           "Aurevia Horizon permite llevar un diario de inversión declarativo, consultar fichas informativas sobre activos, analizar el solapamiento de fondos, seguir cursos de educación financiera y, para los suscriptores, un programa intensivo de 24 lecciones (una nueva lección desbloqueada cada semana, cada una seguida de un cuestionario).",
-          "Cuando está disponible, la guía pedagógica responde a las preguntas de los miembros mediante inteligencia artificial. Sus respuestas se generan automáticamente, pueden contener errores y nunca constituyen asesoramiento de inversión.",
+          "Cuando está disponible, la guía pedagógica responde a partir de contenidos editoriales predefinidos; la inteligencia artificial opcional puede seleccionar contenidos, sin generar respuestas libres. No constituye asesoramiento de inversión.",
           "La sección Inmobiliario presenta de forma objetiva plataformas de financiación participativa autorizadas y los proyectos que publican. Algunos enlaces a estas plataformas son enlaces de recomendación: se señalan con la mención «Publicidad» y el editor puede recibir una recompensa cuando un miembro se registra a través de ellos. Solo la información de la plataforma es determinante.",
           "El servicio es puramente informativo y pedagógico. No presta asesoramiento de inversión personalizado, no transmite órdenes, no custodia fondos y no garantiza ningún resultado financiero. Las decisiones de inversión son responsabilidad exclusiva del miembro.",
         ],
@@ -630,7 +630,7 @@ const es: Record<LegalDocId, LegalDoc> = {
           "Contenidos introducidos por el miembro: líneas del diario de inversión declarativo y sus revisiones, preferencias de alertas, progreso en los cursos.",
           "Aprendizaje: respuestas al cuestionario inicial (punto de partida, nivel percibido), resultados de los cuestionarios, inscripción y progreso en el programa intensivo.",
           "Guía pedagógica (cuando está disponible): las preguntas planteadas y las respuestas generadas. Le rogamos que no introduzca información sensible (salud, datos bancarios, etc.).",
-          "Resumen del diario por la guía: para los miembros que tienen un diario, la guía recibe con cada pregunta un resumen numérico de sus declaraciones (aportaciones mensuales declaradas por cuenta y por divisa, horizontes, nombres de las fichas seguidas, mes de la última nota). Nunca recibe las tesis personales ni los criterios de revisión.",
+          "Resumen del diario por la guía: a petición del miembro, los importes declarados se calculan en la aplicación por cuenta y divisa, sin tesis personales ni criterios de revisión. No se envían al proveedor de IA resúmenes ni historial de conversación.",
           "Pago: identificadores de cliente y de suscripción asignados por el proveedor de pagos, estado de los pagos. Los datos de tarjeta los trata únicamente ese proveedor.",
           "Datos técnicos: registros de acceso y de seguridad (incluida la dirección IP), contadores antiabuso, historial de envío de correos.",
           "El servicio no solicita ningún dato sobre sus cuentas bancarias o de valores reales.",
@@ -651,7 +651,7 @@ const es: Record<LegalDocId, LegalDoc> = {
         paragraphs: [
           "Datos de la cuenta y contenidos: mientras exista la cuenta; después se suprimen en un plazo de 3 meses tras su cierre.",
           "Puede suprimir definitivamente las líneas de su diario en cualquier momento desde su espacio.",
-          "Conversaciones con la guía pedagógica: 30 días; después se suprimen automáticamente.",
+          "Conversaciones con la guía pedagógica: 30 días; después se suprimen automáticamente. Los metadatos de consumo sin contenido (identificador de cuenta, fecha, estado) se conservan 48 horas para los cupos, separados del historial borrable.",
           `Registros técnicos (eventos de pago procesados, historial de alertas): ${LOGS} días.`,
           "Documentos contables y facturas: 10 años (artículo L123-22 del Código de Comercio francés).",
         ],
@@ -665,7 +665,7 @@ const es: Record<LegalDocId, LegalDoc> = {
           `Pago: ${host(HOSTS.stripe)}.`,
           `Envío de correos: ${host(HOSTS.resend)}.`,
           `Limitación de frecuencia (antiabuso): ${host(HOSTS.upstash)}.`,
-          `Guía pedagógica (solo cuando está disponible): pasarela de IA de ${HOSTS.vercel.name} y, después, modelo de IA de ${host(HOSTS.anthropic)}. Solo se les transmiten el texto de las preguntas, el contexto pedagógico necesario y, para los miembros que tienen un diario, el resumen numérico descrito más arriba (sin tesis personales ni criterios de revisión). No se les transmiten la dirección de correo ni el nombre del miembro.`,
+          `Enrutamiento de IA opcional (solo cuando está activado): pasarela de ${HOSTS.vercel.name} y modelo de ${host(HOSTS.anthropic)}. Una pregunta general puede enviarse para seleccionar contenidos educativos. No se añade el resumen del diario, el perfil, el historial, el correo ni el nombre de la cuenta. No introduzca datos personales en las preguntas.`,
         ],
       },
       {

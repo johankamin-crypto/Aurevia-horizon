@@ -36,11 +36,11 @@ Configurer le **Customer Portal** dans le dashboard Stripe (plans autorisés, r�
 
 ```
 supabase/
-  migrations/20261217000001_brique1_init.sql   10 tables, contraintes, index, RLS, fonctions
-  migrations/20261217000002_brique2_catalog.sql   vocabulaires, colonnes fiches, workflow éditorial audité
-  migrations/20261217000003_brique3_learning.sql  onboarding, quiz express, progression idempotente
-  migrations/20261217000004_brique4_alerts.sql    file d'alertes, rituel mensuel par fuseau, exclusions e-mail
-  migrations/20261217000005_brique5_overlap.sql   audit des compositions, totaux du journal filtrés
+  migrations/20261222014458_brique1_init.sql   10 tables, contraintes, index, RLS, fonctions
+  migrations/20261222014546_brique2_catalog.sql   vocabulaires, colonnes fiches, workflow éditorial audité
+  migrations/20261222014609_brique3_learning.sql  onboarding, quiz express, progression idempotente
+  migrations/20261222014720_brique4_alerts.sql    file d'alertes, rituel mensuel par fuseau, exclusions e-mail
+  migrations/20261222014735_brique5_overlap.sql   audit des compositions, totaux du journal filtrés
   seed.sql                                     données [DÉMO], aucun chiffre réel
   tests/                                       stub Supabase + tests de sécurité SQL
 src/
@@ -115,7 +115,7 @@ Contrôles anti-code fantôme : `docs/controle-anti-code-fantome.md` (Brique 1) 
 - **Gratuit en permanence** : 8 cours, quiz, progression, glossaire, onboarding, catalogue (filtres de base + synthèse), signalements. Aucune garde de plan sur ces routes (vérifié par test).
 - **Payant** : filtres avancés du catalogue, dossier complet (niveau 2), Journal et révisions, overlap, alertes e-mail.
 - **Serveur** : `requireFeature(feature, next)` sur les pages, `checkFeature()` dans les server actions, `requireTier()` pour un plan minimal. Sans droit → `/upgrade?feature=…&next=…` (accessible à tout membre connecté, ne redirige jamais automatiquement : aucune boucle).
-- **Base** (migration `20261217000006_step6_paid_access.sql`, justifiée : un jeton Supabase permet d'appeler l'API sans passer par l'app) : politiques RLS **restrictives** ajoutées (écriture journal/révisions, lecture des dossiers) ; planificateur, événements et `claim_alert_batch(entitled)` filtrés par plan. Lecture et suppression de ses données restent possibles en free.
+- **Base** (migration `20261222014814_step6_paid_access.sql`, justifiée : un jeton Supabase permet d'appeler l'API sans passer par l'app) : politiques RLS **restrictives** ajoutées (écriture journal/révisions, lecture des dossiers) ; planificateur, événements et `claim_alert_batch(entitled)` filtrés par plan. Lecture et suppression de ses données restent possibles en free.
 - **Passage direct au payant** : `/upgrade` (offre unique : 9,99 €/mois ou 119,88 €/an, Stripe Checkout) depuis la formation, l'onboarding et `/account`, sans terminer les cours. Les prix affichés doivent correspondre aux prix Stripe.
 - **Repassage en free** : données conservées, non modifiables, alertes suspendues ; suppression volontaire possible depuis `/upgrade`.
 
@@ -127,7 +127,7 @@ Contrôles anti-code fantôme : `docs/controle-anti-code-fantome.md` (Brique 1) 
 - **Formation** : 8 cours, quiz, quiz express, glossaire traduits (`src/lib/learn/i18n/`) ; seuls les textes changent, jamais les identifiants ni la correction.
 - **Fiches** : contenu éditorial en base affiché tel quel, avec la mention « Contenu disponible en français uniquement » et l'attribut `lang="fr"`.
 - **E-mails** : bienvenue, récapitulatif mensuel, brief, événements dans la langue du profil (`claim_alert_batch` renvoie `locale`, repli `fr`).
-- **Migration** `20261217000007_step7_i18n.sql` (justifiée : les crons d'e-mails n'ont ni cookie ni navigateur ; le détecteur d'injonctions ne couvrait que le français).
+- **Migration** `20261222014847_step7_i18n.sql` (justifiée : les crons d'e-mails n'ont ni cookie ni navigateur ; le détecteur d'injonctions ne couvrait que le français).
 
 ## Déploiement de préproduction
 

@@ -1,4 +1,4 @@
-import { aiFeaturesEnabled } from "@/lib/agent/availability";
+import { realEstateScanEnabled } from "@/lib/agent/availability";
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import { optionalServerEnv } from "@/lib/env.server";
@@ -108,12 +108,13 @@ const jobs: Record<string, () => Promise<JobResult>> = {
 
   /** Envoi par lots des alertes en file (idempotent, débit limité, reprise des bloquées). */
   async "alerts-dispatch"() {
+    if (optionalServerEnv("OUTBOUND_EMAIL_ENABLED") !== "true") return { skipped: "outbound_email_disabled" };
     return { ...(await runDispatch({ timeBudgetMs: 45_000 })) };
   },
 
   /** Repérage des projets immobiliers (Bricks, Tantiem) : brouillons seulement, publiés par l'admin. */
   async "realestate-scan"() {
-    if (!aiFeaturesEnabled()) return { skipped: "ai_features_disabled" };
+    if (!realEstateScanEnabled()) return { skipped: "ai_features_disabled" };
     return { platforms: await runRealEstateScan() };
   },
 

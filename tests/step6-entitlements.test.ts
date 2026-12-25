@@ -173,7 +173,7 @@ test("alertes : compte repassé en free => alerte en file annulée (plan_free) ;
 // ------------------------------------------------------------------ cohérence SQL / TS
 
 test("migration 006 : même règle de droit qu'en TypeScript et politiques restrictives présentes", () => {
-  const sql = readFileSync("supabase/migrations/20261217000006_step6_paid_access.sql", "utf8");
+  const sql = readFileSync("supabase/migrations/20261222014814_step6_paid_access.sql", "utf8");
   assert.match(sql, /p\.role = 'admin'/);
   assert.match(sql, /subscription_status in \('active', 'trialing', 'past_due'\)/);
   assert.match(sql, /subscription_tier in \('investor', 'pro'\)/);

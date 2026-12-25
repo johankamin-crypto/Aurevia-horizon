@@ -7,7 +7,7 @@ Vérifications exécutées : 152 assertions SQL sur PostgreSQL 16 (9 nouvelles),
 
 | Volet | Fichiers |
 |---|---|
-| Migration | `supabase/migrations/20261217000005_brique5_overlap.sql` |
+| Migration | `supabase/migrations/20261222014735_brique5_overlap.sql` |
 | Tests SQL | `supabase/tests/50_brique5_tests.sql` |
 | Tests unitaires | `tests/brique5-overlap.test.ts`, `tests/brique5-filters.test.ts` |
 | Calcul d'overlap | `src/lib/overlap/compute.ts` (pur), `src/lib/overlap/service.ts` (cache, lecture) |

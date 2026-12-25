@@ -103,15 +103,22 @@ end $$;
 reset role;
 update public.asset_details set thesis_summary = null where asset_id = '00000000-0000-4000-8000-000000000003' and thesis_summary = 'Strong fundamentals, buy now.';
 
--- La langue n'apparaît dans aucune autre table et la RLS existante est inchangée
-do $$ begin
-  if exists (select 1 from information_schema.columns where table_schema = 'public' and column_name = 'locale' and table_name <> 'profiles') then
+-- Inventaire exact du schéma final et RLS, sans effacer le contrôle historique.
+do $$
+declare expected text[]:=array['admin_audit_logs','agent_messages','agent_usage_events','alerts_log','anomaly_reports','asset_details','assets','billing_checkout_intents','billing_events','billing_state_observations','intensive_enrollments','intensive_progress','investment_journal_entries','journal_reviews','learning_profiles','learning_progress','profiles','real_estate_projects','reference_instruments'];
+  actual text[];
+begin
+  if exists (select 1 from information_schema.columns where table_schema='public' and column_name='locale' and table_name<>'profiles') then
     raise exception 'ÉCHEC colonne locale inattendue';
   end if;
-  if (select count(*) from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE') <> 10 then
-    raise exception 'ÉCHEC : le schéma public doit compter exactement 10 tables';
+  select array_agg(c.relname::text order by c.relname::text) into actual
+  from pg_class c join pg_namespace n on n.oid=c.relnamespace
+  where n.nspname='public' and c.relkind='r';
+  if actual is distinct from expected then raise exception 'ÉCHEC inventaire du schéma : %',actual; end if;
+  if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity) then
+    raise exception 'ÉCHEC table publique sans RLS';
   end if;
-  raise notice 'OK           schéma : 10 tables, langue uniquement sur profiles';
+  raise notice 'OK inventaire exact 19 tables, toutes RLS';
 end $$;
 
 \echo '=== Tests Étape 7 : OK ==='

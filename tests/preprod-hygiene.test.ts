@@ -69,23 +69,26 @@ test("arborescence : aucun fichier sensible ni secret en dur avant le premier pu
   }
 });
 
-test("migrations : 14 fichiers, numérotés sans trou, dans l'ordre attendu", () => {
+test("migrations : 17 fichiers, historiques et additifs, dans l'ordre attendu", () => {
   const migrations = readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql")).sort();
   assert.deepEqual(migrations, [
-    "20261217000001_brique1_init.sql",
-    "20261217000002_brique2_catalog.sql",
-    "20261217000003_brique3_learning.sql",
-    "20261217000004_brique4_alerts.sql",
-    "20261217000005_brique5_overlap.sql",
-    "20261217000006_step6_paid_access.sql",
-    "20261217000007_step7_i18n.sql",
-    "20261223000008_reference_instruments.sql",
-    "20261223000009_reference_eu_brvm_pea.sql",
-    "20261223000010_reference_us_equities.sql",
-    "20261224000011_learning_profile_agent.sql",
-    "20261224000012_real_estate_projects.sql",
-    "20261224000013_intensive_program.sql",
-    "20261224000014_agent_quota_by_plan.sql",
+    "20261222014458_brique1_init.sql",
+    "20261222014546_brique2_catalog.sql",
+    "20261222014609_brique3_learning.sql",
+    "20261222014720_brique4_alerts.sql",
+    "20261222014735_brique5_overlap.sql",
+    "20261222014814_step6_paid_access.sql",
+    "20261222014847_step7_i18n.sql",
+    "20261223030605_reference_instruments.sql",
+    "20261223033330_reference_eu_brvm_pea.sql",
+    "20261223033948_reference_us_equities.sql",
+    "20261224041932_learning_profile_agent.sql",
+    "20261224044823_real_estate_projects.sql",
+    "20261224050857_intensive_program.sql",
+    "20261224203507_agent_quota_by_plan.sql",
+    "20261225034210_garba_agent_quota_v3.sql",
+    "20261225034600_garba_checkout_reservation.sql",
+    "20261225035233_garba_stripe_observation_order.sql",
   ]);
   const seed = readFileSync("supabase/seed.sql", "utf8");
   assert.doesNotMatch(seed, /auth\.users/, "le seed ne crée aucun compte");
@@ -112,7 +115,7 @@ test("vercel.json : déployable sur l'offre Hobby (aucune tâche planifiée plus
 });
 
 test("migration 008 : référentiel en lecture seule pour les membres, ajout au journal réservé au payant", () => {
-  const sql = readFileSync("supabase/migrations/20261223000008_reference_instruments.sql", "utf8");
+  const sql = readFileSync("supabase/migrations/20261223030605_reference_instruments.sql", "utf8");
   assert.match(sql, /alter table public\.reference_instruments enable row level security/);
   assert.match(sql, /create policy reference_instruments_read\s+on public\.reference_instruments for select/);
   assert.doesNotMatch(sql, /for (insert|update|delete|all)/i, "aucune politique d'écriture pour les membres");
@@ -123,7 +126,7 @@ test("migration 008 : référentiel en lecture seule pour les membres, ajout au 
 });
 
 test("migration 009 : marquage PEA réservé aux admins et tracé, ajout au journal par identifiant", () => {
-  const sql = readFileSync("supabase/migrations/20261223000009_reference_eu_brvm_pea.sql", "utf8");
+  const sql = readFileSync("supabase/migrations/20261223033330_reference_eu_brvm_pea.sql", "utf8");
   assert.match(sql, /function public\.admin_set_reference_pea\(p_id uuid, p_value boolean\)[\s\S]*if not public\.is_admin\(\)/);
   assert.match(sql, /log_admin_action\('reference\.pea_change'/);
   assert.match(sql, /check \(not pea_eligible or market = 'EU'\)/);
@@ -135,7 +138,7 @@ test("migration 009 : marquage PEA réservé aux admins et tracé, ajout au jour
 });
 
 test("migration 011 : questionnaire sans données financières, agent sans écriture directe, quota en base", () => {
-  const sql = readFileSync("supabase/migrations/20261224000011_learning_profile_agent.sql", "utf8");
+  const sql = readFileSync("supabase/migrations/20261224041932_learning_profile_agent.sql", "utf8");
   // Le questionnaire ne stocke ni revenus, ni patrimoine, ni goût du risque
   const tableDef = /create table public\.learning_profiles \(([\s\S]*?)\n\);/.exec(sql)?.[1] ?? "";
   assert.ok(tableDef.includes("knowledge") && tableDef.includes("situation"));
@@ -160,7 +163,7 @@ test("migration 011 : questionnaire sans données financières, agent sans écri
 });
 
 test("migration 012 : projets immobiliers en brouillon, publication par l'admin seulement, contrôle anti-injonction", () => {
-  const sql = readFileSync("supabase/migrations/20261224000012_real_estate_projects.sql", "utf8");
+  const sql = readFileSync("supabase/migrations/20261224044823_real_estate_projects.sql", "utf8");
   assert.match(sql, /alter table public\.real_estate_projects enable row level security/);
   assert.match(sql, /using \(status = 'published' or public\.is_admin\(\)\)/);
   assert.match(sql, /revoke all on public\.real_estate_projects from anon, authenticated;\s*grant select on public\.real_estate_projects to authenticated;/);
@@ -174,7 +177,7 @@ test("migration 012 : projets immobiliers en brouillon, publication par l'admin 
 });
 
 test("migration 013 : formation intensive réservée aux abonnés, écriture par le serveur seulement", () => {
-  const sql = readFileSync("supabase/migrations/20261224000013_intensive_program.sql", "utf8");
+  const sql = readFileSync("supabase/migrations/20261224050857_intensive_program.sql", "utf8");
   assert.match(sql, /alter table public\.intensive_enrollments enable row level security/);
   assert.match(sql, /alter table public\.intensive_progress enable row level security/);
   assert.match(sql, /revoke all on public\.intensive_progress from anon, authenticated;/);

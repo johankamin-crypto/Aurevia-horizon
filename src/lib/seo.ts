@@ -50,7 +50,7 @@ export function isIndexableHost(appUrl: string): boolean {
   if (host === "localhost" || host.endsWith(".localhost")) return false;
   if (host.endsWith(".vercel.app")) return false;
   if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || host.includes(":")) return false;
-  return host.includes(".");
+  return host === "horizon.aureviabuild.fr" && !url.port;
 }
 
 /** Adresse absolue d'une page publique. */

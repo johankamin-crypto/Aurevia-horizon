@@ -74,7 +74,7 @@ test("pages légales : nom suivi de « EI », formulaire de rétractation, rappe
 });
 
 test("paiement : Checkout en euros uniquement (pas de conversion de devise par Stripe)", () => {
-  const src = readFileSync("src/app/(member)/account/actions.ts", "utf8");
+  const src = readFileSync("src/lib/billing/checkout.ts", "utf8");
   assert.match(src, /adaptive_pricing:\s*\{\s*enabled:\s*false\s*\}/);
 });
 

@@ -12,7 +12,8 @@ import { priceIdFor } from "@/lib/stripe/plans";
 import { publicEnv } from "@/lib/env.public";
 import { ConfigError } from "@/lib/env.server";
 import { rateLimit } from "@/lib/connectors/rate-limit";
-import { checkoutIdempotencyKey } from "@/lib/billing/idempotency";
+import { checkoutMode, assertPrice, reservedCheckout } from "@/lib/billing/checkout";
+import { LEGAL_UPDATED_AT } from "@/lib/legal/version";
 import { captureError } from "@/lib/connectors/monitoring";
 import { userMessageForDbError } from "@/lib/db/errors";
 import { fieldErrors, profileSettingsSchema } from "@/lib/domain/schemas";
@@ -26,6 +27,7 @@ const checkoutSchema = z.object({
   // Écran d'origine (retour après Stripe) et page à rouvrir ensuite — liste blanche + chemin interne
   origin: z.enum(["account", "upgrade"]).default("account"),
   next: z.string().max(500).optional(),
+  terms: z.literal(LEGAL_UPDATED_AT),
 });
 
 /** Crée (une seule fois) le client Stripe et l'enregistre côté serveur (service role). */
@@ -41,17 +43,19 @@ async function ensureStripeCustomer(profile: ProfileRow): Promise<string> {
   );
 
   const admin = createSupabaseAdminClient();
-  const { data } = await admin
+  const { data, error } = await admin
     .from("profiles")
     .update({ stripe_customer_id: customer.id })
     .eq("id", profile.id)
     .is("stripe_customer_id", null)
     .select("stripe_customer_id");
+  if (error) throw error;
   if (data && data.length === 1) return customer.id;
 
   // Course perdue : un autre appel a déjà enregistré un client
-  const { data: fresh } = await admin.from("profiles").select("stripe_customer_id").eq("id", profile.id).single();
-  return (fresh?.stripe_customer_id as string | null) ?? customer.id;
+  const { data: fresh, error: freshError } = await admin.from("profiles").select("stripe_customer_id").eq("id", profile.id).single();
+  if (freshError || !fresh?.stripe_customer_id) throw freshError ?? new Error("BILLING_CUSTOMER_NOT_PERSISTED");
+  return fresh.stripe_customer_id as string;
 }
 
 export async function startCheckout(formData: FormData): Promise<void> {
@@ -72,32 +76,22 @@ export async function startCheckout(formData: FormData): Promise<void> {
     return openBillingPortal();
   }
 
-  let url: string | null = null;
+  const mode = checkoutMode();
+  if (!mode) redirect(`${base}?billing=not_configured${nextParam}`);
+  let outcome: Awaited<ReturnType<typeof reservedCheckout>>;
   try {
+    const priceId = priceIdFor(tier, interval);
+    await assertPrice(priceId, interval, mode);
     const customerId = await ensureStripeCustomer(profile);
     const locale = profile.locale === "en" || profile.locale === "es" ? profile.locale : "fr";
-    // Double-clic, deux onglets ou rafale : mêmes paramètres => même clé => Stripe renvoie la même session
-    const idempotencyKey = checkoutIdempotencyKey(profile.id, { customerId, tier, interval, origin, next: nextParam, locale });
-    const session = await getStripe().checkout.sessions.create({
-      mode: "subscription",
-      customer: customerId,
-      client_reference_id: profile.id,
-      line_items: [{ price: priceIdFor(tier, interval), quantity: 1 }],
-      subscription_data: { metadata: { supabase_user_id: profile.id } },
-      allow_promotion_codes: true,
-      // Paiement en euros uniquement : prix TTC des CGV, sans conversion de devise par Stripe
-      adaptive_pricing: { enabled: false },
-      locale,
-      success_url: `${publicEnv.appUrl}${base}?checkout=success${nextParam}`,
-      cancel_url: `${publicEnv.appUrl}${base}?checkout=cancel${nextParam}`,
-    }, { idempotencyKey });
-    url = session.url;
+    outcome = await reservedCheckout({ userId: profile.id, customerId, priceId, interval, locale, mode });
   } catch (error) {
     captureError(error, { action: "startCheckout" });
     redirect(error instanceof ConfigError ? `${base}?billing=not_configured${nextParam}` : `${base}?billing=error${nextParam}`);
   }
-  if (!url) redirect(`${base}?billing=error${nextParam}`);
-  redirect(url);
+  if (outcome.kind === "portal") return openBillingPortal();
+  if (outcome.kind === "url") redirect(outcome.url);
+  redirect(`${base}?billing=${outcome.kind === "disabled" ? "not_configured" : "pending_checkout"}${nextParam}`);
 }
 
 export async function openBillingPortal(): Promise<void> {

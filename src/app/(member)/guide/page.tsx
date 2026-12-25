@@ -13,24 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.guide.chat.metaTitle };
 }
 
-/** Début de la journée en cours dans le fuseau du membre (affichage du compteur ; la base fait foi). */
-function startOfDayIso(timeZone: string): string {
-  const now = new Date();
-  try {
-    const parts = Object.fromEntries(
-      new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
-        .formatToParts(now)
-        .map((p) => [p.type, p.value]),
-    );
-    const localAsUtc = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day), Number(parts.hour), Number(parts.minute), Number(parts.second));
-    const offset = localAsUtc - now.getTime();
-    const localMidnightAsUtc = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
-    return new Date(localMidnightAsUtc - offset).toISOString();
-  } catch {
-    return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())).toISOString();
-  }
-}
-
 export default async function GuidePage() {
   const { profile } = await requireUser("/guide");
   const { t } = await getI18n();
@@ -62,15 +44,16 @@ export default async function GuidePage() {
   const supabase = await createSupabaseServerClient();
 
   const since = new Date(Date.now() - AGENT_RETENTION_DAYS * 86_400_000).toISOString();
-  const [messagesRes, todayRes, learningRes] = await Promise.all([
-    supabase.from("agent_messages").select("id, role, content, flagged").gte("created_at", since).order("id", { ascending: false }).limit(60),
-    supabase.from("agent_messages").select("id", { count: "exact", head: true }).eq("role", "user").gte("created_at", startOfDayIso(profile.timezone || "Europe/Paris")),
-    supabase.from("learning_profiles").select("user_id").maybeSingle(),
+  const [messagesRes, quotaRes, learningRes] = await Promise.all([
+    supabase.from("agent_messages").select("id, role, content, flagged").eq("user_id",profile.id).gte("created_at", since).order("id", { ascending: false }).limit(60),
+    supabase.rpc("agent_usage_summary_v3"),
+    supabase.from("learning_profiles").select("user_id").eq("user_id",profile.id).maybeSingle(),
   ]);
 
   const messages = ((messagesRes.data ?? []) as GuideMessage[]).reverse();
   const dailyLimit = agentDailyLimit(profile);
-  const remaining = Math.max(0, dailyLimit - (todayRes.count ?? 0));
+  const quota = quotaRes.data as { remaining?: number } | null;
+  const remaining = quotaRes.error ? 0 : Math.max(0, Math.min(dailyLimit, quota?.remaining ?? 0));
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
