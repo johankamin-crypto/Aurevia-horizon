@@ -11,6 +11,7 @@ import { NavLink, TabBar } from "@/components/nav-link";
 import { aiFeaturesEnabled } from "@/lib/agent/availability";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { getI18n } from "@/lib/i18n/server";
+import { optionalServerEnv } from "@/lib/env.server";
 import { publicEnv } from "@/lib/env.public";
 import { isIndexableHost, OG_LOCALE, SITE_NAME, siteUrl } from "@/lib/seo";
 
@@ -19,7 +20,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getI18n();
-  const indexable = isIndexableHost(publicEnv.appUrl);
+  const indexable = isIndexableHost(publicEnv.appUrl) && optionalServerEnv("PUBLIC_INDEXING_ENABLED")==="true";
   return {
     metadataBase: siteUrl(publicEnv.appUrl),
     title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },

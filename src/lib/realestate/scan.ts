@@ -3,6 +3,7 @@ import { generateText, Output } from "ai";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { captureError } from "@/lib/connectors/monitoring";
 import { findPrescriptiveTerms } from "@/lib/domain/compliance";
+import { realEstateScanEnabled } from "@/lib/agent/availability";
 import { AGENT_MODEL } from "@/lib/agent/config";
 import { PLATFORMS, REAL_ESTATE_PLATFORMS, extractProjectUrls, htmlToText, isDisallowed, type PlatformInfo } from "./sources";
 import { buildDraftInstructions, projectDraftSchema } from "./draft";
@@ -28,24 +29,31 @@ export interface ScanResult {
 }
 
 async function fetchText(url: string): Promise<string | null> {
+  const target=new URL(url);
+  if(target.protocol!=="https:"||!["www.bricks.co","www.tantiem.com"].includes(target.hostname)||target.username||target.password||target.port)return null;
   const res = await fetch(url, {
     headers: { "user-agent": USER_AGENT, accept: "text/html,text/plain" },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-    redirect: "follow",
+    redirect: "error",
     cache: "no-store",
   });
-  if (!res.ok) return null;
-  return res.text();
+  if (!res.ok || !res.body) return null;
+  const reader=res.body.getReader(), chunks:Uint8Array[]=[];let total=0;
+  try {
+    while(true){const {done,value}=await reader.read();if(done)break;
+      total+=value.byteLength;if(total>1_000_000){await reader.cancel();return null;}chunks.push(value);}
+  }finally{reader.releaseLock();}
+  return Buffer.concat(chunks).toString("utf8");
 }
 
 async function robotsAllows(platform: PlatformInfo, urls: string[]): Promise<boolean> {
   try {
     const origin = new URL(platform.listingUrl).origin;
     const robots = await fetchText(`${origin}/robots.txt`);
-    if (!robots) return true;
+    if (!robots) return false;
     return urls.every((u) => !isDisallowed(robots, new URL(u).pathname));
   } catch {
-    return true;
+    return false;
   }
 }
 
@@ -124,6 +132,7 @@ async function scanPlatform(platform: PlatformInfo, maxNew: number): Promise<Sca
 }
 
 export async function runRealEstateScan(maxNewPerPlatform = 2): Promise<ScanResult[]> {
+  if (!realEstateScanEnabled()) return [];
   const results: ScanResult[] = [];
   for (const id of REAL_ESTATE_PLATFORMS) {
     try {

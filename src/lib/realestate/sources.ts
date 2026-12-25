@@ -91,18 +91,44 @@ export function htmlToText(html: string, maxChars = 12_000): string {
   return text.length > maxChars ? text.slice(0, maxChars) : text;
 }
 
-/** Règles robots.txt pour « * » : true si le chemin est interdit. */
+/** Politique conservatrice : tout Disallow d’un groupe applicable est respecté.
+ * Prend en compte les groupes multi-agents, wildcard et ancre finale.
+ * Les Allow n’annulent pas une interdiction (on préfère ne pas collecter).
+ */
 export function isDisallowed(robotsTxt: string, path: string): boolean {
-  let applies = false;
-  const disallow: string[] = [];
-  for (const raw of robotsTxt.split(/\r?\n/)) {
-    const line = raw.replace(/#.*/, "").trim();
-    const m = /^([a-z-]+)\s*:\s*(.*)$/i.exec(line);
-    if (!m) continue;
-    const key = m[1]!.toLowerCase();
-    const value = m[2]!.trim();
-    if (key === "user-agent") applies = value === "*" || value.toLowerCase().startsWith("aureviahorizonbot");
-    else if (key === "disallow" && applies && value) disallow.push(value);
+  let agents:string[]=[];let rulesStarted=false;
+  const disallow:string[]=[];
+  for(const raw of robotsTxt.split(/\r?\n/)){
+    const line=raw.replace(/#.*/,"").trim();
+    if(!line)continue;
+    const m=/^([a-z-]+)\s*:\s*(.*)$/i.exec(line);
+    if(!m)continue;
+    const key=m[1]!.toLowerCase(),value=m[2]!.trim();
+    if(key==="user-agent"){
+      if(rulesStarted){agents=[];rulesStarted=false;}
+      agents.push(value.toLowerCase());
+      continue;
+    }
+    if(key==="allow"||key==="disallow"){
+      rulesStarted=true;
+      if(key==="disallow"&&value&&agents.some(a=>a==="*"||a==="aureviahorizonbot"||a.startsWith("aureviahorizonbot/")))disallow.push(value);
+    }
   }
-  return disallow.some((rule) => path.startsWith(rule.replace(/\*$/, "")));
+  // Motif glob borné (ni regex arbitraire, ni backtracking exponentiel).
+  function glob(pattern:string,value:string):boolean{
+    let i=0,j=0,star=-1,matched=0;
+    while(i<value.length){
+      if(j<pattern.length&&pattern[j]!=="*"&&pattern[j]===value[i]){i++;j++;}
+      else if(pattern[j]==="*"){star=j++;matched=i;}
+      else if(star>=0){j=star+1;i=++matched;}
+      else return false;
+    }
+    while(pattern[j]==="*")j++;
+    return j===pattern.length;
+  }
+  return disallow.some(rule=>{
+    if(rule.length>2048||path.length>2048)return true;
+    const anchored=rule.endsWith("$"), body=anchored?rule.slice(0,-1):rule+"*";
+    return glob(body,path);
+  });
 }

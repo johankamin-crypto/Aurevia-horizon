@@ -9,3 +9,8 @@ import { optionalServerEnv } from "@/lib/env.server";
 export function aiFeaturesEnabled(): boolean {
   return optionalServerEnv("AI_FEATURES_ENABLED") === "true";
 }
+
+/** Le robot externe consomme du crédit et requiert une activation distincte. */
+export function realEstateScanEnabled(): boolean {
+  return aiFeaturesEnabled() && optionalServerEnv("AI_REAL_ESTATE_SCAN_ENABLED") === "true";
+}

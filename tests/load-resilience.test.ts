@@ -212,15 +212,17 @@ test("tableau de bord et guide : un seul aller-retour parallèle, sections facul
   const guide = read("src/app/(member)/guide/actions.ts");
   assert.doesNotMatch(guide, /hasOwnJournalEntries/);
   // Guide : quota réservé en base AVANT l'IA, délai borné, question rendue si l'IA échoue
-  assert.ok(guide.indexOf('rpc("agent_reserve_message_v2"') < guide.indexOf("generateText("));
-  assert.match(guide, /abortSignal: AbortSignal\.timeout\(AGENT_TIMEOUT_MS\)/);
-  assert.match(guide, /releaseAgentQuestion\(userId, questionId\)/);
+  assert.ok(guide.indexOf('await reserveAgentQuestion(') > 0 && guide.indexOf('await reserveAgentQuestion(') < guide.indexOf('await generateText('));
+  assert.match(guide, /abortSignal:\s*AbortSignal\.timeout\(Math\.min\(AGENT_TIMEOUT_MS,12000\)\)/);
+  assert.match(guide, /releaseAgentQuestion\(userId,\s*questionId\)/);
 });
 
 test("paiement et webhook : anti-doublon côté Stripe et côté base", () => {
   const account = read("src/app/(member)/account/actions.ts");
   assert.match(account, /idempotencyKey: `ah-customer-\$\{profile\.id\}`/);
-  assert.match(account, /\}, \{ idempotencyKey \}\);/);
+  const checkout=read("src/lib/billing/checkout.ts");
+  assert.match(read("src/lib/billing/checkout-orchestrator.ts"),/checkoutReservationKey\(a.attempt_id\)/);
+  assert.match(checkout,/\}, \{ idempotencyKey \}\)/);
   assert.match(account, /rateLimit\("billing", profile\.id\)/);
   assert.match(account, /effectiveTier\(profile\) !== "free" && profile\.stripe_subscription_id/);
   const webhook = read("src/app/api/webhooks/stripe/route.ts");

@@ -53,7 +53,7 @@ test("résumé : jamais de thèse personnelle ni de critère de révision", () =
   const src = readFileSync("src/lib/agent/facts.ts", "utf8").replace(/\/\*\*[\s\S]*?\*\//g, "");
   assert.doesNotMatch(src, /personal_thesis|personal_review_trigger/);
   const action = readFileSync("src/app/(member)/guide/actions.ts", "utf8");
-  const select = action.match(/from\("investment_journal_entries"\)\s*\.select\("([^"]+)"\)/);
+  const select = action.match(/from\("investment_journal_entries"\)\s*\.select\("([^"]+)"\s*(?:,|\))/);
   assert.ok(select, "lecture du journal trouvée");
   assert.doesNotMatch(select![1]!, /personal_thesis|personal_review_trigger|\*/);
 });
@@ -144,7 +144,7 @@ test("consignes : chaque page citée au guide existe dans l'application", () => 
 });
 
 // ------------------------------------------------------------------ droits
-test("droits : le guide lit tout avec le client de session ; la clé de service ne sert qu'à deux écritures", () => {
+test("droits : le guide lit tout avec le client de session ; la clé de service ne sert qu’aux réservations et écritures", () => {
   const action = readFileSync("src/app/(member)/guide/actions.ts", "utf8");
   assert.doesNotMatch(action, /createSupabaseAdminClient|supabase\/admin/);
   assert.match(action, /createSupabaseServerClient\(\)/);
@@ -152,6 +152,6 @@ test("droits : le guide lit tout avec le client de session ; la clé de service 
   const store = readFileSync("src/lib/agent/store.ts", "utf8");
   assert.match(store, /^import "server-only";/);
   const rpcs = [...store.matchAll(/\.rpc\("([a-z_0-9]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(rpcs, ["agent_save_reply", "agent_release_message"]);
+  assert.deepEqual(rpcs, ["agent_reserve_message_v3", "agent_save_reply_v3", "agent_release_message_v3"]);
   assert.doesNotMatch(store, /\.from\(/);
 });

@@ -4,12 +4,14 @@ import { createHash } from "node:crypto";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { optionalServerEnv } from "@/lib/env.server";
 import { publicEnv } from "@/lib/env.public";
 import { clientIp, rateLimit } from "@/lib/connectors/rate-limit";
 import { captureWarning } from "@/lib/connectors/monitoring";
 import { safeNextPath } from "@/lib/safe-redirect";
 import type { ActionState } from "@/lib/actions";
-import { getLocale } from "@/lib/i18n/server";
+import { LEGAL_UPDATED_AT } from "@/lib/legal/version";
+import { getI18n, getLocale } from "@/lib/i18n/server";
 
 const schema = z.object({
   email: z.email("Adresse e-mail invalide").max(254),
@@ -18,6 +20,8 @@ const schema = z.object({
 
 /** Connexion par lien magique. Réponse identique que le compte existe ou non (anti-énumération). */
 export async function requestMagicLink(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const { t } = await getI18n();
+  if(formData.get("adult_terms")!==LEGAL_UPDATED_AT) return {ok:false,message:t.common.login.termsRequired};
   const parsed = schema.safeParse({ email: formData.get("email"), next: formData.get("next") ?? undefined });
   if (!parsed.success) return { ok: false, message: "Adresse e-mail invalide." };
 
@@ -38,10 +42,10 @@ export async function requestMagicLink(_prev: ActionState, formData: FormData): 
     email,
     options: {
       emailRedirectTo: `${publicEnv.appUrl}/auth/callback?next=${encodeURIComponent(next)}`,
-      shouldCreateUser: true,
+      shouldCreateUser: optionalServerEnv("PUBLIC_SIGNUP_ENABLED")==="true",
       // Langue du visiteur : reprise par handle_new_user() à la création du compte (migration 007)
       // et disponible dans les modèles d'e-mail Supabase via {{ .Data.locale }}.
-      data: { locale: await getLocale() },
+      data: { locale: await getLocale(), declared_adult: true, declared_terms_version: LEGAL_UPDATED_AT },
     },
   });
   if (error) captureWarning("signInWithOtp a échoué", { status: error.status, code: error.code });

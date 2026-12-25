@@ -98,10 +98,10 @@ test("agent : le profil transmis ne contient que des données pédagogiques déc
   assert.match(s, /Cours déjà validés : 0\.1/);
 });
 
-test("agent : modèle via la passerelle et quota affiché = quota en base (v2 : 3 gratuit, 15 abonné)", () => {
+test("agent : modèle via la passerelle et quota affiché = quota en base (v3 : 3 gratuit, 15 abonné, registre séparé)", () => {
   assert.match(AGENT_MODEL, /^anthropic\//);
   assert.deepEqual(AGENT_DAILY_LIMITS, { free: 3, paid: 15 });
-  const sql = readFileSync("supabase/migrations/20261224000014_agent_quota_by_plan.sql", "utf8");
+  const sql = readFileSync("supabase/migrations/20261225034210_garba_agent_quota_v3.sql", "utf8");
   assert.match(sql, new RegExp(`c_free_limit\\s+constant integer := ${AGENT_DAILY_LIMITS.free};`));
   assert.match(sql, new RegExp(`c_paid_limit\\s+constant integer := ${AGENT_DAILY_LIMITS.paid};`));
   assert.match(sql, /public\.profile_has_paid_access\(v_uid\)/);
@@ -146,8 +146,8 @@ test("textes : questionnaire et guide traduits, sans question financière person
 test("agent : appel IA uniquement côté serveur, sans clé dans le code, quota réservé avant l'appel", () => {
   const actions = readFileSync("src/app/(member)/guide/actions.ts", "utf8");
   assert.match(actions, /^"use server";/);
-  assert.ok(actions.indexOf("agent_reserve_message") < actions.indexOf("generateText("), "réservation avant appel");
-  assert.match(actions, /agent_release_message/);
+  assert.ok(actions.indexOf("await reserveAgentQuestion(") < actions.indexOf("await generateText("), "réservation avant appel");
+  assert.match(actions, /releaseAgentQuestion/);
   assert.doesNotMatch(actions, /API_KEY|apiKey|sk-ant|NEXT_PUBLIC_/);
   const chat = readFileSync("src/app/(member)/guide/guide-chat.tsx", "utf8");
   assert.doesNotMatch(chat, /from "ai"|generateText/);
@@ -160,10 +160,10 @@ test("interrupteur IA : guide, bouton flottant, menu, robot et cron en pause tan
   const page = readFileSync("src/app/(member)/guide/page.tsx", "utf8");
   assert.ok(page.indexOf("if (!aiFeaturesEnabled())") < page.indexOf("createSupabaseServerClient()"), "page du guide");
   const action = readFileSync("src/app/(member)/guide/actions.ts", "utf8");
-  const reserveAt = action.indexOf('supabase.rpc("agent_reserve_message_v2"');
+  const reserveAt = action.indexOf('await reserveAgentQuestion(');
   assert.ok(reserveAt > 0 && action.indexOf("if (!aiFeaturesEnabled())") < reserveAt, "action du guide : pause avant toute réservation de quota");
   assert.match(readFileSync("src/app/(member)/layout.tsx", "utf8"), /aiFeaturesEnabled\(\) && \(/);
   assert.match(readFileSync("src/app/layout.tsx", "utf8"), /aiFeaturesEnabled\(\) && <NavLink href="\/guide">/);
-  assert.match(readFileSync("src/app/api/cron/[job]/route.ts", "utf8"), /if \(!aiFeaturesEnabled\(\)\) return \{ skipped: "ai_features_disabled" \}/);
-  assert.match(readFileSync("src/app/admin/immobilier/actions.ts", "utf8"), /if \(!aiFeaturesEnabled\(\)\) redirect/);
+  assert.match(readFileSync("src/app/api/cron/[job]/route.ts", "utf8"), /if \(!realEstateScanEnabled\(\)\) return \{ skipped: "ai_features_disabled" \}/);
+  assert.match(readFileSync("src/app/admin/immobilier/actions.ts", "utf8"), /if \(!realEstateScanEnabled\(\)\) redirect/);
 });

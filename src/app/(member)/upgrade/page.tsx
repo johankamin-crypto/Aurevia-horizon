@@ -7,6 +7,8 @@ import { getI18n } from "@/lib/i18n/server";
 import { safeNextPath } from "@/lib/safe-redirect";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { openBillingPortal, startCheckout } from "../account/actions";
+import { checkoutMode } from "@/lib/billing/checkout";
+import { LEGAL_UPDATED_AT } from "@/lib/legal/version";
 import { deleteMyJournalData } from "./actions";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,13 +25,17 @@ export async function generateMetadata(): Promise<Metadata> {
  * - Aucun prix inventé : Stripe affiche le prix et les conditions avant validation.
  */
 
-function CheckoutButton({ tier, interval, label, primary, next }: { tier: "investor" | "pro"; interval: "monthly" | "yearly"; label: string; primary?: boolean; next: string | null }) {
+function CheckoutButton({ tier, interval, label, primary, next, acceptLabel, termsLabel }: { tier: "investor" | "pro"; interval: "monthly" | "yearly"; label: string; primary?: boolean; next: string | null; acceptLabel: string; termsLabel: string }) {
   return (
     <form action={startCheckout}>
       <input type="hidden" name="tier" value={tier} />
       <input type="hidden" name="interval" value={interval} />
       <input type="hidden" name="origin" value="upgrade" />
       {next && <input type="hidden" name="next" value={next} />}
+      <label className="mb-2 flex items-start gap-2 text-xs">
+        <input type="checkbox" name="terms" value={LEGAL_UPDATED_AT} required className="mt-1" />
+        <span>{acceptLabel} <Link href="/cgv" target="_blank" rel="noopener noreferrer" className="underline">{termsLabel}</Link></span>
+      </label>
       <button type="submit" className={primary ? "btn w-full" : "btn-secondary w-full"}>
         {label}
       </button>
@@ -46,7 +52,8 @@ export default async function UpgradePage({
   const sp = await searchParams;
   const { t } = await getI18n();
   const U = t.account.upgrade;
-  const billing = sp.billing && sp.billing in t.account.billing ? t.account.billing[sp.billing as keyof typeof t.account.billing] : null;
+  const paymentEnabled=checkoutMode()!==null;
+  const billing = sp.billing && Object.hasOwn(t.account.billing,sp.billing) ? t.account.billing[sp.billing as keyof typeof t.account.billing] : null;
   const DELETE_MESSAGES: Record<string, { tone: "ok" | "warn"; text: string }> = {
     "1": { tone: "ok", text: U.deletedOk },
     confirm: { tone: "warn", text: U.deletedConfirm },
@@ -176,10 +183,11 @@ export default async function UpgradePage({
               {billing}
             </p>
           )}
-          {!hasAccess && (
+          {!hasAccess && !paymentEnabled && <p role="status" className="text-sm text-ink-soft">{t.account.billing.not_configured}</p>}
+          {!hasAccess && paymentEnabled && (
             <div className="grid gap-2 sm:grid-cols-2">
-              <CheckoutButton tier="investor" interval="monthly" label={U.investorMonthly} primary next={next} />
-              <CheckoutButton tier="investor" interval="yearly" label={U.investorYearly} next={next} />
+              <CheckoutButton tier="investor" interval="monthly" label={U.investorMonthly} primary next={next} acceptLabel={U.acceptTerms} termsLabel={U.termsLink} />
+              <CheckoutButton tier="investor" interval="yearly" label={U.investorYearly} next={next} acceptLabel={U.acceptTerms} termsLabel={U.termsLink} />
             </div>
           )}
           {situation === "paid" && profile.stripe_customer_id && (
