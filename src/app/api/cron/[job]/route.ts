@@ -147,6 +147,10 @@ export async function GET(request: Request, ctx: { params: Promise<{ job: string
   const { job } = await ctx.params;
   const run = Object.hasOwn(jobs, job) ? jobs[job] : undefined;
   if (!run) return NextResponse.json({ error: "unknown_job" }, { status: 404 });
+  // La configuration d’un planificateur ne doit jamais provoquer de travail avant le feu vert.
+  if (optionalServerEnv("CRON_JOBS_ENABLED") !== "true") {
+    return NextResponse.json({ job, ok: true, skipped: "cron_jobs_disabled" });
+  }
 
   const started = Date.now();
   try {

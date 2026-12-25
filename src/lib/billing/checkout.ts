@@ -4,17 +4,18 @@ import { optionalServerEnv } from "@/lib/env.server";
 import { publicEnv } from "@/lib/env.public";
 import { MEDIATOR, LEGAL_UPDATED_AT } from "@/lib/legal/identity";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { getStripe } from "@/lib/stripe/server";
+import { configuredStripeMode, configuredStripeWebhookSecret, getStripe, stripeKeyForMode } from "@/lib/stripe/server";
 import { syncSubscriptionFromStripe } from "@/lib/stripe/sync";
 import { enabledBillingMode, validCheckoutPrice, blocksNewSubscription, type BillingMode, type Interval } from "./checkout-policy";
 import { runReservedCheckout, type CheckoutAttempt as Attempt, type CheckoutInput, type CheckoutOutcome, type SessionView } from "./checkout-orchestrator";
 
 export function checkoutMode():BillingMode|null{
+ const mode = configuredStripeMode();
  return enabledBillingMode({
   enabled:optionalServerEnv("BILLING_CHECKOUT_ENABLED")==="true",
-  mode:optionalServerEnv("BILLING_CHECKOUT_MODE"),
-  key:optionalServerEnv("STRIPE_SECRET_KEY"),
-  liveLegalReady:!!MEDIATOR&&optionalServerEnv("BILLING_NOTICES_ENABLED")==="true"&&optionalServerEnv("OUTBOUND_EMAIL_ENABLED")==="true"&&publicEnv.appUrl==="https://horizon.aureviabuild.fr",
+  mode:mode??undefined,
+  key:stripeKeyForMode(mode),
+  liveLegalReady:!!MEDIATOR&&!!configuredStripeWebhookSecret()&&optionalServerEnv("WITHDRAWAL_REQUESTS_ENABLED")==="true"&&optionalServerEnv("CRON_JOBS_ENABLED")==="true"&&optionalServerEnv("BILLING_NOTICES_ENABLED")==="true"&&optionalServerEnv("OUTBOUND_EMAIL_ENABLED")==="true"&&publicEnv.appUrl==="https://horizon.aureviabuild.fr",
  });
 }
 export async function assertPrice(priceId:string,interval:Interval,mode:BillingMode):Promise<void>{

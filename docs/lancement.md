@@ -1,5 +1,7 @@
 # Aurevia Horizon — liste de contrôle du lancement
 
+> Additif GARBA du 25/12/2026 : voir [préparation actualisée](preparation-lancement-garba.md). Les états et la procédure Stripe de l’ancienne checklist ci-dessous sont historiques ; les interrupteurs réels sont fermés et les tests Stripe et guide local ont depuis réussi.
+
 Mise à jour : 24/12/2026. À suivre dans l'ordre, le jour du passage en production.
 Légende : **[Johan]** = à faire par toi (compte, paiement, décision) · **[Claude]** = je peux le faire avec ton accord.
 

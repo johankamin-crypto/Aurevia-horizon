@@ -69,7 +69,7 @@ test("arborescence : aucun fichier sensible ni secret en dur avant le premier pu
   }
 });
 
-test("migrations : 17 fichiers, historiques et additifs, dans l'ordre attendu", () => {
+test("migrations : 19 fichiers, historiques et additifs, dans l'ordre attendu", () => {
   const migrations = readdirSync("supabase/migrations").filter((f) => f.endsWith(".sql")).sort();
   assert.deepEqual(migrations, [
     "20261222014458_brique1_init.sql",
@@ -89,6 +89,8 @@ test("migrations : 17 fichiers, historiques et additifs, dans l'ordre attendu", 
     "20261225034210_garba_agent_quota_v3.sql",
     "20261225034600_garba_checkout_reservation.sql",
     "20261225035233_garba_stripe_observation_order.sql",
+    "20261225224626_garba_withdrawal_requests.sql",
+    "20261225225054_garba_internal_rpc_acl.sql",
   ]);
   const seed = readFileSync("supabase/seed.sql", "utf8");
   assert.doesNotMatch(seed, /auth\.users/, "le seed ne crée aucun compte");

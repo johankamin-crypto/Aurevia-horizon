@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BrandLogo } from "@/components/brand";
 import { getI18n } from "@/lib/i18n/server";
 import { LEGAL_ROUTES } from "@/lib/legal/documents";
+import { WITHDRAWAL_LABEL, WITHDRAWAL_PATH } from "@/lib/withdrawal/model";
 
 /** Rappel permanent : outil informatif, aucun conseil en investissement personnalisé (fr, en, es). */
 export async function DisclaimerBanner() {
@@ -14,7 +15,7 @@ export async function DisclaimerBanner() {
 }
 
 export async function DisclaimerFooter() {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   return (
     <footer className="bg-nuit text-white/60">
       <div className="horizon-line" />
@@ -30,6 +31,9 @@ export async function DisclaimerFooter() {
             </Link>
             <Link href={LEGAL_ROUTES.privacy} className="hover:text-white">
               {t.common.legal.privacy}
+            </Link>
+            <Link href={WITHDRAWAL_PATH} className="font-semibold text-white underline underline-offset-2">
+              {WITHDRAWAL_LABEL[locale]}
             </Link>
           </nav>
         </div>

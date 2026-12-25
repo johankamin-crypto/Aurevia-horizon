@@ -4,6 +4,7 @@ import { optionalServerEnv } from "@/lib/env.server";
 import { getRedis } from "./redis";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { captureError, captureWarning } from "./monitoring";
+import { classifyResendResponse } from "./email-delivery-policy";
 
 /**
  * Adaptateur d'e-mails transactionnels (Resend par défaut ; Brevo/Postmark prévus).
@@ -67,16 +68,8 @@ class ResendProvider implements EmailProvider {
       }),
       signal: AbortSignal.timeout(10_000),
     });
-    if (res.status === 429) return { status: "rate_limited" };
-    // 409 : même clé d'idempotence déjà utilisée (envoi précédent réussi ou en cours) => pas de doublon
-    if (res.status === 409) return { status: "sent", providerMessageId: null, replayed: true };
-    if (!res.ok) return { status: "failed", error: `Resend HTTP ${res.status}` };
-    const json = (await res.json().catch(() => ({}))) as { id?: string };
-    return {
-      status: "sent",
-      providerMessageId: json.id ?? null,
-      replayed: res.headers.get("idempotent-replayed") === "true",
-    };
+    const body: unknown = await res.json().catch(() => null);
+    return classifyResendResponse(res.status, body, res.headers.get("idempotent-replayed"));
   }
 }
 
@@ -85,7 +78,7 @@ class ConsoleProvider implements EmailProvider {
   readonly name = "console";
   async send(message: EmailMessage): Promise<EmailSendResult> {
     console.info(JSON.stringify({ email: "[console]", to: maskEmail(message.to), subject: message.subject, category: message.category }));
-    return { status: "sent", providerMessageId: null, replayed: false };
+    return { status: "failed", error: "simulation_only_no_email_sent" };
   }
 }
 
@@ -100,7 +93,7 @@ function getProvider(): EmailProvider {
   const name = (optionalServerEnv("EMAIL_PROVIDER") ?? "resend").toLowerCase();
   if (name === "resend") {
     const key = optionalServerEnv("RESEND_API_KEY");
-    return key ? new ResendProvider(key) : new ConsoleProvider();
+    return key ? new ResendProvider(key) : new NotImplementedProvider("resend_missing_key");
   }
   if (name === "brevo" || name === "postmark") return new NotImplementedProvider(name);
   return new ConsoleProvider();
@@ -139,14 +132,16 @@ export async function isSuppressed(email: string): Promise<boolean> {
     return (await getRedis().exec<number>(["SISMEMBER", SUPPRESSION_KEY, emailHash(email)])) === 1;
   } catch (error) {
     captureError(error, { where: "email.isSuppressed" });
-    return false;
+    throw new Error("email_suppression_unavailable");
   }
 }
 
 export async function sendEmail(message: EmailMessage): Promise<EmailSendResult> {
-  if (await isSuppressed(message.to)) return { status: "suppressed" };
-  const from = optionalServerEnv("EMAIL_FROM") ?? "Aurevia Horizon <no-reply@example.com>";
+  if (optionalServerEnv("OUTBOUND_EMAIL_ENABLED") !== "true") return { status: "failed", error: "outbound_email_disabled" };
+  const from = optionalServerEnv("EMAIL_FROM");
+  if (!from) return { status: "failed", error: "email_sender_not_configured" };
   try {
+    if (await isSuppressed(message.to)) return { status: "suppressed" };
     const result = await getProvider().send(message, from);
     if (result.status === "failed") captureWarning("Échec d'envoi d'e-mail", { category: message.category, error: result.error });
     return result;
