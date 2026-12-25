@@ -23,6 +23,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             ["/admin/reports", "Signalements"],
             ["/admin/alerts", "Alertes"],
             ["/admin/billing", "Flux Stripe"],
+            ["/admin/retractations", "Rétractations"],
             ["/admin/audit", "Journal d'audit"],
           ] as const
         ).map(([href, label]) => (

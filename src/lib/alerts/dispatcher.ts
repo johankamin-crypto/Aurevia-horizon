@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { alertGate } from "./eligibility";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { isSuppressed, sendEmail, type EmailCategory } from "@/lib/connectors/email";
+import { sendEmail, type EmailCategory } from "@/lib/connectors/email";
 import { captureError } from "@/lib/connectors/monitoring";
 import { optionalServerEnv } from "@/lib/env.server";
 import { publicEnv } from "@/lib/env.public";
@@ -269,7 +269,6 @@ async function processRow(row: ClaimedRow, ctx: Context): Promise<{ id: string; 
   // Adresse, plan (free => annulée), désabonnement — voir eligibility.ts
   const gate = alertGate(row);
   if (gate || !row.email) return { id: row.id, ...(gate ?? { outcome: "suppressed" as const, error: "no_email" }) };
-  if (await isSuppressed(row.email)) return { id: row.id, outcome: "suppressed" };
 
   const locale = emailLocale({ locale: row.locale });
   const urls = unsubscribeUrls(publicEnv.appUrl, row.user_id, optionalServerEnv("EMAIL_UNSUBSCRIBE_SECRET"), locale);
@@ -300,6 +299,7 @@ async function processRow(row: ClaimedRow, ctx: Context): Promise<{ id: string; 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export async function runDispatch(opts: { timeBudgetMs?: number } = {}): Promise<DispatchStats> {
+  if (optionalServerEnv("OUTBOUND_EMAIL_ENABLED") !== "true") throw new Error("outbound_email_disabled");
   const db = createSupabaseAdminClient();
   const batchId = randomUUID();
   const chunkSize = intEnv("ALERTS_BATCH_SIZE", 50, 500);

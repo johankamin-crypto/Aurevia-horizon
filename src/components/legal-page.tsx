@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { WITHDRAWAL_LABEL, WITHDRAWAL_PATH } from "@/lib/withdrawal/model";
 import { fmt, INTL_TAG } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 import { getLegalDoc, LEGAL_ROUTES, type LegalDocId } from "@/lib/legal/documents";
@@ -18,6 +20,7 @@ export async function LegalPage({ id }: { id: LegalDocId }) {
         <p className="text-sm text-ink-soft">{doc.intro}</p>
         {MEDIATOR === null && <p className="text-xs text-slate-500">{t.common.legal.toComplete}</p>}
       </header>
+      {id === "cgv" && <Link href={WITHDRAWAL_PATH} className="btn-secondary inline-block">{WITHDRAWAL_LABEL[locale]}</Link>}
       {doc.sections.map((s) => (
         <section key={s.title} className="card space-y-2">
           <h2 className="font-semibold">{s.title}</h2>

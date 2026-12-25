@@ -7,6 +7,7 @@ import { fmt } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 import { openBillingPortal, setEmailAlerts } from "./actions";
 import { SettingsForm } from "./settings-form";
+import { WITHDRAWAL_LABEL, WITHDRAWAL_PATH } from "@/lib/withdrawal/model";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -16,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ checkout?: string; billing?: string }> }) {
   const { profile } = await requireUser("/account");
   const sp = await searchParams;
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const A = t.account.page;
   const tier = effectiveTier(profile);
   const paid = hasPaidAccess(profile); // admin inclus, même sans abonnement Stripe
@@ -96,6 +97,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             </form>
           )}
         </div>
+        <Link href={WITHDRAWAL_PATH} className="inline-block text-sm font-semibold underline underline-offset-2">{WITHDRAWAL_LABEL[locale]}</Link>
         <p className="text-xs text-slate-500">{A.stripeNote}</p>
       </section>
 

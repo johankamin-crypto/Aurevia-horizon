@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { getStripe } from "@/lib/stripe/server";
+import { configuredStripeMode, configuredStripeWebhookSecret, getStripe } from "@/lib/stripe/server";
+import { completedSubscriptionIsPaid, eventMatchesMode } from "@/lib/stripe/mode-policy";
 import { syncSubscriptionFromStripe } from "@/lib/stripe/sync";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { optionalServerEnv } from "@/lib/env.server";
 import { captureError, captureWarning } from "@/lib/connectors/monitoring";
 import { queueCancellationConfirmation } from "@/lib/billing/notices";
 
@@ -33,9 +33,9 @@ function reducedPayload(event: Stripe.Event): Record<string, unknown> {
 }
 
 async function handleEvent(event: Stripe.Event): Promise<"processed" | "ignored"> {
-  if (event.type === "checkout.session.completed") {
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const session = event.data.object as Stripe.Checkout.Session;
-    if (session.mode !== "subscription" || !session.subscription) return "ignored";
+    if (!completedSubscriptionIsPaid(session) || !session.subscription) return "ignored";
     const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription.id;
     const outcome = await syncSubscriptionFromStripe(subscriptionId, session.client_reference_id);
     return outcome === "applied" ? "processed" : "ignored";
@@ -65,9 +65,10 @@ async function handleEvent(event: Stripe.Event): Promise<"processed" | "ignored"
 }
 
 export async function POST(request: Request) {
-  const webhookSecret = optionalServerEnv("STRIPE_WEBHOOK_SECRET");
-  if (!webhookSecret) {
-    captureError(new Error("STRIPE_WEBHOOK_SECRET absent"), { route: "stripe-webhook" });
+  const mode = configuredStripeMode();
+  const webhookSecret = configuredStripeWebhookSecret();
+  if (!mode || !webhookSecret) {
+    captureError(new Error("Stripe webhook non configuré pour le mode choisi"), { route: "stripe-webhook" });
     return NextResponse.json({ error: "not_configured" }, { status: 500 });
   }
 
@@ -84,6 +85,8 @@ export async function POST(request: Request) {
     // Pas de détail renvoyé : on ne donne aucune information à un attaquant
     return NextResponse.json({ error: "invalid_signature" }, { status: 400 });
   }
+
+  if (!eventMatchesMode(event.livemode, mode)) return NextResponse.json({ error: "mode_mismatch" }, { status: 400 });
 
   const db = createSupabaseAdminClient();
 

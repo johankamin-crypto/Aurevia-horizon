@@ -105,11 +105,13 @@ update public.asset_details set thesis_summary = null where asset_id = '00000000
 
 -- Inventaire exact du schéma final et RLS, sans effacer le contrôle historique.
 do $$
-declare expected text[]:=array['admin_audit_logs','agent_messages','agent_usage_events','alerts_log','anomaly_reports','asset_details','assets','billing_checkout_intents','billing_events','billing_state_observations','intensive_enrollments','intensive_progress','investment_journal_entries','journal_reviews','learning_profiles','learning_progress','profiles','real_estate_projects','reference_instruments'];
+declare expected text[]:=array['admin_audit_logs','agent_messages','agent_usage_events','alerts_log','anomaly_reports','asset_details','assets','billing_checkout_intents','billing_events','billing_state_observations','intensive_enrollments','intensive_progress','investment_journal_entries','journal_reviews','learning_profiles','learning_progress','profiles','real_estate_projects','reference_instruments','withdrawal_requests'];
   actual text[];
+  locales text[];
 begin
-  if exists (select 1 from information_schema.columns where table_schema='public' and column_name='locale' and table_name<>'profiles') then
-    raise exception 'ÉCHEC colonne locale inattendue';
+  select array_agg(table_name::text order by table_name::text) into locales from information_schema.columns where table_schema='public' and column_name='locale';
+  if locales is distinct from array['profiles','withdrawal_requests']::text[] then
+    raise exception 'ÉCHEC colonnes locale : %',locales;
   end if;
   select array_agg(c.relname::text order by c.relname::text) into actual
   from pg_class c join pg_namespace n on n.oid=c.relnamespace
@@ -118,7 +120,7 @@ begin
   if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity) then
     raise exception 'ÉCHEC table publique sans RLS';
   end if;
-  raise notice 'OK inventaire exact 19 tables, toutes RLS';
+  raise notice 'OK inventaire exact 20 tables, toutes RLS';
 end $$;
 
 \echo '=== Tests Étape 7 : OK ==='
