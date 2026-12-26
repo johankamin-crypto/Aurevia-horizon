@@ -23,7 +23,7 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
       },
       {
         heading: "Gains et pertes possibles",
-        body: "Le résultat pour l'actionnaire combine la variation du cours (plus-value ou moins-value) et les dividendes éventuels. La perte peut aller jusqu'à la totalité de la somme investie si l'entreprise fait faillite, mais pas au-delà pour une action détenue en direct. Indicateurs courants : le bénéfice par action, le ratio cours sur bénéfice (souvent appelé PER, sans rapport avec le plan d'épargne retraite du cours 17) et le rendement du dividende. Ce sont des outils de lecture, pas des signaux.",
+        body: "Le résultat pour l'actionnaire combine la variation du cours (plus-value ou moins-value) et les dividendes éventuels. La perte peut aller jusqu'à la totalité de la somme investie si l'entreprise fait faillite, pour une action achetée au comptant, sans levier. Les frais peuvent s'ajouter ; emprunt, vente à découvert et produits dérivés ont d'autres risques. Indicateurs courants : le bénéfice par action, le ratio cours sur bénéfice (souvent appelé PER, sans rapport avec le plan d'épargne retraite du cours 17) et le rendement du dividende. Ce sont des outils de lecture, pas des signaux.",
       },
     ],
     example:
@@ -32,7 +32,7 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
       "Une action est une part du capital d'une entreprise.",
       "Le dividende n'est jamais obligatoire et peut baisser ou disparaître.",
       "Le prix reflète des anticipations et varie en continu.",
-      "La perte maximale d'une action détenue en direct est la somme investie.",
+      "Une action achetée sans levier peut perdre toute sa valeur ; les frais sont distincts.",
     ],
     limits: [
       "Les indicateurs comme le PER se lisent en comparaison et ne disent pas si une action va monter ou baisser.",
@@ -42,7 +42,7 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
     quiz: [
       q("I13-1", "Détenir une action, c'est :", ["Prêter de l'argent à une entreprise", "Détenir une part de son capital", "Détenir une part de ses dettes"], "b", "L'actionnaire est copropriétaire de la société à hauteur de ses actions."),
       q("I13-2", "Le dividende est :", ["Versé chaque année, quel que soit le résultat", "Fixé par l'AMF pour chaque société", "Distribué si l'entreprise le décide"], "c", "Rien n'oblige une entreprise à en verser, et son montant peut varier."),
-      q("I13-3", "Pour une action détenue en direct, la perte maximale est :", ["La somme investie", "Le double de la somme investie", "Sans limite"], "a", "En cas de faillite, l'action peut perdre toute sa valeur, mais pas davantage."),
+      q("I13-3", "Pour une action achetée au comptant sans levier, la perte maximale hors frais est :", ["La somme investie", "Le double de la somme investie", "Sans limite"], "a", "En cas de faillite, l'action peut perdre toute sa valeur, mais pas davantage."),
       q("I13-4", "Le prix d'une action résulte :", ["D'une décision de l'AMF prise chaque matin", "De la rencontre des ordres d'achat et de vente", "Du montant du dernier dividende versé aux actionnaires"], "b", "L'offre et la demande sur le marché fixent le prix en continu."),
       q("I13-5", "Dans l'exemple, quel est le résultat avant frais et impôts ?", ["+30 €", "−80 €", "−50 €"], "c", "Moins-value de 80 € compensée en partie par 30 € de dividendes : −50 €."),
     ],
@@ -105,7 +105,7 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
       },
       {
         heading: "L'ETF",
-        body: "Un ETF (ou tracker) est un fonds indiciel coté en bourse : il s'achète et se vend comme une action pendant les heures de cotation. Il peut répliquer l'indice en détenant les titres (réplication physique) ou via un contrat d'échange avec une banque (réplication synthétique). Points de lecture : l'indice suivi, les frais courants, l'écart de suivi, la devise, la taille du fonds et la politique de distribution ou de capitalisation des dividendes.",
+        body: "Un ETF est un fonds dont les parts s'échangent en bourse. Un ETF indiciel (ou tracker) cherche à suivre un indice ; un ETF actif suit une politique déterminée par un gérant. L'ETF indiciel peut répliquer l'indice par détention de titres (réplication physique) ou via un contrat d'échange (réplication synthétique). La cotation peut différer de la valeur liquidative. Repères de lecture : stratégie, frais, écart de suivi le cas échéant, devise, taille et distribution ou capitalisation.",
       },
     ],
     example:
@@ -114,13 +114,13 @@ export const LESSONS_FR_4: IntensiveLesson[] = [
       "Un fonds mutualise l'épargne pour l'investir dans un ensemble de titres.",
       "Gestion active : chercher à battre un indice, avec des frais plus élevés.",
       "Gestion passive : reproduire un indice, avec des frais plus faibles.",
-      "Un ETF est un fonds indiciel coté, à lire selon son indice, ses frais et son écart de suivi.",
+      "Un ETF est un fonds coté, indiciel ou actif, dont les frais et la stratégie figurent dans sa documentation.",
     ],
     limits: [
-      "Un ETF suit son indice à la baisse comme à la hausse.",
+      "Un ETF indiciel est exposé à la baisse comme à la hausse de son indice. Les produits à levier ou inverses ont des mécanismes particuliers et ne suivent pas forcément la variation cumulée de l'indice.",
       "Le calcul de l'exemple suppose une progression constante, ce qui n'arrive pas sur les marchés.",
     ],
-    sources: [AMF, ESMA, IEFP],
+    sources: [{ label: "AMF — comprendre les ETF", url: "https://www.amf-france.org/fr/espace-epargnants/comprendre-les-produits-financiers/placements-collectifs/trackers-etf" }, ESMA, IEFP],
     quiz: [
       q("I15-1", "La valeur liquidative d'un fonds est :", ["La valeur d'une part du fonds", "Le montant minimum à investir", "Le total des frais annuels"], "a", "Elle suit la valeur des titres détenus par le fonds."),
       q("I15-2", "La gestion passive cherche à :", ["Battre l'indice grâce au choix des titres", "Reproduire un indice", "Limiter les baisses grâce à la sélection"], "b", "Un fonds indiciel réplique un indice, avec des frais en général plus faibles."),

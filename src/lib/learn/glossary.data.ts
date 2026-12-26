@@ -13,7 +13,7 @@ export const GLOSSARY = [
     id: "ter",
     term: "TER (frais courants)",
     definition:
-      "Total des frais annuels d'un fonds ou d'un ETF, exprimé en pourcentage. Ils sont prélevés directement dans la valeur du fonds, pas facturés à part. Un TER de 0,20 % correspond à environ 2 € par an pour 1 000 € investis.",
+      "Ratio des frais courants annuels d'un fonds ou d'un ETF, exprimé en pourcentage. Il est intégré dans la valeur du fonds et ne couvre pas tous les coûts (courtage, spread, change, frais de transaction éventuels). Un TER de 0,20 % correspond à environ 2 € par an sur une valeur moyenne de 1 000 €.",
   },
   {
     id: "replication_physique",
@@ -31,13 +31,13 @@ export const GLOSSARY = [
     id: "capitalisation_distribution",
     term: "Capitalisation / distribution",
     definition:
-      "Un fonds de capitalisation réinvestit les dividendes reçus ; un fonds de distribution les reverse périodiquement aux porteurs.",
+      "Un fonds de capitalisation réinvestit les revenus selon sa politique ; un fonds de distribution peut les reverser aux porteurs. Une distribution n'est pas garantie.",
   },
   {
     id: "overlap",
     term: "Chevauchement (overlap)",
     definition:
-      "Part des entreprises détenues en commun par deux fonds. Un fort chevauchement signifie que détenir les deux apporte peu de diversification supplémentaire. Ce repère doit être daté, car la composition des fonds évolue.",
+      "Part pondérée des positions communes à deux fonds : pour chaque titre commun, on additionne le plus petit des deux poids. Un fort chevauchement peut limiter la diversification supplémentaire ; ce n'est pas forcément un doublon à supprimer. Une liste partielle ne donne qu'un minimum observé. Pour un ETF synthétique, les titres détenus et ceux de l'indice auquel il est exposé peuvent être différents.",
   },
   {
     id: "liquidite",
@@ -61,13 +61,13 @@ export const GLOSSARY = [
     id: "ordre_marche",
     term: "Ordre au marché",
     definition:
-      "Ordre exécuté au meilleur prix disponible au moment de son arrivée. Sur un titre peu liquide, ce prix peut être éloigné du dernier cours affiché.",
+      "Ordre qui privilégie l'exécution aux prix disponibles sans limite de prix. Il peut être exécuté à plusieurs prix, partiellement ou pas du tout ; le dernier cours affiché ne garantit aucun prix.",
   },
   {
     id: "horizon",
     term: "Horizon",
     definition:
-      "Durée pendant laquelle une somme peut rester placée sans en avoir besoin. Court, moyen ou long terme : plus l'horizon est court, moins une baisse temporaire a le temps d'être compensée.",
+      "Durée pendant laquelle une somme peut rester placée sans en avoir besoin. Un horizon long donne davantage de temps pour absorber des variations, mais une baisse peut être définitive.",
   },
   {
     id: "perte_capital",
@@ -89,12 +89,12 @@ export const GLOSSARY = [
     id: "epargne_precaution",
     term: "Épargne de précaution",
     definition:
-      "Réserve disponible immédiatement, placée sur un support dont la valeur ne varie pas, pour faire face aux imprévus sans devoir vendre des placements au mauvais moment.",
+      "Réserve facilement disponible, séparée des placements risqués et destinée aux imprévus. La protection du capital, les délais de retrait et l'érosion du pouvoir d'achat par l'inflation restent à distinguer.",
   },
   {
     id: "etf",
-    term: "ETF (fonds indiciel coté)",
-    definition: "Fonds coté en bourse qui cherche à reproduire l'évolution d'un indice (par exemple un indice d'actions mondiales ou européennes).",
+    term: "ETF (fonds coté en bourse)",
+    definition: "Fonds dont les parts s'échangent en bourse. Les ETF indiciels cherchent à reproduire un indice ; les ETF actifs suivent une stratégie gérée. Le capital n'est pas garanti.",
   },
   {
     id: "indice",
@@ -105,7 +105,7 @@ export const GLOSSARY = [
     id: "pea",
     term: "PEA (plan d'épargne en actions)",
     definition:
-      "Enveloppe fiscale française réservée aux actions européennes éligibles et aux fonds qui en détiennent au moins 75 %. Avantage fiscal sous conditions de durée (5 ans). Règles à vérifier sur service-public.gouv.fr ou auprès de son établissement.",
+      "Enveloppe fiscale française réservée aux titres et fonds remplissant les conditions d'éligibilité. Le délai de 5 ans court à partir de l'ouverture du plan, correspondant au premier versement, et non à partir de chaque achat. Les conditions de retrait et de fiscalité sont à vérifier auprès de Service-Public ou de son établissement.",
   },
   {
     id: "sgi",
@@ -134,8 +134,25 @@ export const GLOSSARY = [
   {
     id: "per",
     term: "PER (price earnings ratio)",
-    definition: "Rapport entre le cours d'une action et le bénéfice par action. Il se compare dans un même secteur et dans le temps ; seul, il ne dit pas si un titre est « cher ».",
+    definition: "Rapport entre le cours d'une action et le bénéfice par action. Un bénéfice nul ou négatif rend ce ratio peu interprétable. Il se compare dans un même secteur et dans le temps ; seul, il ne détermine pas une juste valeur.",
   },
+  { id: "action", term: "Action", definition: "Titre représentant une part du capital d'une société. Sa valeur varie et un dividende éventuel n'est pas garanti." },
+  { id: "obligation", term: "Obligation", definition: "Titre de dette : l'émetteur s'engage selon le contrat à rembourser le capital et éventuellement à verser des intérêts. Un défaut, une revente à perte ou une hausse des taux peuvent entraîner une perte." },
+  { id: "cto", term: "CTO (compte-titres ordinaire)", definition: "Compte destiné à détenir des titres financiers. Les produits disponibles, frais et règles fiscales dépendent du courtier, du produit et de la situation." },
+  { id: "trading", term: "Trading", definition: "Achats et ventes de titres souvent plus fréquents qu'un investissement de long terme, pour tenter de profiter des variations de prix. Les risques de perte et les frais peuvent être importants." },
+  { id: "cours", term: "Cours et cotation", definition: "Prix observé d'un titre sur un marché à un instant donné. La cotation peut être en temps réel, différée ou de clôture ; elle n'est pas forcément le prix obtenu lors d'une opération." },
+  { id: "dividende", term: "Dividende", definition: "Somme éventuellement distribuée par une entreprise ou un fonds aux détenteurs de titres. Le versement, le montant et les conséquences fiscales ne sont pas garantis." },
+  { id: "performance", term: "Performance", definition: "Variation de valeur sur une période, en tenant compte des revenus et des frais selon la méthode utilisée. La performance n'est pas la même chose que la somme des versements ou la valeur actuelle du portefeuille." },
+  { id: "budget", term: "Budget", definition: "Tableau des revenus et dépenses pour une période. Il montre les flux d'argent, pas la valeur de tous les biens." },
+  { id: "patrimoine", term: "Patrimoine net", definition: "Valeur estimée des biens et avoirs moins les dettes, à une date donnée et dans une même devise." },
+  { id: "inflation", term: "Inflation", definition: "Hausse générale des prix sur une période. Une somme d'argent inchangée peut alors perdre du pouvoir d'achat." },
+  { id: "taeg", term: "TAEG (taux annuel effectif global)", definition: "Indicateur annuel du coût d'un crédit incluant intérêts et certains frais obligatoires. Il ne correspond pas nécessairement au seul taux nominal." },
+  { id: "diversification", term: "Diversification", definition: "Répartition entre plusieurs expositions pour limiter certains risques de concentration. Elle n'élimine pas le risque de baisse générale." },
+  { id: "allocation", term: "Allocation", definition: "Répartition des sommes entre plusieurs catégories de placements ou types d'actifs. Elle ne constitue pas en elle-même une recommandation." },
+  { id: "assurance_vie", term: "Assurance vie", definition: "Contrat français pouvant comporter différents supports. La disponibilité, la garantie éventuelle du capital, les frais et la fiscalité dépendent du contrat et de ses conditions." },
+  { id: "per_retraite", term: "PER (plan d'épargne retraite)", definition: "Enveloppe d'épargne destinée à la retraite, en principe bloquée jusqu'à celle-ci, sauf cas prévus par la loi. À distinguer du ratio boursier PER." },
+  { id: "scpi", term: "SCPI (société civile de placement immobilier)", definition: "Placement collectif immobilier dont les parts donnent une exposition à un parc de biens. Le revenu et la revente ne sont pas garantis." },
+  { id: "psfp", term: "PSFP (prestataire de services de financement participatif)", definition: "Statut européen applicable aux services d'investissement participatif entrant dans son champ. L'habilitation en France peut provenir d'un agrément français ou d'un passeport européen." },
 ] as const satisfies readonly GlossaryEntry[];
 
 export type GlossaryId = (typeof GLOSSARY)[number]["id"];

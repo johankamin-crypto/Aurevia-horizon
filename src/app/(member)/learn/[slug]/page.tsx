@@ -92,7 +92,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
               <dl className="space-y-2 text-sm">
                 {terms.map((g) => (
                   <div key={g.id}>
-                    <dt className="font-medium">{g.term}</dt>
+                    <dt className="font-medium"><Link href={`/glossaire#${g.id}`} className="underline underline-offset-2">{g.term}</Link></dt>
                     <dd className="text-ink-soft">{g.definition}</dd>
                   </div>
                 ))}

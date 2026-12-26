@@ -106,7 +106,7 @@ export const LESSONS_FR_1: IntensiveLesson[] = [
       },
       {
         heading: "Où la placer ?",
-        body: "En France, elle est souvent placée sur des livrets réglementés (Livret A, LDDS, et LEP sous conditions de revenus) : capital disponible à tout moment, intérêts exonérés d'impôt et de prélèvements sociaux, taux fixé par les pouvoirs publics. Les dépôts bancaires sont couverts par le Fonds de garantie des dépôts et de résolution jusqu'à 100 000 € par déposant et par banque. Placée en bourse, cette réserve pourrait subir une baisse au moment précis où elle devient nécessaire.",
+        body: "En France, elle est souvent placée sur des livrets réglementés (Livret A, LDDS, et LEP sous conditions de revenus) : capital disponible à tout moment, intérêts exonérés d'impôt et de prélèvements sociaux, taux fixé par les pouvoirs publics. En cas de défaillance bancaire, la garantie des dépôts couvre en principe les dépôts éligibles jusqu'à 100 000 € par client et établissement. Livret A, LDDS et LEP relèvent d'une garantie de l'État distincte, mise en œuvre par le FGDR. Ces garanties ne couvrent pas les pertes de marché. Placée en bourse, cette réserve pourrait subir une baisse au moment précis où elle devient nécessaire.",
       },
     ],
     example:
@@ -115,13 +115,13 @@ export const LESSONS_FR_1: IntensiveLesson[] = [
       "L'épargne de précaution finance les imprévus sans recourir au crédit.",
       "Le repère courant est de trois à six mois de dépenses, à ajuster selon la situation.",
       "Sa qualité principale est la disponibilité, pas le rendement.",
-      "Les livrets réglementés et la garantie des dépôts jusqu'à 100 000 € par banque sont les repères habituels en France.",
+      "Les dépôts éligibles et les livrets réglementés Livret A, LDDS, LEP relèvent de garanties distinctes en France.",
     ],
     limits: [
       "Le taux des livrets réglementés évolue : il peut être inférieur à l'inflation sur certaines périodes.",
       "Le bon montant dépend de la situation de chacun ; le repère de trois à six mois n'est pas une règle.",
     ],
-    sources: [BDF, { label: "Service-Public — Livret A", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2365" }, IEFP],
+    sources: [BDF, { label: "Service-Public — Livret A", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2365" }, { label: "FGDR — connaître les garanties", url: "https://www.garantiedesdepots.fr/fr/connaitre-vos-garanties" }, IEFP],
     quiz: [
       q("I3-1", "La qualité principale d'une épargne de précaution est :", ["Un rendement supérieur à l'inflation", "La disponibilité immédiate", "Un avantage fiscal à l'entrée"], "b", "Elle doit pouvoir être mobilisée tout de suite, sans perte de valeur nominale."),
       q("I3-2", "Le repère souvent cité pour son montant est :", ["Trois à six mois de dépenses courantes", "Douze mois de salaire net, au minimum", "Un mois de dépenses courantes, pas plus"], "a", "Trois à six mois de dépenses, à adapter : revenu irrégulier ou charges familiales peuvent justifier plus."),

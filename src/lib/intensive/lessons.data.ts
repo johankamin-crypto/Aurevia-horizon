@@ -13,7 +13,7 @@ import { INTENSIVE_EN } from "./content/en.ts";
 import { INTENSIVE_ES } from "./content/es.ts";
 import type { IntensiveLesson, IntensiveModule, IntensiveTranslation, ModuleId } from "./types.ts";
 
-export const INTENSIVE_CONTENT_VERSION = "2026-12-24";
+export const INTENSIVE_CONTENT_VERSION = "2026-12-26";
 
 export const MODULES_FR: readonly IntensiveModule[] = [
   { id: 1, title: "Module 1 — Budget et bases", subtitle: "Situation financière, budget, réserve de précaution, inflation" },

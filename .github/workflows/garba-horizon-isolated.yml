@@ -6,6 +6,7 @@ on:
     branches:
       - garba/horizon-hardening-20261225
       - garba/horizon-launch-prep-20261225
+      - garba/horizon-v3-market-20261226
 
 permissions:
   contents: read

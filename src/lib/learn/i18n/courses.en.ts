@@ -23,7 +23,7 @@ export const COURSES_EN: CourseTranslations = {
       "Capital loss: the value of an equity investment can fall over a long period, even below the amount invested.",
       "Volatility: the size of price movements. High volatility means large swings, up as well as down, over short periods.",
       "Liquidity: how easily a security can be bought or sold quickly without moving its price. A thinly traded security can be hard to sell at the expected price.",
-      "Horizon: how long the money can stay invested without being needed. The shorter it is, the less time a temporary fall has to be recovered.",
+      "Horizon: how long the money can stay invested without being needed. A long horizon gives time but never guarantees that a loss will be recovered.",
       "Discipline: rules written in advance (amount, frequency, review criterion) limit decisions taken on impulse.",
       "Possible advantages: sharing in companies' activity, possible dividends, diversification. Drawbacks: uncertainty, fees, tax, time spent monitoring.",
     ],
@@ -69,9 +69,9 @@ export const COURSES_EN: CourseTranslations = {
       "Before any risky investment, a few basics: know your budget, build an emergency fund, understand compound interest, measure the cumulative effect of fees and never add up amounts expressed in different currencies.",
     keyPoints: [
       "Budget: separate income, fixed expenses and variable expenses to know the amount actually available each month.",
-      "Emergency fund: a reserve available immediately, in a product whose value does not fluctuate, kept separate from stock market investments.",
+      "Emergency fund: readily available savings for unexpected expenses, kept apart from risky investments. Capital protection, withdrawal times and inflation are three distinct issues.",
       "Compound interest: reinvested gains themselves produce gains. €1,000 at a fictitious rate of 5% is worth €1,050 after one year, then €1,102.50 after two years.",
-      "Fees and friction: brokerage, fund ongoing charges, bid/ask spread, currency conversion fees… add up. For the same performance, 1% in annual fees reduces the final value by about 9.6% after 10 years.",
+      "Fees and friction: brokerage, fund ongoing charges, bid/ask spread, currency conversion fees… add up. Simplified example: if 1% of the value is deducted at the end of each year, after 10 years about 90.4% of the value the same investment would have had without those fees remains.",
       "Keeping currencies separate: EUR 300 and USD 200 do not make “500”. Adding them without a dated conversion distorts the reading; that is why the Journal shows separate totals for each currency.",
     ],
     limits: [
@@ -154,8 +154,8 @@ export const COURSES_EN: CourseTranslations = {
       "Growth: companies whose revenue rises quickly, often valued at high multiples and sensitive to disappointments.",
       "Value: companies valued at lower multiples, sometimes because of real difficulties.",
       "Passive management (index fund) or active management (selection by a manager): the latter generally costs more and does not consistently do better than its index.",
-      "P/E ratio = price ÷ earnings per share. Compare it within the same sector and over time; other ratios exist (enterprise value / EBITDA, dividend yield).",
-      "Primary sources: 10-K annual report, 10-Q quarterly report and 8-K current reports, freely available on EDGAR. Distinguish published facts, estimates and opinions.",
+      "P/E ratio = price ÷ earnings per share. Zero or negative earnings make it hard to interpret. It can be compared over time and within the same sector; other measures exist (enterprise value / earnings before interest, tax, depreciation and amortisation, dividend yield).",
+      "Primary sources: on EDGAR, US companies notably use annual 10-K, quarterly 10-Q and current 8-K reports. Some foreign issuers use annual 20-F and 6-K reports. Published facts differ from estimates and opinions.",
       "Concrete risks to read: customer concentration, debt, dilution (issuing new shares), dependence on one product. A quantified invalidation condition, set in advance, shows when a thesis no longer holds.",
     ],
     limits: [
@@ -175,7 +175,7 @@ export const COURSES_EN: CourseTranslations = {
         explanation: "P/E = price ÷ earnings per share. The dividend divided by the price gives the dividend yield.",
       },
       "A2-q2": {
-        prompt: "Where can you find the official annual report of a company listed in the United States?",
+        prompt: "Where can you find the official annual report of a US company subject to 10-K reporting?",
         options: {
           a: "On a discussion forum",
           b: "In the Form 10-K filed with the SEC (EDGAR database)",
@@ -202,8 +202,8 @@ export const COURSES_EN: CourseTranslations = {
       "Indices: CAC 40 (40 large stocks on the Paris stock exchange), Euro Stoxx 50 (50 large eurozone stocks).",
       "Settlement: T+2 in the European Union; the move to T+1 is set for 11 October 2027 by European regulation.",
       "PEA: one per adult whose tax residence is in France. Contribution cap of €150,000 for a standard PEA, €20,000 for an adult attached to their parents' tax household (service-public.gouv.fr, checked in 2026).",
-      "Eligible securities: shares of companies headquartered in the European Union or the European Economic Area, and funds invested at least 75% in such securities.",
-      "Tax: in principle, a withdrawal before the end of the 5th year closes the plan. After 5 years, gains are exempt from income tax but remain subject to social contributions, whose rate is set by law.",
+      "Eligible securities: notably certain European company shares and funds satisfying their eligibility conditions, generally including a quota of 75% eligible securities. The trading venue alone does not establish eligibility.",
+      "Tax: the five-year period starts on the first payment, the date the plan opens, not each purchase. A withdrawal before five years generally closes the plan (exceptions exist). After five years, withdrawn gains are generally exempt from income tax; social contributions remain due.",
       "Analysis horizon: the 5-year rule favours a long-term reading, but the horizon remains personal.",
     ],
     limits: [
@@ -229,7 +229,7 @@ export const COURSES_EN: CourseTranslations = {
         options: {
           a: "Yes, all listed shares are eligible",
           b: "Yes, if it pays a dividend",
-          c: "No: the PEA is reserved for eligible European companies and funds holding at least 75% of them",
+          c: "No: only securities and funds meeting the PEA eligibility requirements can be held",
         },
         explanation: "A US share is not eligible. Some eligible ETFs nevertheless track global indices: course B2 explains how.",
       },
@@ -238,14 +238,14 @@ export const COURSES_EN: CourseTranslations = {
   B2: {
     title: "PEA-eligible ETFs: fees, replication, distribution and overlap",
     summary:
-      "An ETF seeks to replicate an index. To read an ETF file, four reference points: ongoing charges (TER), the replication method, the distribution policy and the overlap with funds you already hold.",
+      "An ETF is an exchange-traded fund. This course covers index ETFs, which seek to track an index; active ETFs also exist. Four reference points: ongoing charges (TER), replication, distribution and overlap.",
     keyPoints: [
-      "TER: annual fees taken from the fund's value. A TER of 0.20% represents about €2 a year for €1,000 invested.",
+      "TER: annual fees taken from the fund's value. A TER of 0.20% represents about €2 a year on an average value of €1,000.",
       "Physical replication: the fund holds the securities of the index, in full or as a sample.",
       "Synthetic replication: the fund holds other securities and receives the index performance through an exchange contract (swap) with a bank. This mechanism is what allows some PEA-eligible ETFs to track non-European indices; it adds a counterparty risk governed by regulation.",
-      "Accumulating: dividends are reinvested in the fund. Distributing: they are paid out periodically to holders.",
-      "Overlap: a “World” ETF and a “United States” ETF largely hold the same companies. Holding several of them then adds little diversification. This measure must always be dated.",
-      "Tracking difference: an ETF's performance differs slightly from that of its index (fees, method, taxation of dividends).",
+      "Accumulating: income is reinvested according to the fund policy. Distributing: income may be paid to holders; payment is not guaranteed.",
+      "Overlap: two ETFs may be exposed to the same companies. A weighted comparison of common holdings may reveal concentration, not necessarily an error. The date and data coverage matter; for a synthetic ETF, the actual holdings may differ from the index.",
+      "Tracking difference: an index ETF's performance may differ from that of its index (fees, method, taxation of income).",
     ],
     limits: [
       "The TER is not the total cost: brokerage, bid/ask spread and any currency fees come on top.",
@@ -271,11 +271,11 @@ export const COURSES_EN: CourseTranslations = {
       "B2-q3": {
         prompt: "Two ETFs show a strong overlap. This means…",
         options: {
-          a: "They largely hold the same companies, which limits the additional diversification",
+          a: "Their common holdings have significant weight, which may limit diversification",
           b: "They have the same fees",
           c: "They belong to the same issuer",
         },
-        explanation: "Overlap measures common holdings. It says nothing about fees or the issuer.",
+        explanation: "Overlap measures the weight of common holdings using available data. It says nothing about fees or the issuer and does not imply a sale.",
       },
     },
   },

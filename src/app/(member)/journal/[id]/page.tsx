@@ -39,7 +39,7 @@ export default async function JournalEntryPage({
   if (!entry) notFound(); // inexistante OU appartenant à un autre membre (RLS)
 
   const [assets, { reviews, nextCursor, hasPrevious }] = await Promise.all([
-    readOnly ? Promise.resolve([] as AssetOptionRow[]) : getPublishedAssetOptions(),
+    readOnly ? Promise.resolve([] as AssetOptionRow[]) : getPublishedAssetOptions(entry.asset_id),
     listJournalReviews(id, sp.cursor),
   ]);
 

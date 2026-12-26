@@ -53,7 +53,7 @@ test("Le gabarit futur couvre les tâches nécessaires sans les activer ni lance
   const active = JSON.parse(readFileSync("vercel.json", "utf8"));
   const launch = JSON.parse(readFileSync("docs/vercel-crons.launch.json", "utf8"));
   assert.equal(active.crons, undefined);
-  assert.deepEqual(launch.crons.map((c:{path:string}) => c.path).sort(), ["/api/cron-withdrawal","/api/cron/alerts-dispatch","/api/cron/alerts-plan","/api/cron/billing-notices","/api/cron/cleanup","/api/cron/stripe-reconcile"]);
+  assert.deepEqual(launch.crons.map((c:{path:string}) => c.path).sort(), ["/api/cron-withdrawal","/api/cron/alerts-dispatch","/api/cron/alerts-plan","/api/cron/billing-notices","/api/cron/cleanup","/api/cron/market-sync","/api/cron/stripe-reconcile"]);
   const checkout = readFileSync("src/lib/billing/checkout.ts", "utf8");
   assert.match(checkout,/WITHDRAWAL_REQUESTS_ENABLED/);
   assert.match(checkout,/CRON_JOBS_ENABLED/);

@@ -4,6 +4,8 @@ import { HorizonSun } from "@/components/brand";
 import { getI18n } from "@/lib/i18n/server";
 import { getCurrentUserId } from "@/lib/auth/session";
 import { pageSocial } from "@/lib/seo";
+import { marketCopy } from "@/lib/market/copy";
+import { beginnerGuide } from "@/lib/learn/beginner";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t, locale } = await getI18n();
@@ -16,7 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
+  const market = marketCopy[locale];
   let userId: string | null = null;
   try {
     userId = await getCurrentUserId();
@@ -51,6 +54,7 @@ export default async function HomePage() {
                 {userId ? h.ctaLearn : h.ctaGlossary}
               </Link>
             </div>
+            {!userId&&<Link href="/debuter" className="mt-4 inline-block text-sm font-bold text-white underline underline-offset-4">{beginnerGuide(locale).shortLink}</Link>}
           </div>
           <HorizonSun className="mx-auto mt-10 block w-full max-w-2xl lg:absolute lg:-right-10 lg:bottom-0 lg:mt-0 lg:w-[62%] lg:max-w-none" />
         </div>
@@ -64,6 +68,14 @@ export default async function HomePage() {
             <p className="mt-2 max-w-md text-ink-soft">{text}</p>
           </div>
         ))}
+      </section>
+
+      <section className="pt-12">
+        <div className="card space-y-4 border-gold/40">
+          <h2 className="text-2xl">{market.home}</h2>
+          <p className="text-sm text-ink-soft">{market.homeText}</p>
+          <Link className="btn-secondary inline-block" href="/marches">{market.cta}</Link>
+        </div>
       </section>
 
       <section className="space-y-6 pt-16" aria-labelledby="pricing-title">

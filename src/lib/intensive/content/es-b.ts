@@ -8,14 +8,14 @@ export const ES_B: Record<number, LessonTranslation> = {
     sections: [
       { heading: "Qué es una acción", body: "Una acción es una parte del capital de una empresa. Su titular, el accionista, es copropietario de la sociedad en proporción a sus acciones. Puede votar en la junta general y percibir una parte de los beneficios repartidos, llamada dividendo, cuando la empresa decide pagarlo. Nada obliga a una sociedad a pagar un dividendo, y su importe puede bajar o suprimirse de un año a otro." },
       { heading: "Cómo se forma el precio", body: "En un mercado bursátil, el precio de una acción resulta del encuentro entre órdenes de compra y órdenes de venta. Refleja las expectativas de los inversores sobre los resultados futuros de la empresa, los tipos de interés, la coyuntura y el sentimiento general. Por eso puede alejarse durante mucho tiempo de lo que algunos consideran su valor. El precio cambia de forma continua durante el horario de cotización." },
-      { heading: "Ganancias y pérdidas posibles", body: "El resultado para el accionista combina la variación de la cotización (plusvalía o minusvalía) y los posibles dividendos. La pérdida puede llegar a la totalidad de lo invertido si la empresa quiebra, pero no más para una acción en directo. Indicadores habituales: el beneficio por acción, el PER (precio sobre beneficio, sin relación con el plan de ahorro para la jubilación del curso 17) y la rentabilidad por dividendo. Son herramientas de lectura, no señales." },
+      { heading: "Ganancias y pérdidas posibles", body: "El resultado para el accionista combina la variación de la cotización (plusvalía o minusvalía) y los posibles dividendos. La pérdida puede llegar a la totalidad de lo invertido si la empresa quiebra, en una acción adquirida al contado, sin apalancamiento. Los gastos pueden sumarse; el préstamo, la venta en corto y los derivados tienen otros riesgos. Indicadores habituales: el beneficio por acción, el PER (precio sobre beneficio, sin relación con el plan de ahorro para la jubilación del curso 17) y la rentabilidad por dividendo. Son herramientas de lectura, no señales." },
     ],
     example: "Ejemplo ficticio: se adquieren 20 acciones a 50 € (1.000 €). Se paga un dividendo de 1,50 € por acción (30 €). Un año después, la acción cotiza a 46 €. Resultado antes de gastos e impuestos: (46 − 50) × 20 + 30 = −50 €, es decir, −5 %.",
     keyPoints: [
       "Una acción es una parte del capital de una empresa.",
       "El dividendo nunca es obligatorio y puede bajar o desaparecer.",
       "El precio refleja expectativas y varía de forma continua.",
-      "La pérdida máxima de una acción en directo es la cantidad invertida.",
+      "Una acción adquirida sin apalancamiento puede perder todo su valor; los gastos son distintos.",
     ],
     limits: [
       "Indicadores como el PER se leen por comparación y no dicen si una acción va a subir o bajar.",
@@ -24,7 +24,7 @@ export const ES_B: Record<number, LessonTranslation> = {
     quiz: [
       { prompt: "Tener una acción es:", options: ["Prestar dinero a una empresa", "Tener una parte de su capital", "Tener una parte de sus deudas"], explanation: "El accionista es copropietario de la sociedad en proporción a sus acciones." },
       { prompt: "El dividendo es:", options: ["Pagado cada año, sea cual sea el resultado", "Fijado por la AMF para cada sociedad", "Repartido si la empresa lo decide"], explanation: "Nada obliga a la empresa a pagarlo, y su importe puede variar." },
-      { prompt: "Para una acción en directo, la pérdida máxima es:", options: ["La cantidad invertida", "El doble de lo invertido", "Sin límite"], explanation: "En caso de quiebra, la acción puede perder todo su valor, pero no más." },
+      { prompt: "Para una acción adquirida al contado y sin apalancamiento, la pérdida máxima antes de gastos es:", options: ["La cantidad invertida", "El doble de lo invertido", "Sin límite"], explanation: "En caso de quiebra, la acción puede perder todo su valor, pero no más." },
       { prompt: "El precio de una acción resulta:", options: ["De una decisión de la AMF tomada cada mañana", "Del encuentro de órdenes de compra y de venta", "Del importe del último dividendo pagado a los accionistas"], explanation: "La oferta y la demanda en el mercado fijan el precio de forma continua." },
       { prompt: "En el ejemplo, ¿cuál es el resultado antes de gastos e impuestos?", options: ["+30 €", "−80 €", "−50 €"], explanation: "Minusvalía de 80 € compensada en parte por 30 € de dividendos: −50 €." },
     ],
@@ -62,17 +62,17 @@ export const ES_B: Record<number, LessonTranslation> = {
     sections: [
       { heading: "El principio de un fondo", body: "Un fondo de inversión (OICVM, FCP, SICAV) reúne el dinero de muchos ahorradores para invertirlo en un conjunto de títulos según una política definida. Cada ahorrador tiene participaciones cuyo valor, el valor liquidativo, sigue al de los títulos en cartera. El fondo da acceso a una diversificación difícil de construir en solitario con importes pequeños. Los activos del fondo están separados de los de la gestora." },
       { heading: "Gestión activa y gestión pasiva", body: "En la gestión activa, un gestor elige los títulos con el objetivo de superar un índice de referencia; sus gastos suelen ser más altos y, según los estudios comparativos publicados con regularidad, la mayoría de los fondos activos obtiene peores resultados que su índice a largo plazo, una vez descontados los gastos. En la gestión pasiva (o indexada), el fondo busca reproducir un índice, como uno de grandes empresas europeas o mundiales, con gastos más bajos." },
-      { heading: "El ETF", body: "Un ETF (o fondo cotizado) es un fondo indexado que cotiza en bolsa: se negocia como una acción durante el horario de cotización. Puede replicar el índice teniendo los títulos (réplica física) o mediante un contrato de permuta con un banco (réplica sintética). Puntos de lectura: el índice replicado, los gastos corrientes, la diferencia de seguimiento, la divisa, el tamaño del fondo y si reparte o capitaliza los dividendos." },
+      { heading: "El ETF", body: "Un ETF es un fondo cuyas participaciones cotizan en bolsa. Un ETF indexado (o tracker) intenta seguir un índice; un ETF activo sigue una política definida por un gestor. Un ETF indexado puede replicar un índice adquiriendo títulos (réplica física) o mediante un contrato de permuta (réplica sintética). La cotización puede diferir del valor liquidativo. Referencias: estrategia, gastos corrientes, diferencia de seguimiento cuando proceda, divisa, tamaño y distribución o acumulación." },
     ],
     example: "Ejemplo ficticio: dos fondos replican el mismo índice. Uno tiene un 0,20 % de gastos corrientes y el otro un 1,80 %. Sobre 10.000 € y 20 años, con una subida regular del índice del 5 % anual, la diferencia de gastos supone unos 6.800 € de diferencia final (unos 25.500 € frente a 18.800 €).",
     keyPoints: [
       "Un fondo agrupa el ahorro para invertirlo en un conjunto de títulos.",
       "Gestión activa: intentar superar un índice, con gastos más altos.",
       "Gestión pasiva: reproducir un índice, con gastos más bajos.",
-      "Un ETF es un fondo indexado cotizado, que se lee por su índice, sus gastos y su diferencia de seguimiento.",
+      "Un ETF es un fondo cotizado, indexado o activo, cuyos gastos y estrategia figuran en su documentación.",
     ],
     limits: [
-      "Un ETF sigue a su índice tanto al alza como a la baja.",
+      "Un ETF indexado está expuesto tanto a las caídas como a las subidas del índice. Los productos apalancados o inversos tienen mecanismos especiales y pueden no reproducir su evolución acumulada.",
       "El cálculo del ejemplo supone una subida constante, algo que no ocurre en los mercados.",
     ],
     quiz: [
@@ -115,13 +115,13 @@ export const ES_B: Record<number, LessonTranslation> = {
     objective: "Distinguir la inversión (lo que se tiene) del envoltorio (el marco que la contiene) y conocer los grandes envoltorios franceses.",
     sections: [
       { heading: "Inversión y envoltorio", body: "Un mismo fondo o ETF puede tenerse en distintos envoltorios. El envoltorio es el marco jurídico y fiscal: determina lo que puede contener, los techos, la disponibilidad del dinero y la fiscalidad de las ganancias. Confundir ambos es frecuente. La elección de un envoltorio depende del horizonte, del uso previsto del dinero y de la situación fiscal de cada persona." },
-      { heading: "Cuenta de valores y PEA", body: "La cuenta de valores ordinaria (CTO) no tiene techo ni restricción geográfica: puede contener acciones, bonos y fondos de todo el mundo, pero las ganancias tributan cada año en que se realizan. El PEA se limita a acciones europeas admitidas y a fondos invertidos en ellas al menos en un 75 %, con un techo de aportaciones de 150.000 €. Tras cinco años, las ganancias están exentas del impuesto sobre la renta, aunque siguen debiéndose las cotizaciones sociales. Una retirada antes de cinco años supone en principio el cierre del plan." },
+      { heading: "Cuenta de valores y PEA", body: "La cuenta de valores ordinaria (CTO) no tiene límite legal de aportaciones y puede contener títulos de numerosos mercados, según los productos accesibles en la entidad y las normas aplicables; las plusvalías realizadas y los ingresos percibidos suelen tributar. El PEA clásico admite títulos y fondos que cumplen las condiciones, con un límite de aportaciones de 150.000 €. El plazo de cinco años comienza con la primera aportación; las ganancias retiradas después suelen estar exentas del impuesto sobre la renta, aunque se deben las cotizaciones sociales. La retirada antes de cinco años suele cerrar el plan, salvo excepciones." },
       { heading: "Assurance vie y PER", body: "La assurance vie (curso 10) ofrece gran flexibilidad y una fiscalidad más favorable tras ocho años. El plan de ahorro para la jubilación (PER) está pensado para preparar la jubilación: las aportaciones voluntarias pueden deducirse de la base imponible dentro de ciertos límites, pero el ahorro queda en principio inmovilizado hasta la jubilación, salvo los casos de rescate anticipado previstos por la ley, como la adquisición de la vivienda habitual o ciertos accidentes de la vida." },
     ],
     example: "Ejemplo ficticio: el mismo ETF de acciones europeas lo tiene Lucas en una CTO e Inès en un PEA abierto hace seis años. Con la misma ganancia, Lucas tributa por su plusvalía en cuanto deshace la inversión; Inès, tras cinco años, solo paga las cotizaciones sociales sobre la ganancia retirada.",
     keyPoints: [
       "La inversión es lo que se tiene; el envoltorio es el marco fiscal que la contiene.",
-      "CTO: sin límite de títulos ni techo, ganancias gravadas al realizarse.",
+      "CTO: sin límite legal de aportaciones; acceso según la oferta y normas; las ganancias realizadas suelen tributar.",
       "PEA: títulos europeos admitidos, techo de 150.000 €, ventaja fiscal tras cinco años.",
       "PER: aportaciones deducibles dentro de límites, ahorro inmovilizado salvo casos previstos.",
     ],
@@ -132,7 +132,7 @@ export const ES_B: Record<number, LessonTranslation> = {
     quiz: [
       { prompt: "Un envoltorio fiscal determina en particular:", options: ["La cotización de los títulos", "La fiscalidad y la disponibilidad del dinero", "El nivel de riesgo de las inversiones"], explanation: "El envoltorio fija el marco jurídico y fiscal, no la rentabilidad de la inversión." },
       { prompt: "El techo de aportaciones de un PEA clásico es de:", options: ["150.000 €", "22.950 €", "100.000 €"], explanation: "El PEA clásico tiene un techo de 150.000 € de aportaciones." },
-      { prompt: "La cuenta de valores ordinaria:", options: ["Se limita a títulos europeos", "Está exenta de impuestos tras 5 años", "No tiene techo ni límite geográfico"], explanation: "La CTO puede contener títulos de todo el mundo, sin techo." },
+      { prompt: "La cuenta de valores ordinaria:", options: ["Se limita a títulos europeos", "Está exenta de impuestos tras 5 años", "No tiene límite legal de aportaciones"], explanation: "La CTO puede contener títulos de numerosos mercados, según la oferta y normas aplicables, sin límite legal de aportaciones." },
       { prompt: "Tras cinco años, las ganancias retiradas de un PEA:", options: ["Están exentas de todo gravamen", "Solo soportan cotizaciones sociales", "Están sujetas al gravamen fijo único"], explanation: "La exención afecta al impuesto sobre la renta; las cotizaciones sociales siguen debiéndose." },
       { prompt: "El ahorro de un PER está en principio:", options: ["Disponible en todo momento, sin condiciones", "Inmovilizado hasta la jubilación, salvo casos previstos", "Disponible tras cinco años"], explanation: "Existen rescates anticipados, por ejemplo para adquirir la vivienda habitual." },
     ],
@@ -197,14 +197,14 @@ export const ES_B: Record<number, LessonTranslation> = {
     sections: [
       { heading: "Vivienda habitual e inversión en alquiler", body: "La vivienda habitual es ante todo un lugar para vivir; en Francia, la plusvalía de su reventa está exenta de impuestos. La inversión en alquiler busca rentas y una posible plusvalía. Implica gastos de adquisición (notaría, posibles honorarios de agencia), mantenimiento, impuesto sobre bienes inmuebles, riesgos de vacancia e impagos, y una fiscalidad de las rentas. La rentabilidad bruta (rentas anuales / precio) difiere claramente de la rentabilidad neta de gastos e impuestos." },
       { heading: "Inmobiliario en papel: SCPI y fondos inmobiliarios", body: "Las SCPI (sociedades civiles de inversión inmobiliaria francesas) adquieren y gestionan un parque de inmuebles, la mayoría de las veces oficinas, comercios o centros de salud, y reparten una parte de las rentas entre los partícipes. Permiten invertir importes pequeños con una gestión delegada. Sus gastos de suscripción suelen ser altos, la reventa de las participaciones puede tardar y su valor puede bajar, como han mostrado algunas caídas recientes." },
-      { heading: "Financiación participativa e inmobiliario fraccionado", body: "La financiación participativa inmobiliaria consiste en prestar a un promotor mediante bonos, durante un plazo corto, con riesgo de retraso o de impago. El inmobiliario fraccionado permite adquirir títulos de una sociedad propietaria de un inmueble concreto. En ambos casos, la plataforma debe estar autorizada por la AMF, el dinero queda inmovilizado y es posible una pérdida total o parcial. La sección Inmobiliario de Aurevia Horizon detalla estos mecanismos." },
+      { heading: "Financiación participativa e inmobiliario fraccionado", body: "La financiación participativa inmobiliaria puede tomar la forma de préstamos o suscripciones de títulos. El inmobiliario fraccionado puede significar títulos o derechos sobre rentas, según la estructura; no siempre supone ser propietario del inmueble. Para el crowdfunding de inversión sujeto al régimen europeo, la plataforma debe ser PSFP habilitado para operar en Francia (autorización francesa o pasaporte europeo). Para otras ofertas fraccionadas, el estatuto exigido depende de la estructura. Son posibles la pérdida parcial o total y la falta de liquidez. La sección Inmobiliario de Aurevia Horizon detalla estos mecanismos." },
     ],
     example: "Ejemplo ficticio: un estudio adquirido por 150.000 € (gastos incluidos) se alquila por 650 € al mes, es decir, 7.800 € al año: rentabilidad bruta del 5,2 %. Tras el impuesto sobre bienes inmuebles, los gastos no repercutibles, el seguro y un mes vacío (unos 2.300 € en total), la rentabilidad antes de impuestos baja a alrededor del 3,7 %.",
     keyPoints: [
       "La rentabilidad bruta de una vivienda en alquiler difiere mucho de la neta.",
       "Las SCPI agrupan un parque inmobiliario, con gastos de entrada a menudo altos.",
       "El valor de las participaciones de SCPI puede bajar y su reventa puede tardar.",
-      "Financiación participativa e inmobiliario fraccionado pasan por plataformas autorizadas por la AMF, con riesgo de pérdida.",
+      "El crowdfunding de inversión exige un PSFP habilitado; otras ofertas fraccionadas pueden tener un estatuto distinto. Riesgo de pérdida.",
     ],
     limits: [
       "El inmobiliario es poco líquido: deshacerse de un inmueble o de participaciones puede llevar meses.",
@@ -214,7 +214,7 @@ export const ES_B: Record<number, LessonTranslation> = {
       { prompt: "La rentabilidad bruta de una vivienda en alquiler se calcula:", options: ["Rentas anuales / precio de adquisición", "Rentas netas de gastos / precio", "Precio de reventa / precio de adquisición"], explanation: "Es la relación entre rentas anuales y precio, antes de gastos e impuestos." },
       { prompt: "Una SCPI:", options: ["Asegura el valor de sus participaciones siempre", "Gestiona inmuebles y reparte rentas", "Presta dinero a promotores inmobiliarios"], explanation: "Agrupa un parque inmobiliario; el valor de las participaciones puede bajar." },
       { prompt: "La reventa de participaciones de SCPI:", options: ["Es inmediata, como una acción", "La asegura la gestora", "Puede tardar"], explanation: "Hace falta encontrar un comprador o que la SCPI disponga de liquidez." },
-      { prompt: "Para la financiación participativa inmobiliaria, la plataforma debe estar:", options: ["Autorizada por la AMF", "Inscrita en el ORIAS", "Una entidad bancaria"], explanation: "Las plataformas deben figurar en la lista de proveedores autorizados por la AMF." },
+      { prompt: "Para el crowdfunding inmobiliario sujeto al régimen europeo, la plataforma debe ser:", options: ["PSFP habilitado en Francia", "Simplemente inscrita en el ORIAS", "Una entidad bancaria"], explanation: "El estatuto PSFP puede proceder de una autorización francesa o de un pasaporte europeo. Los registros AMF y ESMA permiten comprobar la habilitación." },
       { prompt: "En el ejemplo, ¿por qué la rentabilidad pasa del 5,2 % a alrededor del 3,7 %?", options: ["Los gastos, el impuesto inmobiliario y la vacancia", "El impuesto sobre las rentas del año", "Los intereses del préstamo del estudio"], explanation: "7.800 € − 2.300 € = 5.500 €, alrededor del 3,7 % de 150.000 €." },
     ],
   },
@@ -305,14 +305,14 @@ export const ES_B: Record<number, LessonTranslation> = {
     sections: [
       { heading: "Las etapas en orden", body: "La formación sigue un orden lógico: conocer la propia situación (curso 1), llevar un presupuesto (curso 2), constituir un fondo de emergencia (curso 3), tratar las deudas caras (cursos 5 a 7) y solo después considerar inversiones adaptadas a cada horizonte (cursos 9 a 20). Este orden no es una regla, pero evita situaciones frágiles, como invertir en bolsa una cantidad que podría necesitarse al mes siguiente." },
       { heading: "Objetivos, horizontes, limitaciones", body: "Un método personal empieza por enumerar los objetivos (reserva, proyecto a 3 años, jubilación), su importe aproximado y su horizonte. Después vienen las limitaciones: tolerancia a las pérdidas, ingresos estables o no, situación familiar, conocimientos. Asociar cada objetivo a su horizonte ayuda a elegir categorías de productos coherentes, teniendo en cuenta que a menudo coexisten varios objetivos." },
-      { heading: "Escribir, aplicar, revisar", body: "Un método escrito precisa: qué, cuánto, con qué frecuencia, en qué envoltorio y en qué ocasiones se revisará (cambio de situación, revisión anual). Puede seguirse en el diario de Aurevia Horizon. Para una recomendación personalizada, solo puede intervenir un profesional habilitado: en Francia, un asesor en inversiones financieras (CIF) inscrito en el ORIAS, tras un análisis completo de la situación." },
+      { heading: "Escribir, aplicar, revisar", body: "Un método escrito precisa: qué, cuánto, con qué frecuencia, en qué envoltorio y en qué ocasiones se revisará (cambio de situación, revisión anual). Puede seguirse en el diario de Aurevia Horizon. Para una recomendación personalizada, solo puede intervenir un profesional habilitado: en Francia, por ejemplo, un asesor en inversiones financieras (CIF) inscrito en el ORIAS o un proveedor de servicios de inversión habilitado, tras evaluar la situación." },
     ],
     example: "Ejemplo ficticio de estructura (sin producto): «Objetivo 1: reserva de 4 meses de gastos, horizonte inmediato, 150 €/mes hasta alcanzarla. Objetivo 2: proyecto a 4 años, 100 €/mes, producto poco arriesgado. Objetivo 3: largo plazo, 80 €/mes. Revisión cada enero o si cambia mi situación.»",
     keyPoints: [
       "Situación, presupuesto, reserva, deudas y después inversiones: un orden que evita situaciones frágiles.",
       "Cada objetivo tiene un importe, un horizonte y limitaciones.",
       "Un método escrito precisa qué, cuánto, cuándo y cuándo revisarlo.",
-      "Una recomendación personalizada corresponde a un profesional inscrito en el ORIAS.",
+      "Una recomendación personalizada corresponde a un profesional habilitado para la actividad.",
     ],
     limits: [
       "Esta formación es educativa: no dice a nadie qué hacer con su dinero.",

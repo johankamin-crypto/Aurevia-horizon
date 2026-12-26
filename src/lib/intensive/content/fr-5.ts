@@ -21,7 +21,7 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
       },
       {
         heading: "Compte-titres et PEA",
-        body: "Le compte-titres ordinaire (CTO) n'a ni plafond ni restriction géographique : il peut contenir actions, obligations et fonds du monde entier, mais les gains sont imposés chaque année où ils sont réalisés. Le PEA est limité aux actions européennes éligibles et aux fonds qui en détiennent au moins 75 %, avec un plafond de versements de 150 000 €. Après cinq ans, les gains sont exonérés d'impôt sur le revenu, les prélèvements sociaux restant dus. Un retrait avant cinq ans entraîne en principe la clôture du plan.",
+        body: "Le compte-titres ordinaire (CTO) n'a pas de plafond légal de versements et peut accueillir des titres de nombreux marchés, sous réserve des produits accessibles chez l'intermédiaire et des règles applicables ; les gains réalisés et revenus perçus y sont en principe imposables. Le PEA classique accueille les titres et fonds remplissant les conditions d'éligibilité, avec un plafond de versements de 150 000 €. Le délai de cinq ans commence au premier versement ; les gains retirés après ce délai sont en principe exonérés d'impôt sur le revenu, les prélèvements sociaux restant dus. Un retrait avant cinq ans entraîne en principe la clôture du plan, sauf exceptions.",
       },
       {
         heading: "Assurance vie et PER",
@@ -32,7 +32,7 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
       "Exemple fictif : le même ETF actions européennes est détenu par Lucas sur un CTO et par Inès sur un PEA ouvert depuis six ans. À gain égal, Lucas est imposé sur sa plus-value dès la vente ; Inès, après cinq ans, ne paie que les prélèvements sociaux sur le gain retiré.",
     keyPoints: [
       "Le placement est ce que l'on détient ; l'enveloppe est le cadre fiscal qui le contient.",
-      "CTO : aucune limite de titres ni de plafond, gains imposés lors de la vente.",
+      "CTO : pas de plafond légal de versements, accès selon les produits et règles ; gains réalisés généralement imposables.",
       "PEA : titres européens éligibles, plafond 150 000 €, avantage fiscal après cinq ans.",
       "PER : versements déductibles dans certaines limites, épargne bloquée sauf cas prévus.",
     ],
@@ -40,11 +40,11 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
       "Les plafonds et règles fiscales évoluent : ils sont à vérifier sur service-public.gouv.fr et impots.gouv.fr.",
       "L'intérêt d'une enveloppe dépend de la situation fiscale de chacun ; ce cours n'en recommande aucune.",
     ],
-    sources: [SP, IMPOTS, AMF],
+    sources: [{ label: "Service-Public — PEA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2385" }, IMPOTS, { label: "AMF — date d'ouverture du PEA", url: "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/pea-et-pea-pme-limportance-du-premier-versement-pour-valider-la-date-douverture" }],
     quiz: [
       q("I17-1", "Une enveloppe fiscale détermine notamment :", ["Le cours de bourse des titres détenus", "La fiscalité et la disponibilité de l'argent", "Le niveau de risque des placements"], "b", "L'enveloppe fixe le cadre juridique et fiscal, pas la performance du placement."),
       q("I17-2", "Le plafond de versements d'un PEA classique est de :", ["150 000 €", "22 950 €", "100 000 €"], "a", "Le PEA classique est plafonné à 150 000 € de versements."),
-      q("I17-3", "Le compte-titres ordinaire :", ["Est limité aux titres européens", "Est exonéré d'impôt après 5 ans", "N'a ni plafond ni limite géographique"], "c", "Le CTO peut contenir des titres du monde entier, sans plafond."),
+      q("I17-3", "Le compte-titres ordinaire :", ["Est limité aux titres européens", "Est exonéré d'impôt après 5 ans", "N'a pas de plafond légal de versements"], "c", "Le CTO peut contenir des titres de nombreux marchés, selon l'offre de l'intermédiaire et la réglementation, sans plafond légal de versements."),
       q("I17-4", "Après cinq ans, les gains retirés d'un PEA :", ["Sont exonérés de tout prélèvement", "Ne supportent que les prélèvements sociaux", "Sont soumis au prélèvement forfaitaire"], "b", "L'exonération porte sur l'impôt sur le revenu ; les prélèvements sociaux restent dus."),
       q("I17-5", "L'épargne d'un PER est en principe :", ["Disponible à tout moment, sans condition", "Bloquée jusqu'à la retraite, sauf cas prévus", "Disponible après cinq ans de détention"], "b", "Des déblocages anticipés existent, par exemple pour l'achat de la résidence principale."),
     ],
@@ -148,7 +148,7 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
       },
       {
         heading: "Financement participatif et immobilier fractionné",
-        body: "Le financement participatif immobilier consiste à prêter à un promoteur par des obligations, pour une durée courte, avec un risque de retard ou de défaut. L'immobilier fractionné permet d'acquérir des titres d'une société détenant un bien précis. Dans les deux cas, la plateforme doit être agréée par l'AMF, les montants sont bloqués et une perte totale ou partielle est possible. La rubrique Immobilier d'Aurevia Horizon détaille ces mécanismes.",
+        body: "Le financement participatif immobilier peut prendre la forme de prêts ou de souscriptions de titres. Le fractionnement immobilier peut correspondre à des titres ou à des droits aux revenus, selon le montage ; il ne signifie pas toujours être propriétaire du bien. Pour le crowdfunding d'investissement relevant du régime européen, la plateforme doit disposer du statut PSFP et être habilitée à opérer en France (agrément français ou passeport européen). Pour d'autres offres fractionnées, le statut requis dépend du montage. Une perte totale ou partielle et une absence de liquidité sont possibles. La rubrique Immobilier d'Aurevia Horizon détaille ces mécanismes.",
       },
     ],
     example:
@@ -157,18 +157,18 @@ export const LESSONS_FR_5: IntensiveLesson[] = [
       "Le rendement brut d'un logement locatif diffère fortement du rendement net.",
       "Les SCPI mutualisent un parc immobilier, avec des frais d'entrée souvent élevés.",
       "La valeur des parts de SCPI peut baisser et leur revente peut prendre du temps.",
-      "Financement participatif et immobilier fractionné passent par des plateformes agréées AMF, avec un risque de perte.",
+      "Le crowdfunding d'investissement exige un PSFP habilité ; les offres fractionnées peuvent relever d'autres statuts. Risque de perte.",
     ],
     limits: [
       "L'immobilier est peu liquide : vendre un bien ou des parts peut prendre des mois.",
       "Ce cours ne compare pas achat et location pour une situation donnée.",
     ],
-    sources: [AMF, SP, IEFP],
+    sources: [{ label: "AMF — vérifier un intermédiaire", url: "https://www.amf-france.org/fr/quelles-sont-les-verifications-faire-concernant-votre-intermediaire-financier" }, { label: "AMF — financement participatif immobilier", url: "https://www.amf-france.org/fr/espace-epargnants/comprendre-les-produits-financiers/financement-participatif-crowdfunding/investir-le-crowdfunding-immobilier" }, SP, IEFP],
     quiz: [
       q("I20-1", "Le rendement brut d'un logement locatif se calcule :", ["Loyers annuels / prix d'achat", "Loyers nets de charges / prix", "Prix de revente / prix d'achat"], "a", "C'est le rapport entre loyers annuels et prix, avant charges et impôts."),
       q("I20-2", "Une SCPI :", ["Garantit la valeur de ses parts à tout moment", "Gère un parc d'immeubles et reverse des loyers", "Prête de l'argent à des promoteurs immobiliers"], "b", "Elle mutualise un parc immobilier ; la valeur des parts peut baisser."),
       q("I20-3", "La revente de parts de SCPI :", ["Est immédiate, comme une action", "Est garantie par la société de gestion", "Peut prendre du temps"], "c", "Il faut trouver un acquéreur ou que la SCPI dispose de liquidités."),
-      q("I20-4", "Pour du financement participatif immobilier, la plateforme doit être :", ["Agréée par l'AMF", "Immatriculée à l'ORIAS", "Un établissement bancaire"], "a", "Les plateformes doivent figurer sur la liste des prestataires agréés par l'AMF."),
+      q("I20-4", "Pour du crowdfunding immobilier relevant du régime européen, la plateforme doit être :", ["PSFP habilité en France", "Simplement immatriculée à l'ORIAS", "Un établissement bancaire"], "a", "Le statut PSFP peut relever d'un agrément français ou d'un passeport européen. Les listes AMF et ESMA permettent de vérifier l'habilitation."),
       q("I20-5", "Dans l'exemple, pourquoi le rendement passe-t-il de 5,2 % à environ 3,7 % ?", ["Les charges, la taxe foncière et la vacance", "L'impôt sur les revenus fonciers de l'année", "Les intérêts du crédit immobilier du studio"], "a", "7 800 € − 2 300 € = 5 500 €, soit environ 3,7 % de 150 000 €."),
     ],
   },

@@ -48,7 +48,33 @@ try{
  assert.equal(ok(await summary(),"quota after history clear").remaining,0);
  assert.equal(ok(await b.c.rpc("agent_usage_summary_v3"),"isolated account quota").remaining,3);
  assert.ok((await a.c.from("billing_checkout_intents").select("attempt_id")).error,"Private billing table exposed");
- console.log("PASS actual Auth sign-in, RLS cross-account denial, PostgREST RPC restrictions and concurrent quota");
+ // New portfolio RPCs: real JWT/RLS, quota serialization and exact decimal transport.
+ const portfolioCandidates=[randomUUID(),randomUUID()];
+ const creates=await Promise.all(portfolioCandidates.map(id=>a.c.rpc("portfolio_create_v1",{p_id:id,p_name:"Synthetic EUR",p_wrapper:"cto",p_currency:"EUR"})));
+ assert.equal(creates.filter(r=>!r.error).length,1,"Free portfolio concurrency quota failed");
+ const pid=creates.find(r=>!r.error).data;
+ assert.ok(portfolioCandidates.includes(pid));
+ const date=new Date().toISOString().slice(0,10);
+ const record=(id,kind,amount)=>a.c.rpc("portfolio_record_v1",{
+  p_id:id,p_portfolio:pid,p_occurred_on:date,p_kind:kind,p_reference:null,p_quantity:null,p_unit_price:null,p_amount:amount,p_fee:"0",
+ });
+ ok(await record(randomUUID(),"deposit","100.00000001"),"Portfolio decimal deposit");
+ const withdrawals=await Promise.all([record(randomUUID(),"withdrawal","70"),record(randomUUID(),"withdrawal","70")]);
+ assert.equal(withdrawals.filter(r=>!r.error).length,1,"Concurrent withdrawals overran cash");
+ assert.equal(withdrawals.filter(r=>r.error?.message==="PORTFOLIO_CASH").length,1);
+ const portfolioSummary=ok(await a.c.rpc("portfolio_summary_v1"),"Portfolio summary");
+ assert.equal(portfolioSummary.length,1);
+ assert.equal(portfolioSummary[0].cash,"30.00000001","Exact decimal transport failed");
+ const portfolioDetail=ok(await a.c.rpc("portfolio_detail_v1",{p_portfolio:pid}),"Portfolio detail");
+ assert.equal(portfolioDetail.transactions.length,2);
+ assert.equal(portfolioDetail.transactions[0].amount,"100.00000001");
+ assert.deepEqual(ok(await b.c.from("tracked_portfolios").select("id"),"other user portfolio RLS"),[]);
+ const foreignPortfolio=await b.c.rpc("portfolio_detail_v1",{p_portfolio:pid});assert.ifError(foreignPortfolio.error);assert.equal(foreignPortfolio.data,null);
+ assert.ok((await a.c.from("portfolio_transactions").update({amount:1}).eq("portfolio_id",pid)).error,"Direct operation mutation allowed");
+ assert.ok((await b.c.rpc("portfolio_delete_v1",{p_portfolio:pid})).error,"Other user deletion allowed");
+ assert.ifError((await a.c.rpc("portfolio_delete_v1",{p_portfolio:pid})).error);
+ assert.deepEqual(ok(await a.c.rpc("portfolio_summary_v1"),"Portfolio deletion"),[]);
+ console.log("PASS actual Auth sign-in, RLS, PostgREST restrictions, concurrent guide/portfolio quotas and withdrawals, precise portfolio decimals");
 }finally{
  // Only synthetic accounts created by this process, on the loopback stack.
  for(const id of ids) await admin.auth.admin.deleteUser(id);

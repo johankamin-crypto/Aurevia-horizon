@@ -131,6 +131,10 @@ export const PHRASES: Record<string, Pair> = {
   "Un PEA est un compte en euros : la devise doit être EUR.": { en: "A PEA is a euro account: the currency must be EUR.", es: "Un PEA es una cuenta en euros: la divisa debe ser EUR." },
   "Le jour d'investissement doit être compris entre 1 et 28.": { en: "The investment day must be between 1 and 28.", es: "El día de inversión debe estar entre 1 y 28." },
 
+  "Positions dupliquées : données à vérifier.": { en: "Duplicate holdings: data need verification.", es: "Posiciones duplicadas: datos por verificar." },
+  "Date de composition invalide ou future.": { en: "Invalid or future composition date.", es: "Fecha de composición no válida o futura." },
+  "Somme des poids incohérente : données à vérifier.": { en: "Inconsistent total weight: data need verification.", es: "Suma de pesos incoherente: datos por verificar." },
+
   // ------------------------------------------------------------------ vérificateur d'overlap (compute.ts)
   "Composition non publiée": { en: "Composition not published", es: "Composición no publicada" },
   "Composition sans date de référence": { en: "Composition without a reference date", es: "Composición sin fecha de referencia" },

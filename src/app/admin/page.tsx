@@ -62,6 +62,7 @@ export default async function AdminDashboard() {
             </li>
           ))}
         </ul>
+        <Link href="/admin/market-research" className="btn-secondary mt-4 inline-block">Agent de veille GARBA</Link>
       </section>
     </div>
   );

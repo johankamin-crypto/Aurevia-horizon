@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function NewJournalEntryPage({ searchParams }: { searchParams: Promise<{ asset?: string }> }) {
   const { asset } = await searchParams;
   const { profile } = await requireFeature("journal", asset ? `/journal/new?asset=${encodeURIComponent(asset)}` : "/journal/new");
-  const assets = await getPublishedAssetOptions();
+  const assets = await getPublishedAssetOptions(asset);
   const { t } = await getI18n();
   const F = t.journal.form;
   // Seul un identifiant présent dans le catalogue publié est retenu
@@ -28,17 +28,14 @@ export default async function NewJournalEntryPage({ searchParams }: { searchPara
       <div className="card">
         <h1 className="mb-1 text-xl font-semibold">{F.newTitle}</h1>
         <p className="mb-6 text-sm text-ink-soft">{F.newIntro}</p>
-        {assets.length === 0 ? (
-          <p className="text-sm text-slate-500">{F.emptyCatalog}</p>
-        ) : (
-          <JournalEntryForm
+        {assets.length === 0 && <p className="text-sm text-slate-500">{F.emptyCatalog}</p>}
+        <JournalEntryForm
             action={createJournalEntry}
             assets={assets}
             defaultAssetId={defaultAssetId}
             timezone={profile.timezone}
             submitLabel={F.create}
           />
-        )}
       </div>
     </div>
   );

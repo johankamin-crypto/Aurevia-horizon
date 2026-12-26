@@ -62,14 +62,14 @@ export const EN_A: Record<number, LessonTranslation> = {
     sections: [
       { heading: "What is it for?", body: "An emergency fund is a reserve for the unexpected: a car breakdown, medical costs, loss of income, an urgent repair. Without it, the unexpected is often paid for with an overdraft or a loan, which cost interest. It is not meant to earn much: its main quality is being available immediately and not losing nominal value at the moment it is needed." },
       { heading: "How much?", body: "The often-quoted benchmark is three to six months of everyday spending. It adjusts to the situation: irregular income, insecure employment, dependent children or an essential vehicle argue for a larger reserve; a stable job and two incomes in the household may allow a smaller one. It is built up gradually, through regular deposits, rather than all at once." },
-      { heading: "Where is it kept?", body: "In France it is often held in regulated savings accounts (Livret A, LDDS, and LEP subject to income conditions): capital available at any time, interest exempt from income tax and social charges, rate set by the public authorities. Bank deposits are covered by the deposit guarantee fund (FGDR) up to €100,000 per depositor per bank. Invested in the stock market, this reserve could fall just when it is needed." },
+      { heading: "Where is it kept?", body: "In France it is often held in regulated savings accounts (Livret A, LDDS, and LEP subject to income conditions): capital available at any time, interest exempt from income tax and social charges, rate set by the public authorities. If a bank fails, eligible deposits are generally covered up to €100,000 per client per institution. Livret A, LDDS and LEP have a separate State guarantee administered by the FGDR. These guarantees do not cover market losses. Invested in the stock market, this reserve could fall just when it is needed." },
     ],
     example: "Fictional example: Léa's everyday spending is €1,400 a month. A reserve of three to six months means €4,200 to €8,400. By saving €200 a month, she reaches the bottom of the range in 21 months.",
     keyPoints: [
       "An emergency fund pays for the unexpected without borrowing.",
       "The usual benchmark is three to six months of spending, adjusted to the situation.",
       "Its main quality is availability, not return.",
-      "Regulated savings accounts and the deposit guarantee of up to €100,000 per bank are the usual reference points in France.",
+      "Eligible bank deposits and Livret A, LDDS and LEP have separate guarantees in France.",
     ],
     limits: [
       "The rate on regulated accounts changes: it can be lower than inflation in some periods.",
@@ -114,13 +114,13 @@ export const EN_A: Record<number, LessonTranslation> = {
     title: "Understanding a loan: rate, APR and total cost",
     objective: "Learn to read a loan offer: capital, term, nominal rate, APR (TAEG), monthly payment and total cost.",
     sections: [
-      { heading: "The parts of a loan", body: "A loan combines borrowed capital, a term and an interest rate. The monthly payment repays both part of the capital and the interest. In a standard amortising loan, early payments are mostly interest, then the capital share grows over time. The amortisation schedule, provided with the offer, shows this split payment by payment." },
+      { heading: "The parts of a loan", body: "A loan combines borrowed capital, a term and an interest rate. The monthly payment repays both part of the capital and the interest. In a standard amortising loan, with fixed rate and constant payments, the interest share is higher at the beginning than at the end, and the capital share grows as the debt is repaid. The amortisation schedule, provided with the offer, shows this split payment by payment." },
       { heading: "Nominal rate and APR", body: "The nominal rate is used to calculate interest. The APR (TAEG in France, the annual percentage rate of charge) is more complete: it includes interest, arrangement fees, guarantee fees and insurance when required. It is the legal indicator for comparing offers. It cannot exceed the usury rate, a ceiling regularly published by the Banque de France according to the type and term of the loan." },
-      { heading: "Term and total cost", body: "Extending the term lowers the monthly payment but raises the total cost, because interest runs for longer. The total cost of credit is everything paid on top of the capital. Comparing two offers on the monthly payment alone can therefore be misleading. For consumer credit, the borrower has a 14-day withdrawal period after signing." },
+      { heading: "Term and total cost", body: "Extending the term lowers the monthly payment but raises the total cost, because interest runs for longer. The total cost of credit is everything paid on top of the capital. Comparing two offers on the monthly payment alone can therefore be misleading. The general withdrawal period for consumer credit is 14 calendar days; the reform of 20 November 2026 notably provides extensions where mandatory information is missing." },
     ],
-    example: "Fictional example: for €10,000 borrowed at 6% (nominal rate, no fees or insurance, so the same APR), the monthly payment is about €304 over 3 years (total cost ≈ €950) and about €193 over 5 years (total cost ≈ €1,600). The monthly payment falls, the total cost rises.",
+    example: "Fictional example: for €10,000 borrowed at 6% (nominal rate, no fees or insurance, monthly rate of 0.5%; effective annual rate around 6.17%), the monthly payment is about €304 over 3 years (total cost ≈ €950) and about €193 over 5 years (total cost ≈ €1,600). The monthly payment falls, the total cost rises.",
     keyPoints: [
-      "The monthly payment repays capital and interest; at first, mostly interest.",
+      "The monthly payment repays capital and interest; at fixed rate, the interest share decreases over time.",
       "The APR includes interest, fees and required insurance: it is the figure used to compare.",
       "The usury rate caps the permitted APR.",
       "A longer term lowers the monthly payment but raises the total cost.",
@@ -133,8 +133,8 @@ export const EN_A: Record<number, LessonTranslation> = {
       { prompt: "Which indicator is used to compare loan offers?", options: ["The nominal rate", "The APR (TAEG)", "The monthly payment amount"], explanation: "The APR includes interest, fees and required insurance: it is the legal comparison indicator." },
       { prompt: "Extending a loan's term, at the same rate:", options: ["Lowers the payment and raises the total cost", "Lowers both the payment and the total cost", "Raises both the payment and the total cost"], explanation: "Interest runs for longer: each payment is smaller but the total paid rises." },
       { prompt: "The usury rate is:", options: ["The minimum rate a bank must offer", "The average loan rate for the quarter", "The legal ceiling on the APR"], explanation: "It is published by the Banque de France and a loan cannot exceed it." },
-      { prompt: "At the start of a standard amortising loan, payments are mostly:", options: ["Capital", "Interest", "Arrangement fees"], explanation: "The interest share is high at first, then falls in favour of capital." },
-      { prompt: "The withdrawal period for consumer credit is:", options: ["14 days", "7 days", "30 days"], explanation: "The borrower has 14 days after signing to withdraw." },
+      { prompt: "With a fixed-rate loan and constant payments, which share is higher at the beginning than at the end?", options: ["Capital", "Interest", "Arrangement fees"], explanation: "The interest share is high at first, then falls in favour of capital." },
+      { prompt: "The general withdrawal period for consumer credit is:", options: ["14 days", "7 days", "30 days"], explanation: "In general, 14 calendar days; exceptions and extensions apply in certain circumstances." },
     ],
   },
   6: {
@@ -180,7 +180,7 @@ export const EN_A: Record<number, LessonTranslation> = {
       "An over-indebtedness case is filed free of charge with the Banque de France.",
     ],
     limits: [
-      "The exact terms of the over-indebtedness procedure depend on each situation and are assessed by the commission.",
+      "The exact procedure depends on the situation. Sole traders are subject to special rules and may need to apply to the competent court even for personal debts.",
       "This lesson does not replace support from a budget advice service or a specialist association.",
     ],
     quiz: [
@@ -249,14 +249,14 @@ export const EN_A: Record<number, LessonTranslation> = {
     title: "Life insurance: euro funds and unit-linked funds",
     objective: "Understand how a French life insurance contract (assurance vie) works, its two main families of funds and its fees.",
     sections: [
-      { heading: "A contract, not a single investment", body: "Assurance vie is a contract into which the saver pays sums that are invested in one or more funds. The money remains available: a withdrawal (called a surrender, or rachat) is possible at any time, even if payment may take a few days. The contract also lets you name beneficiaries who will receive the capital on death, under a specific tax framework." },
+      { heading: "A contract, not a single investment", body: "Assurance vie is a contract into which the saver pays sums that are invested in one or more funds. The money remains available: a withdrawal (called a surrender, or rachat) is possible at any time, subject to applicable conditions; in France payment after a surrender request may take up to two months. The contract also lets you name beneficiaries who will receive the capital on death, under a specific tax framework." },
       { heading: "Euro funds and unit-linked funds", body: "The euro fund generally protects the capital paid in, net of fees: the insurer commits to its value, and interest earned each year is permanently acquired in most contracts. Its return is known each year, after the fact. Unit-linked funds (equity, bond, property funds, ETFs) offer no capital protection: their value rises and falls with the markets. Many contracts mix the two." },
-      { heading: "Fees and tax", body: "Fees to look at are entry fees on deposits, the contract's annual management fees, each unit-linked fund's own fees and any switching fees. Over time, a few tenths of a point make a big difference. Tax on gains becomes more favourable after the contract has been held for eight years. Sums are protected by the French life insurance guarantee fund (FGAP) up to €70,000 per insured person per insurer." },
+      { heading: "Fees and tax", body: "Fees to look at are entry fees on deposits, the contract's annual management fees, each unit-linked fund's own fees and any switching fees. Over time, a few tenths of a point make a big difference. Tax on gains becomes more favourable after the contract has been held for eight years. The FGAP can intervene if an eligible insurer fails, generally up to €70,000 per insured person, subscriber or beneficiary per insurer. It does not protect against market losses." },
     ],
     example: "Fictional example: €20,000 is paid in, 70% into the euro fund and 30% into an equity unit-linked fund. If shares fall 20% in the same year and the euro fund pays 2.5% net, the contract is worth about 14,350 + 4,800 = €19,150.",
     keyPoints: [
       "Assurance vie is a contract; the money remains available through surrender.",
-      "Euro fund: capital protected by the insurer, net of fees.",
+      "Euro fund: the scope of capital protection and fees depends on the contract.",
       "Unit-linked funds: no capital protection, variable value.",
       "Tax on gains becomes more favourable after eight years.",
     ],
@@ -266,7 +266,7 @@ export const EN_A: Record<number, LessonTranslation> = {
     ],
     quiz: [
       { prompt: "Taking money out of an assurance vie contract is called:", options: ["A switch", "A surrender (rachat)", "A top-up payment"], explanation: "The withdrawal is called a surrender; it is possible at any time." },
-      { prompt: "In the euro fund:", options: ["The capital paid in, net of fees, is protected", "The capital follows stock market swings", "The return is fixed for the whole term"], explanation: "The insurer commits to the value of the capital, net of fees." },
+      { prompt: "In the euro fund:", options: ["The contract provides capital protection whose scope may vary", "The capital follows stock market swings", "The return is fixed for the whole term"], explanation: "The insurer commits to the value of the capital, net of fees." },
       { prompt: "Unit-linked funds:", options: ["Are protected by the insurer, like the euro fund", "Have a return known in advance each year", "Can lose value"], explanation: "Their value follows the markets, up and down." },
       { prompt: "Tax on assurance vie gains becomes more favourable after:", options: ["4 years", "8 years", "12 years"], explanation: "Eight years of holding the contract is the key threshold." },
       { prompt: "In the example, why is the contract worth less than €20,000?", options: ["The fall in shares exceeds the euro fund's gain", "The euro fund lost value this year", "Entry fees taken at subscription absorbed €850"], explanation: "€6,000 in shares falls by €1,200; €14,000 in euros gains €350: €19,150 in total." },

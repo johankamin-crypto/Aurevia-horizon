@@ -23,7 +23,7 @@ export const COURSES_ES: CourseTranslations = {
       "Pérdida de capital: el valor de una inversión en acciones puede bajar de forma duradera, incluso por debajo de la cantidad invertida.",
       "Volatilidad: amplitud de las variaciones de precio. Una volatilidad alta implica grandes oscilaciones, al alza y a la baja, en periodos cortos.",
       "Liquidez: facilidad con la que un título se compra o se vende rápidamente sin mover su precio. Un título poco negociado puede ser difícil de vender al precio esperado.",
-      "Horizonte: tiempo durante el cual el dinero puede permanecer invertido sin necesitarlo. Cuanto más corto es, menos tiempo tiene una caída temporal para compensarse.",
+      "Horizonte: tiempo durante el cual el dinero puede permanecer invertido sin necesitarlo. Un horizonte largo da tiempo, pero nunca garantiza recuperar una pérdida.",
       "Disciplina: unas reglas escritas de antemano (importe, frecuencia, criterio de revisión) limitan las decisiones tomadas por impulso.",
       "Posibles ventajas: participar en la actividad de las empresas, posibles dividendos, diversificación. Inconvenientes: incertidumbre, comisiones, fiscalidad, tiempo de seguimiento.",
     ],
@@ -69,9 +69,9 @@ export const COURSES_ES: CourseTranslations = {
       "Antes de cualquier inversión con riesgo, algunas bases: conocer su presupuesto, constituir un fondo de emergencia, entender el interés compuesto, medir el efecto acumulado de las comisiones y no sumar nunca importes expresados en divisas diferentes.",
     keyPoints: [
       "Presupuesto: distinguir ingresos, gastos fijos y gastos variables para conocer la cantidad realmente disponible cada mes.",
-      "Fondo de emergencia: una reserva disponible de inmediato, en un producto cuyo valor no varía, separada de las inversiones en bolsa.",
+      "Fondo de emergencia: reserva fácilmente disponible para imprevistos, separada de las inversiones arriesgadas. La protección del capital, los plazos de retirada y la inflación son cuestiones distintas.",
       "Interés compuesto: las ganancias reinvertidas generan a su vez ganancias. 1.000 € a un tipo ficticio del 5 % valen 1.050 € al cabo de un año y luego 1.102,50 € al cabo de dos años.",
-      "Comisiones y fricción: corretaje, gastos corrientes de los fondos, diferencial de compra/venta, comisiones de cambio… se acumulan. Con igual rentabilidad, un 1 % de comisiones anuales reduce el valor final en un 9,6 % aproximadamente al cabo de 10 años.",
+      "Comisiones y fricción: corretaje, gastos corrientes de los fondos, diferencial de compra/venta, comisiones de cambio… se acumulan. Ejemplo simplificado: si se descuenta el 1 % del valor al final de cada año, tras 10 años queda alrededor del 90,4 % del valor que tendría la misma inversión sin esos gastos.",
       "Separación de divisas: 300 EUR y 200 USD no son «500». Sumarlos sin una conversión fechada falsea la lectura; por eso el Diario muestra totales separados por divisa.",
     ],
     limits: [
@@ -154,8 +154,8 @@ export const COURSES_ES: CourseTranslations = {
       "Crecimiento: empresas cuya cifra de negocios aumenta rápido, a menudo valoradas con múltiplos elevados y sensibles a las decepciones.",
       "Valor (value): empresas valoradas con múltiplos más bajos, a veces por dificultades reales.",
       "Gestión pasiva (fondo indexado) o activa (selección por un gestor): la segunda suele costar más y no supera sistemáticamente a su índice.",
-      "PER = cotización ÷ beneficio por acción. Se compara dentro de un mismo sector y en el tiempo; existen otros ratios (valor de empresa / EBITDA, rentabilidad por dividendo).",
-      "Fuentes primarias: informe anual 10-K, informe trimestral 10-Q y comunicaciones de hechos relevantes 8-K, consultables gratuitamente en EDGAR. Distinga hechos publicados, estimaciones y opiniones.",
+      "PER = cotización ÷ beneficio por acción. Un beneficio nulo o negativo dificulta su interpretación. Se compara dentro del mismo sector y en el tiempo; existen otros indicadores (valor de empresa / beneficio antes de intereses, impuestos, depreciaciones y amortizaciones, rentabilidad por dividendo).",
+      "Fuentes primarias: en EDGAR, las sociedades estadounidenses utilizan, entre otros, el 10-K anual, el 10-Q trimestral y el 8-K para hechos relevantes. Algunos emisores extranjeros utilizan el 20-F anual y el 6-K. Los hechos publicados se distinguen de las estimaciones y opiniones.",
       "Riesgos concretos que leer: concentración de clientes, endeudamiento, dilución (emisión de nuevas acciones), dependencia de un producto. Una condición de invalidación cuantificada, fijada de antemano, indica cuándo una tesis deja de sostenerse.",
     ],
     limits: [
@@ -175,7 +175,7 @@ export const COURSES_ES: CourseTranslations = {
         explanation: "PER = cotización ÷ beneficio por acción. El dividendo dividido por la cotización da la rentabilidad por dividendo.",
       },
       "A2-q2": {
-        prompt: "¿Dónde encontrar el informe anual oficial de una sociedad cotizada en Estados Unidos?",
+        prompt: "¿Dónde encontrar el informe anual oficial de una sociedad estadounidense sujeta a informes 10-K?",
         options: {
           a: "En un foro de discusión",
           b: "En el formulario 10-K presentado ante la SEC (base EDGAR)",
@@ -202,8 +202,8 @@ export const COURSES_ES: CourseTranslations = {
       "Índices: CAC 40 (40 grandes valores de la Bolsa de París), Euro Stoxx 50 (50 grandes valores de la zona euro).",
       "Liquidación: T+2 en la Unión Europea; el paso a T+1 está fijado para el 11 de octubre de 2027 por la normativa europea.",
       "PEA: uno por persona mayor de edad con domicilio fiscal en Francia. Límite de aportaciones de 150.000 € para un PEA clásico y de 20.000 € para un mayor de edad vinculado al hogar fiscal de sus padres (service-public.gouv.fr, verificado en 2026).",
-      "Títulos elegibles: acciones de sociedades con sede en la Unión Europea o en el Espacio Económico Europeo, y fondos invertidos al menos en un 75 % en dichos títulos.",
-      "Fiscalidad: en principio, una retirada antes del final del 5.º año conlleva el cierre del plan. Después de 5 años, las ganancias están exentas del impuesto sobre la renta, pero siguen sujetas a las cotizaciones sociales, cuyo tipo fija la ley.",
+      "Títulos admisibles: entre otros, ciertas acciones de sociedades europeas y fondos que cumplen las condiciones de admisión, normalmente incluida una cuota del 75 % de títulos admisibles. El lugar de cotización por sí solo no determina la admisión.",
+      "Fiscalidad: el plazo de cinco años empieza con la primera aportación, fecha de apertura del plan, no con cada compra. Una retirada antes de cinco años suele cerrar el plan (hay excepciones). Después de cinco años, las ganancias retiradas suelen estar exentas del impuesto sobre la renta; siguen sujetas a las cotizaciones sociales.",
       "Horizonte de análisis: la regla de los 5 años favorece una lectura a largo plazo, pero el horizonte sigue siendo propio de cada persona.",
     ],
     limits: [
@@ -229,7 +229,7 @@ export const COURSES_ES: CourseTranslations = {
         options: {
           a: "Sí, todas las acciones cotizadas son elegibles",
           b: "Sí, si reparte dividendo",
-          c: "No: el PEA está reservado a las sociedades europeas elegibles y a los fondos que poseen al menos un 75 % de ellas",
+          c: "No: solo se admiten los títulos y fondos que cumplen las condiciones del PEA",
         },
         explanation: "Una acción estadounidense no es elegible. Algunos ETF elegibles siguen, sin embargo, índices mundiales: el curso B2 explica cómo.",
       },
@@ -238,14 +238,14 @@ export const COURSES_ES: CourseTranslations = {
   B2: {
     title: "ETF elegibles para el PEA: comisiones, réplica, distribución y solapamiento",
     summary:
-      "Un ETF busca reproducir un índice. Para leer una ficha de ETF, cuatro referencias: los gastos corrientes (TER), el método de réplica, la política de distribución y el solapamiento con los demás fondos que ya posee.",
+      "Un ETF es un fondo cotizado. Este curso trata los ETF indexados, que intentan seguir un índice; también existen ETF activos. Cuatro puntos de referencia: gastos corrientes (TER), réplica, distribución y solapamiento.",
     keyPoints: [
-      "TER: gastos anuales descontados del valor del fondo. Un TER del 0,20 % representa unos 2 € al año por cada 1.000 € invertidos.",
+      "TER: gastos anuales descontados del valor del fondo. Un TER del 0,20 % representa unos 2 € al año sobre un valor medio de 1.000 €.",
       "Réplica física: el fondo posee los títulos del índice, en su totalidad o mediante una muestra.",
       "Réplica sintética: el fondo posee otros títulos y recibe la rentabilidad del índice mediante un contrato de permuta (swap) con un banco. Es este mecanismo el que permite a algunos ETF elegibles para el PEA seguir índices no europeos; añade un riesgo de contraparte regulado.",
-      "Acumulación: los dividendos se reinvierten en el fondo. Distribución: se abonan periódicamente a los partícipes.",
-      "Solapamiento (overlap): un ETF «Mundo» y un ETF «Estados Unidos» poseen en gran parte las mismas empresas. Mantener varios aporta entonces poca diversificación. Este indicador debe estar siempre fechado.",
-      "Diferencia de seguimiento: la rentabilidad de un ETF difiere ligeramente de la de su índice (comisiones, método, fiscalidad de los dividendos).",
+      "Acumulación: los ingresos se reinvierten según la política del fondo. Distribución: pueden abonarse a los partícipes; el pago no está garantizado.",
+      "Solapamiento (overlap): dos ETF pueden estar expuestos a las mismas empresas. Una comparación ponderada de posiciones comunes puede revelar concentración, no necesariamente un error. La fecha y la cobertura importan; en un ETF sintético, los títulos poseídos pueden diferir de los del índice.",
+      "Diferencia de seguimiento: la rentabilidad de un ETF indexado puede diferir de la de su índice (gastos, método, fiscalidad de los ingresos).",
     ],
     limits: [
       "El TER no es el coste total: el corretaje, el diferencial de compra/venta y las posibles comisiones de cambio se suman.",
@@ -271,11 +271,11 @@ export const COURSES_ES: CourseTranslations = {
       "B2-q3": {
         prompt: "Dos ETF presentan un fuerte solapamiento. Esto significa…",
         options: {
-          a: "Que poseen en gran parte las mismas empresas, lo que limita la diversificación adicional",
+          a: "Que las posiciones comunes tienen un peso importante, lo que puede limitar la diversificación",
           b: "Que tienen las mismas comisiones",
           c: "Que pertenecen al mismo emisor",
         },
-        explanation: "El solapamiento mide las posiciones comunes. No dice nada de las comisiones ni del emisor.",
+        explanation: "El solapamiento mide el peso de las posiciones comunes según los datos disponibles. No dice nada de los gastos ni del emisor y no implica vender.",
       },
     },
   },

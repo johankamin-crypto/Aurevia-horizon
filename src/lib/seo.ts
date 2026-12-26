@@ -20,6 +20,7 @@ export const PRIVATE_PREFIXES = [
   "/auth",
   "/account",
   "/dashboard",
+  "/portefeuilles",
   "/assets",
   "/desabonnement",
   "/formation",

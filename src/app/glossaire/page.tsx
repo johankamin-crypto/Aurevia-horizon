@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { beginnerGuide } from "@/lib/learn/beginner";
 import Link from "next/link";
 import { localizedGlossary } from "@/lib/learn/localize";
 import { INTL_TAG } from "@/lib/i18n/config";
@@ -28,6 +29,7 @@ export default async function GlossaryPage() {
   // Visiteur : le lien vers les cours ouvre la création de compte gratuite
   const learnHref = userId ? "/learn" : "/login?next=%2Flearn&signup=1";
   const G = t.learn.glossary;
+  const B = beginnerGuide(locale);
   const sorted = localizedGlossary(locale).sort((a, b) => a.term.localeCompare(b.term, INTL_TAG[locale]));
 
   return (
@@ -51,9 +53,10 @@ export default async function GlossaryPage() {
           </div>
         ))}
       </dl>
-      <Link href={learnHref} className="btn-secondary">
-        {G.courses}
-      </Link>
+      <div className="flex flex-wrap gap-3">
+        <Link href="/debuter" className="btn">{B.shortLink}</Link>
+        <Link href={learnHref} className="btn-secondary">{G.courses}</Link>
+      </div>
     </div>
   );
 }

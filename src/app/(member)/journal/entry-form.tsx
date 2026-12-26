@@ -1,11 +1,13 @@
 "use client";
 
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useMemo, useState, useTransition } from "react";
 import { FieldError, FormMessage, SubmitButton, ActionForm } from "@/components/ui";
 import { initialActionState, type ActionState } from "@/lib/actions";
 import { ACCOUNT_WRAPPERS, ALERT_MODES, CURRENCIES, HORIZONS, type Currency } from "@/lib/domain/enums";
 import { useI18n } from "@/components/i18n-provider";
 import { fmt } from "@/lib/i18n/config";
+import Link from "next/link";
+import { searchJournalOptions } from "./actions";
 import type { AssetOptionRow, JournalEntryRow } from "@/lib/db/types";
 
 type Action = (prev: ActionState, formData: FormData) => Promise<ActionState>;
@@ -36,11 +38,39 @@ export function JournalEntryForm({
   );
   const [currency, setCurrency] = useState<Currency>(entry?.monthly_currency ?? prefill?.currency ?? "EUR");
 
-  const selected = useMemo(() => assets.find((a) => a.id === assetId), [assets, assetId]);
+  const [options, setOptions] = useState(assets);
+  const [searchText, setSearchText] = useState("");
+  const [resultCount, setResultCount] = useState<number | null>(null);
+  const [searchFailed, setSearchFailed] = useState(false);
+  const [searchPending, startSearch] = useTransition();
+  const selected = useMemo(() => options.find((a) => a.id === assetId), [options, assetId]);
+  const search = () => {
+    startSearch(async () => {
+      const result = await searchJournalOptions(searchText, assetId);
+      setSearchFailed(!result.ok);
+      if (result.ok) {
+        const previous = selected && !result.items.some((a) => a.id === selected.id) ? [selected] : [];
+        setOptions([...previous, ...result.items]);
+        setResultCount(result.total);
+      }
+    });
+  };
   const peaBlocked = wrapper === "pea" && selected !== undefined && !selected.pea_eligible;
 
   return (
     <ActionForm action={formAction} className="space-y-5" noValidate>
+      <div className="space-y-2">
+        <label htmlFor="journal-asset-search" className="label">{t.reference.searchJournal}</label>
+        <div className="flex flex-wrap gap-2">
+          <input id="journal-asset-search" type="search" className="field flex-1" maxLength={80}
+            value={searchText} onChange={(e) => setSearchText(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (!searchPending) search(); } }} />
+          <button type="button" className="btn-secondary" disabled={searchPending} onClick={search}>{t.reference.submit}</button>
+        </div>
+        {searchFailed && <p role="alert" className="text-sm text-amber-800">{t.reference.addError}</p>}
+        {resultCount !== null && <p role="status" className="text-sm text-slate-500">{fmt(t.reference.searchResults, { n: resultCount })}</p>}
+        <p className="text-xs text-slate-500">{t.reference.searchJournalHint} <Link href="/assets/etf" className="underline">{t.reference.catalogLink}</Link></p>
+      </div>
       <div>
         <label htmlFor="asset_id" className="label">
           {F.asset}
@@ -52,8 +82,9 @@ export function JournalEntryForm({
           required
           value={assetId}
           onChange={(e) => {
+            if (searchPending) return;
             setAssetId(e.target.value);
-            const a = assets.find((x) => x.id === e.target.value);
+            const a = options.find((x) => x.id === e.target.value);
             if (a) {
               setCurrency(a.currency);
               if (a.market === "BRVM") setWrapper("brvm_sgi");
@@ -61,7 +92,7 @@ export function JournalEntryForm({
           }}
         >
           <option value="">{F.choose}</option>
-          {assets.map((a) => (
+          {options.map((a) => (
             <option key={a.id} value={a.id}>
               {a.name}
               {a.ticker ? ` (${a.ticker})` : ""} · {a.market}

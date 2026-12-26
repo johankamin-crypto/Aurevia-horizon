@@ -3,10 +3,13 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { getPublishedAsset } from "@/lib/assets/queries";
+import { getReferenceForAsset } from "@/lib/reference/queries";
+import { referenceHref } from "@/lib/reference/identity";
 import { requireUser } from "@/lib/auth/session";
 import { canUseFeature, upgradePath } from "@/lib/auth/entitlements";
 import { LockedFeature } from "@/components/upgrade-cta";
 import { readHoldings, readMetrics, readOverlaps, readRisks } from "@/lib/assets/content";
+import { dedupeHoldings } from "@/lib/assets/holding-identity";
 import type { DataStatus } from "@/lib/domain/enums";
 import { fmt } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
@@ -55,12 +58,18 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
   const asset = await getPublishedAsset(id, canDossier ? "full" : "summary");
   if (!asset) notFound(); // inexistante, brouillon, en relecture ou archivée
   // Ligne minimale du référentiel (aucun dossier rédigé) : on renvoie vers le référentiel
-  if (asset.origin === "reference") redirect(`/assets/etf?${asset.market === "BRVM" ? "m=brvm&" : ""}q=${encodeURIComponent(asset.isin ?? asset.ticker ?? asset.name)}`);
+  if (asset.origin === "reference") {
+    const ref = await getReferenceForAsset(asset);
+    if (ref) redirect(referenceHref(ref.id));
+    // Delisted/inactive reference: preserve the existing journal link without pretending a detailed file exists.
+    const market = asset.market === "US" ? "m=us&" : asset.market === "BRVM" ? "m=brvm&" : "";
+    redirect(`/assets/etf?${market}q=${encodeURIComponent(asset.isin ?? asset.ticker ?? asset.name)}`);
+  }
 
   const d = asset.asset_details;
   const risks = readRisks(d?.risks_json);
   const metrics = readMetrics(d?.key_metrics_json);
-  const holdings = readHoldings(d?.top_holdings_json);
+  const { items: holdings, duplicateCount } = dedupeHoldings(readHoldings(d?.top_holdings_json));
   const overlaps = readOverlaps(d?.overlap_benchmarks_json);
   const source = safeSource(asset.source_url);
   const isEtf = asset.asset_class === "etf_pea";
@@ -185,7 +194,8 @@ export default async function AssetPage({ params }: { params: Promise<{ id: stri
               <h3 className="pt-2 text-sm font-semibold">
                 {D.holdings} {d?.top_holdings_as_of && <span className="font-normal text-slate-500">{fmt(D.asOf, { date: formatIsoDate(d.top_holdings_as_of) })}</span>}
               </h3>
-              {holdings.length === 0 ? (
+              {duplicateCount > 0 && <p role="note" className="text-sm text-amber-900">{t.reference.duplicateData}</p>}
+                {holdings.length === 0 ? (
                 <p>{PENDING}</p>
               ) : (
                 <table className="w-full text-sm">

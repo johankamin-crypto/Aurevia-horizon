@@ -4,7 +4,7 @@ import { timingSafeEqual } from "node:crypto";
 import { optionalServerEnv } from "@/lib/env.server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { syncSubscriptionFromStripe } from "@/lib/stripe/sync";
-import { getMarketProvider, type MarketFeed } from "@/lib/connectors/market-data";
+import { runMarketResearch, runLicensedMarketQuotes } from "@/lib/market/service";
 import { getRedis } from "@/lib/connectors/redis";
 import { captureError } from "@/lib/connectors/monitoring";
 import { runPlanner } from "@/lib/alerts/planner";
@@ -92,13 +92,8 @@ const jobs: Record<string, () => Promise<JobResult>> = {
 
   /** Synchronisation des flux marchés (adaptateurs non configurés => aucun chiffre écrit). */
   async "market-sync"() {
-    const feeds: MarketFeed[] = ["eu_etf", "equities", "brvm"];
-    return Object.fromEntries(
-      feeds.map((feed) => {
-        const provider = getMarketProvider(feed);
-        return [feed, provider.isConfigured() ? "configured_not_implemented" : "skipped_not_configured"];
-      }),
-    );
+    const [research, quotes] = await Promise.all([runMarketResearch(), runLicensedMarketQuotes()]);
+    return { research, quotes };
   },
 
   /** Planification des alertes dues (récapitulatifs mensuels, briefs) dans le fuseau de chaque membre. */

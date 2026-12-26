@@ -6,6 +6,7 @@
     { "path": "/api/cron/alerts-dispatch", "schedule": "*/5 * * * *" },
     { "path": "/api/cron-withdrawal", "schedule": "*/5 * * * *" },
     { "path": "/api/cron/stripe-reconcile", "schedule": "20 * * * *" },
+    { "path": "/api/cron/market-sync", "schedule": "*/15 * * * *" },
     { "path": "/api/cron/cleanup", "schedule": "35 3 * * *" }
   ]
 }
