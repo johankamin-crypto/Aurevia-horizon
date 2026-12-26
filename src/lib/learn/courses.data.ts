@@ -11,7 +11,7 @@
 import type { CourseCode } from "../domain/enums.ts";
 import type { GlossaryId } from "./glossary.data.ts";
 
-export const CONTENT_VERSION = "2026-12-17";
+export const CONTENT_VERSION = "2026-12-26";
 
 export type BlockId = "0" | "A" | "B" | "C";
 
@@ -63,7 +63,7 @@ export const COURSES: readonly Course[] = [
       "Perte en capital : la valeur d'un placement en actions peut baisser durablement, jusqu'à passer sous la somme investie.",
       "Volatilité : ampleur des variations de prix. Une forte volatilité implique des écarts importants, à la hausse comme à la baisse, sur de courtes périodes.",
       "Liquidité : facilité avec laquelle un titre s'achète ou se vend rapidement sans faire bouger son prix. Un titre peu échangé peut être difficile à vendre au prix espéré.",
-      "Horizon : durée pendant laquelle l'argent peut rester placé sans en avoir besoin. Plus il est court, moins une baisse temporaire a le temps d'être compensée.",
+      "Horizon : durée pendant laquelle l'argent peut rester placé sans en avoir besoin. Un horizon long donne du temps, mais ne garantit jamais qu'une perte sera récupérée.",
       "Discipline : des règles écrites à l'avance (montant, fréquence, critère de révision) limitent les décisions prises sous le coup de l'émotion.",
       "Avantages possibles : participation à l'activité des entreprises, dividendes éventuels, diversification. Inconvénients : incertitude, frais, fiscalité, temps de suivi.",
     ],
@@ -72,7 +72,7 @@ export const COURSES: readonly Course[] = [
       "La diversification réduit certains risques spécifiques mais pas le risque de marché dans son ensemble.",
       "Ce cours n'indique pas si investir vous convient, ni pour quel montant : cela dépend de votre situation personnelle.",
     ],
-    glossary: ["perte_capital", "volatilite", "liquidite", "horizon"],
+    glossary: ["perte_capital", "volatilite", "liquidite", "horizon", "trading", "action"],
     sources: [
       { label: "AMF — espace épargnants", url: "https://www.amf-france.org" },
       { label: "La finance pour tous (IEFP)", url: "https://www.lafinancepourtous.com" },
@@ -123,9 +123,9 @@ export const COURSES: readonly Course[] = [
       "Avant tout placement risqué, quelques bases : connaître son budget, constituer une épargne de précaution, comprendre les intérêts composés, mesurer l'effet cumulé des frais et ne jamais additionner des montants exprimés dans des devises différentes.",
     keyPoints: [
       "Budget : distinguer revenus, dépenses fixes et dépenses variables pour connaître la somme réellement disponible chaque mois.",
-      "Épargne de précaution : une réserve disponible immédiatement, sur un support dont la valeur ne varie pas, séparée des placements en bourse.",
+      "Épargne de précaution : une réserve facilement disponible pour les imprévus, séparée des placements risqués. La protection du capital, les délais de retrait et l'inflation sont trois éléments distincts.",
       "Intérêts composés : les gains réinvestis produisent eux-mêmes des gains. 1 000 € à un taux fictif de 5 % valent 1 050 € après un an, puis 1 102,50 € après deux ans.",
-      "Frais et friction : courtage, frais courants des fonds, écart achat/vente, frais de change… se cumulent. À performance égale, 1 % de frais annuels réduit la valeur finale d'environ 9,6 % au bout de 10 ans.",
+      "Frais et friction : courtage, frais courants des fonds, écart achat/vente, frais de change… se cumulent. Exemple simplifié : si 1 % de la valeur est prélevé en fin de chaque année, sur 10 ans il reste environ 90,4 % de la valeur qu'aurait eue le même placement sans ces frais.",
       "Séparation des devises : 300 EUR et 200 USD ne font pas « 500 ». Additionner sans conversion datée fausse la lecture ; c'est pourquoi le Journal affiche des totaux séparés par devise.",
     ],
     limits: [
@@ -133,7 +133,7 @@ export const COURSES: readonly Course[] = [
       "Le montant adapté pour une épargne de précaution dépend de chaque situation (charges, stabilité des revenus).",
       "Les frais réels varient selon les établissements : consultez les documents tarifaires.",
     ],
-    glossary: ["epargne_precaution", "interets_composes", "ter", "xof"],
+    glossary: ["budget", "epargne_precaution", "interets_composes", "inflation", "ter", "xof"],
     sources: [
       { label: "La finance pour tous (IEFP)", url: "https://www.lafinancepourtous.com" },
       { label: "Banque de France — éducation financière", url: "https://www.mesquestionsdargent.fr" },
@@ -197,7 +197,7 @@ export const COURSES: readonly Course[] = [
       "Les horaires et jours fériés américains diffèrent des calendriers européens.",
       "La fiscalité des dividendes étrangers dépend de votre situation : vérifiez auprès de votre établissement ou de l'administration fiscale.",
     ],
-    glossary: ["indice", "reglement_t2", "irvm", "horizon"],
+    glossary: ["indice", "reglement_t2", "irvm", "horizon", "cours", "cto"],
     sources: [
       { label: "Investor.gov (SEC) — notions de base", url: "https://www.investor.gov" },
       { label: "SEC — base EDGAR", url: "https://www.sec.gov/edgar" },
@@ -250,8 +250,8 @@ export const COURSES: readonly Course[] = [
       "Croissance : entreprises dont le chiffre d'affaires progresse vite, souvent valorisées à des multiples élevés et sensibles aux déceptions.",
       "Valeur (value) : entreprises valorisées à des multiples plus faibles, parfois en raison de difficultés réelles.",
       "Gestion passive (fonds indiciel) ou active (sélection par un gérant) : la seconde coûte en général plus cher et ne fait pas systématiquement mieux que son indice.",
-      "PER = cours ÷ bénéfice par action. À comparer dans un même secteur et dans le temps ; d'autres ratios existent (valeur d'entreprise / EBITDA, rendement du dividende).",
-      "Sources primaires : rapport annuel 10-K, rapport trimestriel 10-Q et déclarations d'événements 8-K, consultables gratuitement sur EDGAR. Distinguez faits publiés, estimations et opinions.",
+      "PER = cours ÷ bénéfice par action. Un bénéfice nul ou négatif rend ce ratio peu interprétable. Il se compare dans un même secteur et dans le temps ; d'autres repères existent (valeur d'entreprise / résultat opérationnel avant amortissements, rendement du dividende).",
+      "Sources primaires : sur EDGAR, les sociétés américaines utilisent notamment le 10-K annuel, le 10-Q trimestriel et le 8-K pour les événements importants. Certains émetteurs étrangers utilisent le 20-F annuel et le 6-K. Les faits publiés sont distincts des estimations et des opinions.",
       "Risques concrets à lire : concentration de clients, endettement, dilution (émission de nouvelles actions), dépendance à un produit. Une condition d'invalidation chiffrée, fixée à l'avance, indique quand une thèse ne tient plus.",
     ],
     limits: [
@@ -259,7 +259,7 @@ export const COURSES: readonly Course[] = [
       "Les estimations des analystes peuvent se révéler fausses.",
       "Un style peut rester en retrait pendant plusieurs années.",
     ],
-    glossary: ["per", "volatilite", "horizon"],
+    glossary: ["per", "volatilite", "horizon", "performance", "dividende"],
     sources: [
       { label: "SEC — base EDGAR", url: "https://www.sec.gov/edgar" },
       { label: "Investor.gov (SEC)", url: "https://www.investor.gov" },
@@ -278,7 +278,7 @@ export const COURSES: readonly Course[] = [
       },
       {
         id: "A2-q2",
-        prompt: "Où trouver le rapport annuel officiel d'une société cotée aux États-Unis ?",
+        prompt: "Où trouver le rapport annuel officiel d'une société américaine soumise au reporting 10-K ?",
         options: [
           { id: "a", label: "Sur un forum de discussion" },
           { id: "b", label: "Dans le formulaire 10-K déposé auprès de la SEC (base EDGAR)" },
@@ -314,8 +314,8 @@ export const COURSES: readonly Course[] = [
       "Indices : CAC 40 (40 grandes valeurs de la Bourse de Paris), Euro Stoxx 50 (50 grandes valeurs de la zone euro).",
       "Règlement-livraison : T+2 dans l'Union européenne ; le passage à T+1 est fixé au 11 octobre 2027 par la réglementation européenne.",
       "PEA : un seul par personne majeure domiciliée fiscalement en France. Plafond de versements de 150 000 € pour un PEA classique, 20 000 € pour un majeur rattaché au foyer fiscal de ses parents (service-public.gouv.fr, vérifié en 2026).",
-      "Titres éligibles : actions de sociétés ayant leur siège dans l'Union européenne ou l'Espace économique européen, et fonds investis à au moins 75 % dans ces titres.",
-      "Fiscalité : en principe, un retrait avant la fin de la 5e année entraîne la clôture du plan. Après 5 ans, les gains sont exonérés d'impôt sur le revenu mais restent soumis aux prélèvements sociaux, dont le taux est fixé par la loi.",
+      "Titres éligibles : notamment certaines actions de sociétés européennes et les fonds qui respectent leurs conditions d'éligibilité, dont généralement un quota de 75 % de titres éligibles. La seule place de cotation ne suffit pas à établir l'éligibilité.",
+      "Fiscalité : le délai de 5 ans commence au premier versement, date d'ouverture du plan, non à chaque achat. Avant 5 ans, un retrait entraîne en principe la clôture (exceptions prévues). Après 5 ans, les gains retirés sont en principe exonérés d'impôt sur le revenu ; les prélèvements sociaux restent dus.",
       "Horizon d'analyse : la règle des 5 ans favorise une lecture de long terme, mais l'horizon reste propre à chacun.",
     ],
     limits: [
@@ -323,10 +323,10 @@ export const COURSES: readonly Course[] = [
       "Les cas particuliers (PEA-PME-ETI, PEA assurance, transfert, décès) ne sont pas couverts ici.",
       "Ce cours ne constitue pas un conseil fiscal.",
     ],
-    glossary: ["pea", "indice", "reglement_t2", "horizon"],
+    glossary: ["pea", "cto", "indice", "reglement_t2", "horizon"],
     sources: [
       { label: "Service-public.gouv.fr — Plan d'épargne en actions", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2385" },
-      { label: "AMF — PEA", url: "https://www.amf-france.org" },
+      { label: "AMF — PEA", url: "https://www.amf-france.org/fr/le-mediateur/journal-de-bord-du-mediateur/dossiers-du-mois/pea-et-pea-pme-limportance-du-premier-versement-pour-valider-la-date-douverture" },
       { label: "ESMA — passage à T+1", url: "https://www.esma.europa.eu" },
     ],
     quiz: [
@@ -358,7 +358,7 @@ export const COURSES: readonly Course[] = [
         options: [
           { id: "a", label: "Oui, toutes les actions cotées sont éligibles" },
           { id: "b", label: "Oui, si elle verse un dividende" },
-          { id: "c", label: "Non : le PEA est réservé aux sociétés européennes éligibles et aux fonds qui en détiennent au moins 75 %" },
+          { id: "c", label: "Non : seuls les titres et fonds remplissant les conditions du PEA sont admis" },
         ],
         correct: "c",
         explanation: "Une action américaine n'est pas éligible. Certains ETF éligibles suivent pourtant des indices mondiaux : le cours B2 explique comment.",
@@ -372,14 +372,14 @@ export const COURSES: readonly Course[] = [
     title: "ETF éligibles PEA : frais, réplication, distribution et chevauchement",
     minutes: 8,
     summary:
-      "Un ETF cherche à reproduire un indice. Pour lire une fiche ETF, quatre repères : les frais courants (TER), la méthode de réplication, la politique de distribution et le chevauchement avec les autres fonds déjà détenus.",
+      "Un ETF est un fonds coté. Ce cours porte sur les ETF indiciels, qui cherchent à suivre un indice ; il existe aussi des ETF actifs. Quatre repères : les frais courants (TER), la réplication, la distribution et le chevauchement.",
     keyPoints: [
-      "TER : frais annuels prélevés dans la valeur du fonds. Un TER de 0,20 % représente environ 2 € par an pour 1 000 € investis.",
+      "TER : frais annuels prélevés dans la valeur du fonds. Un TER de 0,20 % représente environ 2 € par an sur une valeur moyenne de 1 000 €.",
       "Réplication physique : le fonds détient les titres de l'indice, en totalité ou par échantillon.",
       "Réplication synthétique : le fonds détient d'autres titres et reçoit la performance de l'indice via un contrat d'échange (swap) avec une banque. C'est ce mécanisme qui permet à certains ETF éligibles au PEA de suivre des indices non européens ; il ajoute un risque de contrepartie encadré par la réglementation.",
-      "Capitalisation : les dividendes sont réinvestis dans le fonds. Distribution : ils sont versés périodiquement aux porteurs.",
-      "Chevauchement (overlap) : un ETF « Monde » et un ETF « États-Unis » détiennent en grande partie les mêmes entreprises. En détenir plusieurs n'apporte alors que peu de diversification. Ce repère doit toujours être daté.",
-      "Écart de suivi : la performance d'un ETF diffère légèrement de celle de son indice (frais, méthode, fiscalité des dividendes).",
+      "Capitalisation : les revenus sont réinvestis selon la politique du fonds. Distribution : ils peuvent être versés aux porteurs ; aucun versement n'est garanti.",
+      "Chevauchement (overlap) : deux ETF peuvent être exposés aux mêmes entreprises. Le calcul pondéré des positions communes peut montrer une concentration, pas nécessairement une erreur. La date et la couverture des données comptent ; pour un ETF synthétique, les titres détenus et ceux de l'indice peuvent différer.",
+      "Écart de suivi : pour un ETF indiciel, la performance peut différer de celle de son indice (frais, méthode, fiscalité des revenus).",
     ],
     limits: [
       "Le TER n'est pas le coût total : courtage, écart achat/vente et éventuels frais de change s'ajoutent.",
@@ -388,7 +388,7 @@ export const COURSES: readonly Course[] = [
     ],
     glossary: ["etf", "ter", "replication_physique", "replication_synthetique", "capitalisation_distribution", "overlap"],
     sources: [
-      { label: "AMF — comprendre les ETF", url: "https://www.amf-france.org" },
+      { label: "AMF — comprendre les ETF", url: "https://www.amf-france.org/fr/espace-epargnants/comprendre-les-produits-financiers/placements-collectifs/trackers-etf" },
       { label: "Service-public.gouv.fr — PEA", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2385" },
     ],
     quiz: [
@@ -418,12 +418,12 @@ export const COURSES: readonly Course[] = [
         id: "B2-q3",
         prompt: "Deux ETF présentent un fort chevauchement. Cela signifie…",
         options: [
-          { id: "a", label: "Qu'ils détiennent en grande partie les mêmes entreprises, ce qui limite la diversification supplémentaire" },
+          { id: "a", label: "Que leurs positions communes ont un poids important, ce qui peut limiter la diversification" },
           { id: "b", label: "Qu'ils ont les mêmes frais" },
           { id: "c", label: "Qu'ils appartiennent au même émetteur" },
         ],
         correct: "a",
-        explanation: "Le chevauchement mesure les positions communes. Il ne dit rien des frais ni de l'émetteur.",
+        explanation: "Le chevauchement mesure le poids des positions communes, selon les données disponibles. Il ne dit rien des frais ni de l'émetteur et ne commande aucune vente.",
       },
     ],
   },
@@ -510,7 +510,7 @@ export const COURSES: readonly Course[] = [
       "Une imposition dans le pays de résidence de l'investisseur peut s'ajouter, selon les conventions fiscales.",
       "Les montants utilisés dans ce cours sont fictifs.",
     ],
-    glossary: ["irvm", "carnet_ordres", "ordre_cours_limite", "ordre_marche", "liquidite", "xof"],
+    glossary: ["irvm", "carnet_ordres", "ordre_cours_limite", "ordre_marche", "liquidite", "xof", "dividende", "cours"],
     sources: [
       { label: "BRVM — site officiel", url: "https://www.brvm.org" },
       { label: "AMF-UMOA", url: "https://www.amf-umoa.org" },

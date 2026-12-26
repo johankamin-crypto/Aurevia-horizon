@@ -10,6 +10,8 @@ import { ReportAnomalyDialog } from "@/components/report-anomaly-dialog";
 import { fmt } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 import { translatePhrase } from "@/lib/i18n/phrases";
+import { sanitizeReferenceQuery } from "@/lib/reference/identity";
+import { rateLimit } from "@/lib/connectors/rate-limit";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -22,15 +24,20 @@ const STATUS_CLS: Record<OverlapStatus, string> = {
   unavailable: "bg-slate-100 text-slate-600",
 };
 
-export default async function OverlapPage({ searchParams }: { searchParams: Promise<{ ids?: string | string[]; from?: string }> }) {
+export default async function OverlapPage({ searchParams }: { searchParams: Promise<{ ids?: string | string[]; from?: string; q?: string; page?: string }> }) {
   const sp = await searchParams;
   const nextParams = new URLSearchParams();
   for (const id of ([] as string[]).concat(sp.ids ?? []).slice(0, 6)) nextParams.append("ids", id);
   if (sp.from === "journal") nextParams.set("from", "journal");
   const { profile } = await requireFeature("overlap", nextParams.size ? `/overlap?${nextParams}` : "/overlap");
 
-  const [options, journalIds] = await Promise.all([getOverlapEtfOptions(), getMyJournalEtfIds(profile.id)]);
+  const journalIds = await getMyJournalEtfIds(profile.id);
   const selection = parseSelection(sp.from === "journal" ? journalIds : sp.ids);
+  const parsedQ = sanitizeReferenceQuery(sp.q);
+  const searchLimited = Boolean(parsedQ) && !(await rateLimit("search", profile.id)).allowed;
+  const q = searchLimited ? null : parsedQ;
+  const page = Math.max(1, Math.min(10_000, Number.parseInt(sp.page ?? "1", 10) || 1));
+  const { items: options, pageCount } = await getOverlapEtfOptions({ q, page, selectedIds: selection.ids });
   const comparison = selection.ids.length >= OVERLAP_LIMITS.minEtfs ? await compareEtfs(selection.ids) : null;
   const result = comparison?.result ?? null;
   const name = (id: string) => comparison?.names[id] ?? options.find((o) => o.id === id)?.name ?? "ETF";
@@ -69,6 +76,12 @@ export default async function OverlapPage({ searchParams }: { searchParams: Prom
             </Link>
           )}
         </div>
+        <div className="flex flex-wrap gap-2">
+          <label htmlFor="overlap-search" className="label w-full">{t.reference.searchOverlap}</label>
+          <input id="overlap-search" type="search" name="q" maxLength={80} defaultValue={q ?? ""} className="field flex-1" />
+          <button type="submit" className="btn-secondary" name="page" value="1">{t.reference.submit}</button>
+        </div>
+        {searchLimited && <p role="alert" className="text-sm text-amber-900">{t.reference.rateLimited}</p>}
         {options.length === 0 ? (
           <p className="text-sm text-slate-500">{O.noEtf}</p>
         ) : (
@@ -89,9 +102,12 @@ export default async function OverlapPage({ searchParams }: { searchParams: Prom
             ))}
           </fieldset>
         )}
-        <button type="submit" className="btn">
-          {O.compare}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="submit" className="btn" name="page" value={page}>{O.compare}</button>
+          {page > 1 && <button type="submit" className="btn-secondary" name="page" value={page - 1}>{t.reference.prev}</button>}
+          <span className="text-xs text-slate-500">{fmt(t.reference.page, { page, count: pageCount })}</span>
+          {page < pageCount && <button type="submit" className="btn-secondary" name="page" value={page + 1}>{t.reference.next}</button>}
+        </div>
         {selection.tooMany && (
           <p role="alert" className="text-sm text-amber-800">
             {fmt(O.tooMany, { max: OVERLAP_LIMITS.maxEtfs })}

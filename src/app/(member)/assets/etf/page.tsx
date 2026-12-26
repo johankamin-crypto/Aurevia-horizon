@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/auth/session";
 import { canUseFeature, upgradePath } from "@/lib/auth/entitlements";
 import {
   getReferencePage,
+  getActiveReferenceCount,
   journalCurrency,
   officialLink,
   parseReferenceFilters,
@@ -16,6 +17,7 @@ import { getI18n } from "@/lib/i18n/server";
 import { rateLimit } from "@/lib/connectors/rate-limit";
 import { formatIsoDate } from "@/lib/domain/dates";
 import { addReferenceToJournal } from "./actions";
+import { referenceHref, uniqueVenues } from "@/lib/reference/identity";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
@@ -53,7 +55,7 @@ export default async function ReferencePage({
   const searchLimited = Boolean(parsed.q) && !(await rateLimit("search", profile.id)).allowed;
   const f = searchLimited ? { ...parsed, q: null } : parsed;
   const canJournal = canUseFeature(profile, "journal");
-  const { items, total, pageCount, dataAsOf } = await getReferencePage(f);
+  const [{ items, total, pageCount, dataAsOf }, allCount] = await Promise.all([getReferencePage(f), getActiveReferenceCount()]);
   const nf = new Intl.NumberFormat(INTL_TAG[locale]);
   const back = hrefFor(f, {});
   const errorText =
@@ -91,6 +93,7 @@ export default async function ReferencePage({
           ← {R.editorialLink}
         </Link>
         <h1 className="text-2xl font-semibold">{R.title}</h1>
+        <p className="text-sm text-ink-soft">{fmt(R.allIdentities, { n: nf.format(allCount) })}</p>
       </div>
 
       <nav className="flex gap-2" aria-label={R.title}>
@@ -175,7 +178,7 @@ export default async function ReferencePage({
             return (
               <li key={it.id} className="card flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="min-w-0 break-words font-semibold leading-snug">{it.name}</h2>
+                  <h2 className="min-w-0 break-words font-semibold leading-snug"><Link href={referenceHref(it.id)} className="hover:underline">{it.name}</Link></h2>
                   {isEu ? (
                     <span className="shrink-0 text-xs text-slate-500" title={R.currency}>
                       {fmt(R.fundCurrency, { c: it.currency })}
@@ -187,13 +190,14 @@ export default async function ReferencePage({
                 <p className="text-sm text-slate-500">
                   <span className="font-mono">{it.isin ?? it.ticker}</span>
                   {" · "}
-                  {R.venues} {it.venues.map((v) => venueLabel[v] ?? v).join(", ")}
+                  {R.venues} {uniqueVenues(it.venues, it.venue_mic).map((v) => venueLabel[v] ?? v).join(", ")}
                   {it.first_trade_date ? ` · ${fmt(R.since, { date: formatIsoDate(it.first_trade_date) })}` : ""}
                 </p>
-                {it.pea_eligible && (
+                {it.pea_eligible && it.pea_verified_at && (
                   <span className="w-fit rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">{R.peaBadge}</span>
                 )}
                 <div className="flex flex-wrap gap-2">
+                  <Link href={referenceHref(it.id)} className="btn">{R.openIdentity}</Link>
                   <a href={link.href} target="_blank" rel="noopener noreferrer" className="btn-secondary" title={R.linkHint}>
                     {siteLabel[link.site]} ↗
                   </a>

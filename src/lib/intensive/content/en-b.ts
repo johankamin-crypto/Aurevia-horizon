@@ -8,14 +8,14 @@ export const EN_B: Record<number, LessonTranslation> = {
     sections: [
       { heading: "What a share is", body: "A share is a portion of a company's capital. Its holder, the shareholder, is a part-owner of the company in proportion to their shares. They can vote at the general meeting and receive part of the profits paid out, called a dividend, when the company decides to pay one. Nothing obliges a company to pay a dividend, and its amount can fall or be cut from one year to the next." },
       { heading: "How the price is formed", body: "On a stock market, a share's price results from buy and sell orders meeting. It reflects investors' expectations about the company's future results, interest rates, the economic climate and general sentiment. It can therefore stray for a long time from what some consider its value. The price changes continuously during trading hours." },
-      { heading: "Possible gains and losses", body: "The shareholder's result combines the change in price (capital gain or loss) and any dividends. The loss can reach the whole amount invested if the company goes bankrupt, but not more for a share held directly. Common indicators: earnings per share, the price-to-earnings ratio (P/E) and dividend yield. These are reading tools, not signals." },
+      { heading: "Possible gains and losses", body: "The shareholder's result combines the change in price (capital gain or loss) and any dividends. The loss can reach the whole amount invested if the company goes bankrupt, for a share bought with cash, without leverage. Fees may add to the loss; borrowing, short selling and derivatives carry other risks. Common indicators: earnings per share, the price-to-earnings ratio (P/E) and dividend yield. These are reading tools, not signals." },
     ],
     example: "Fictional example: 20 shares are bought at €50 (€1,000). A dividend of €1.50 per share is paid (€30). A year later, the share trades at €46. Result before fees and tax: (46 − 50) × 20 + 30 = −€50, or −5%.",
     keyPoints: [
       "A share is a portion of a company's capital.",
       "A dividend is never compulsory and can fall or disappear.",
       "The price reflects expectations and changes continuously.",
-      "The maximum loss on a share held directly is the amount invested.",
+      "A share bought without leverage can lose its entire value; fees are separate.",
     ],
     limits: [
       "Indicators such as the P/E are read by comparison and do not say whether a share will rise or fall.",
@@ -24,7 +24,7 @@ export const EN_B: Record<number, LessonTranslation> = {
     quiz: [
       { prompt: "Holding a share means:", options: ["Lending money to a company", "Owning part of its capital", "Owning part of its debts"], explanation: "The shareholder is a part-owner of the company in proportion to their shares." },
       { prompt: "A dividend is:", options: ["Paid every year, whatever the results", "Set by the AMF for each company", "Paid out if the company decides to"], explanation: "Nothing obliges a company to pay one, and its amount can vary." },
-      { prompt: "For a share held directly, the maximum loss is:", options: ["The amount invested", "Twice the amount invested", "Unlimited"], explanation: "If the company fails, the share can lose all its value, but not more." },
+      { prompt: "For a share bought with cash without leverage, the maximum loss before fees is:", options: ["The amount invested", "Twice the amount invested", "Unlimited"], explanation: "If the company fails, the share can lose all its value, but not more." },
       { prompt: "A share's price results from:", options: ["A decision taken by the AMF each morning", "Buy and sell orders meeting", "The amount of the last dividend paid to shareholders"], explanation: "Supply and demand on the market set the price continuously." },
       { prompt: "In the example, what is the result before fees and tax?", options: ["+€30", "−€80", "−€50"], explanation: "An €80 capital loss partly offset by €30 of dividends: −€50." },
     ],
@@ -62,17 +62,17 @@ export const EN_B: Record<number, LessonTranslation> = {
     sections: [
       { heading: "How a fund works", body: "An investment fund (UCITS, FCP, SICAV) pools money from many savers to invest in a set of securities according to a defined policy. Each saver holds units whose value, the net asset value, follows that of the securities held. A fund gives access to diversification that is hard to build alone with small amounts. The fund's assets are kept separate from those of the management company." },
       { heading: "Active and passive management", body: "In active management, a manager picks securities aiming to beat a benchmark index; fees are generally higher and, according to regularly published comparative studies, most active funds do worse than their index over long periods, after fees. In passive (or index) management, the fund seeks to replicate an index, such as an index of large European or global companies, with lower fees." },
-      { heading: "The ETF", body: "An ETF (or tracker) is an index fund listed on a stock exchange: it is bought and sold like a share during trading hours. It can replicate the index by holding the securities (physical replication) or through a swap contract with a bank (synthetic replication). Points to read: the index tracked, ongoing charges, tracking difference, currency, fund size and whether dividends are distributed or reinvested." },
+      { heading: "The ETF", body: "An ETF is a fund whose units trade on an exchange. An index ETF (or tracker) seeks to follow an index; an active ETF follows a manager's investment policy. An index ETF can replicate an index by holding securities (physical replication) or through a swap contract (synthetic replication). The market price may differ from net asset value. Reference points: strategy, ongoing charges, tracking difference where relevant, currency, size and distribution or accumulation." },
     ],
     example: "Fictional example: two funds track the same index. One has 0.20% ongoing charges, the other 1.80%. On €10,000 over 20 years, with the index rising steadily by 5% a year, the difference in fees amounts to about €6,800 at the end (about €25,500 versus €18,800).",
     keyPoints: [
       "A fund pools savings to invest in a set of securities.",
       "Active management: trying to beat an index, with higher fees.",
       "Passive management: replicating an index, with lower fees.",
-      "An ETF is a listed index fund, read by its index, fees and tracking difference.",
+      "An ETF is a listed fund, index-tracking or active, whose fees and strategy appear in its documents.",
     ],
     limits: [
-      "An ETF follows its index down as well as up.",
+      "An index ETF is exposed to both falls and rises in its index. Leveraged and inverse products have special mechanisms and may not track the index's cumulative movement.",
       "The example assumes steady growth, which never happens on markets.",
     ],
     quiz: [
@@ -115,13 +115,13 @@ export const EN_B: Record<number, LessonTranslation> = {
     objective: "Distinguish the investment (what you hold) from the wrapper (the framework that holds it) and know the main French wrappers.",
     sections: [
       { heading: "Investment and wrapper", body: "The same fund or ETF can be held in different wrappers. The wrapper is the legal and tax framework: it determines what can go into it, the ceilings, access to the money and the tax on gains. Confusing the two is common. The choice of wrapper depends on the horizon, the planned use of the money and each person's tax situation." },
-      { heading: "Securities account and PEA", body: "An ordinary securities account (CTO) has no ceiling and no geographic restriction: it can hold shares, bonds and funds from all over the world, but gains are taxed in each year they are realised. The PEA is limited to eligible European shares and funds at least 75% invested in them, with a €150,000 deposit ceiling. After five years, gains are exempt from income tax, though social charges remain due. A withdrawal before five years in principle closes the plan." },
+      { heading: "Securities account and PEA", body: "An ordinary securities account (CTO) has no statutory contribution ceiling and can hold securities from many markets, subject to the broker's product offering and applicable rules; realised gains and income received are generally taxable. A standard PEA holds eligible securities and funds, with a €150,000 contribution ceiling. The five-year period begins with the first payment; withdrawn gains after this period are generally exempt from income tax but social contributions remain due. A withdrawal before five years generally closes the plan, with exceptions." },
       { heading: "Assurance vie and PER", body: "Assurance vie (lesson 10) offers great flexibility and more favourable tax after eight years. The retirement savings plan (PER) is aimed at preparing for retirement: voluntary payments can be deducted from taxable income within certain limits, but the savings are in principle locked until retirement, except for early-release cases provided by law, such as buying a main home or certain life events." },
     ],
     example: "Fictional example: the same European equity ETF is held by Lucas in a CTO and by Inès in a PEA opened six years ago. For an equal gain, Lucas is taxed on his capital gain as soon as he sells; Inès, after five years, only pays social charges on the gain withdrawn.",
     keyPoints: [
       "The investment is what you hold; the wrapper is the tax framework that holds it.",
-      "CTO: no limit on securities or ceiling, gains taxed on sale.",
+      "CTO: no statutory contribution ceiling, access subject to available products and rules; realised gains are generally taxable.",
       "PEA: eligible European securities, €150,000 ceiling, tax advantage after five years.",
       "PER: payments deductible within limits, savings locked except in specified cases.",
     ],
@@ -132,7 +132,7 @@ export const EN_B: Record<number, LessonTranslation> = {
     quiz: [
       { prompt: "A tax wrapper notably determines:", options: ["The price of the securities held", "Tax and access to the money", "The risk level of the investments"], explanation: "The wrapper sets the legal and tax framework, not the investment's performance." },
       { prompt: "The deposit ceiling for a standard PEA is:", options: ["€150,000", "€22,950", "€100,000"], explanation: "The standard PEA is capped at €150,000 of deposits." },
-      { prompt: "The ordinary securities account:", options: ["Is limited to European securities", "Is tax-exempt after 5 years", "Has no ceiling and no geographic limit"], explanation: "A CTO can hold securities from all over the world, with no ceiling." },
+      { prompt: "The ordinary securities account:", options: ["Is limited to European securities", "Is tax-exempt after 5 years", "Has no statutory contribution ceiling"], explanation: "A CTO may hold securities from many markets, subject to the broker's offering and applicable rules, without a statutory contribution ceiling." },
       { prompt: "After five years, gains withdrawn from a PEA:", options: ["Are exempt from all levies", "Bear social charges only", "Are subject to the flat-rate levy"], explanation: "The exemption covers income tax; social charges remain due." },
       { prompt: "Savings in a PER are in principle:", options: ["Available at any time, without conditions", "Locked until retirement, except set cases", "Available after five years of holding"], explanation: "Early release exists, for example to buy a main home." },
     ],
@@ -197,14 +197,14 @@ export const EN_B: Record<number, LessonTranslation> = {
     sections: [
       { heading: "Main home and buy-to-let", body: "A main home is first of all a place to live; in France, the capital gain on its resale is tax-exempt. Buy-to-let aims for rent and possibly a capital gain. It involves purchase costs (notary, possibly agency fees), maintenance, property tax, risks of vacancy and unpaid rent, and tax on rental income. The gross yield (annual rent / price) differs sharply from the yield net of costs and tax." },
       { heading: "Property funds: SCPI and real estate funds", body: "SCPIs (French real estate investment companies) buy and manage a portfolio of buildings, most often offices, shops or healthcare premises, and pay out part of the rent to unit holders. They make it possible to invest small amounts with delegated management. Their subscription fees are often high, selling units can take time, and the value of units can fall, as some recent declines have shown." },
-      { heading: "Crowdfunding and fractional property", body: "Property crowdfunding means lending to a developer through bonds, for a short period, with a risk of delay or default. Fractional property lets you acquire securities in a company that owns a specific property. In both cases, the platform must be authorised by the AMF, the money is locked up, and a total or partial loss is possible. The Property section of Aurevia Horizon explains these mechanisms." },
+      { heading: "Crowdfunding and fractional property", body: "Property crowdfunding can involve loans or subscriptions for securities. Fractional property may involve securities or rights to income, depending on the structure; it does not always mean ownership of the building. For investment crowdfunding under the European regime, the platform must be a PSFP authorised to operate in France (French authorisation or a European passport). For other fractional offers, the required status depends on the structure. Partial or total loss and lack of liquidity are possible. The Property section of Aurevia Horizon explains these mechanisms." },
     ],
     example: "Fictional example: a studio bought for €150,000 (costs included) is let for €650 a month, or €7,800 a year: a gross yield of 5.2%. After property tax, non-recoverable charges, insurance and one month's vacancy (about €2,300 in total), the yield before tax falls to about 3.7%.",
     keyPoints: [
       "A rental property's gross yield differs sharply from its net yield.",
       "SCPIs pool a property portfolio, often with high entry fees.",
       "The value of SCPI units can fall and selling them can take time.",
-      "Crowdfunding and fractional property go through AMF-authorised platforms, with a risk of loss.",
+      "Investment crowdfunding requires an authorised PSFP; other fractional offers may be subject to different statuses. Risk of loss.",
     ],
     limits: [
       "Property is not very liquid: selling a property or units can take months.",
@@ -214,7 +214,7 @@ export const EN_B: Record<number, LessonTranslation> = {
       { prompt: "A rental property's gross yield is calculated as:", options: ["Annual rent / purchase price", "Rent net of charges / price", "Resale price / purchase price"], explanation: "It is the ratio of annual rent to price, before costs and tax." },
       { prompt: "An SCPI:", options: ["Guarantees the value of its units at all times", "Manages buildings and pays out rent", "Lends money to property developers"], explanation: "It pools a property portfolio; the value of units can fall." },
       { prompt: "Selling SCPI units:", options: ["Is immediate, like a share", "Is guaranteed by the management company", "Can take time"], explanation: "A buyer must be found or the SCPI must have cash available." },
-      { prompt: "For property crowdfunding, the platform must be:", options: ["Authorised by the AMF", "Registered with ORIAS", "A bank"], explanation: "Platforms must appear on the AMF's list of authorised providers." },
+      { prompt: "For property crowdfunding under the European regime, the platform must be:", options: ["PSFP authorised in France", "Simply registered with ORIAS", "A bank"], explanation: "PSFP status may come from French authorisation or a European passport. AMF and ESMA registers help verify authorisation." },
       { prompt: "In the example, why does the yield go from 5.2% to about 3.7%?", options: ["Charges, property tax and vacancy", "Income tax on the year's rental income", "Interest on the studio's mortgage"], explanation: "€7,800 − €2,300 = €5,500, about 3.7% of €150,000." },
     ],
   },
@@ -305,14 +305,14 @@ export const EN_B: Record<number, LessonTranslation> = {
     sections: [
       { heading: "The steps in order", body: "The programme follows a logical order: know your situation (lesson 1), keep a budget (lesson 2), build an emergency fund (lesson 3), deal with costly debts (lessons 5 to 7), and only then consider investments suited to each horizon (lessons 9 to 20). This order is not a rule, but it avoids fragile situations, such as putting into the stock market money you might need the following month." },
       { heading: "Goals, horizons, constraints", body: "A personal method starts by listing your goals (reserve, project in 3 years, retirement), their approximate amount and their horizon. Then come the constraints: tolerance for losses, stable or irregular income, family situation, knowledge. Matching each goal with its horizon helps choose consistent categories of products, bearing in mind that several goals often coexist." },
-      { heading: "Write, apply, review", body: "A written method states: what, how much, how often, in which wrapper, and when it will be reviewed (change of situation, annual review). It can be tracked in the Aurevia Horizon journal. For a personalised recommendation, only an authorised professional can step in: in France, a financial investment adviser (CIF) registered with ORIAS, after a full analysis of the situation." },
+      { heading: "Write, apply, review", body: "A written method states: what, how much, how often, in which wrapper, and when it will be reviewed (change of situation, annual review). It can be tracked in the Aurevia Horizon journal. For a personalised recommendation, only an authorised professional can step in: in France, for example, a financial investment adviser (CIF) registered with ORIAS or an authorised investment services provider, after assessing the situation." },
     ],
     example: "Fictional example of a structure (no product): \"Goal 1: reserve of 4 months' spending, immediate horizon, €150/month until reached. Goal 2: project in 4 years, €100/month, low-risk product. Goal 3: long term, €80/month. Review every January or if my situation changes.\"",
     keyPoints: [
       "Situation, budget, reserve, debts, then investments: an order that avoids fragile situations.",
       "Each goal has an amount, a horizon and constraints.",
       "A written method states what, how much, when, and when to review it.",
-      "A personalised recommendation is a matter for a professional registered with ORIAS.",
+      "A personalised recommendation is a matter for a professional authorised for the activity.",
     ],
     limits: [
       "This programme is educational: it does not tell anyone what to do with their money.",

@@ -6,11 +6,7 @@
 import type { GlossaryTranslations } from "./types.ts";
 
 export const GLOSSARY_EN: GlossaryTranslations = {
-  ter: {
-    term: "TER (ongoing charges)",
-    definition:
-      "Total annual charges of a fund or ETF, expressed as a percentage. They are taken directly from the fund's value, not billed separately. A TER of 0.20% corresponds to about €2 a year for €1,000 invested.",
-  },
+  ter: { term: "TER (ongoing charges)", definition: "Ratio of a fund's or ETF's annual ongoing charges, expressed as a percentage. Charges are reflected in the fund value; not all costs are included (brokerage, spread, currency conversion or possible transaction costs). A 0.20% TER represents around €2 a year on an average value of €1,000." },
   replication_physique: {
     term: "Physical replication",
     definition: "Method by which an ETF actually holds the securities of the index it tracks, in full or as a representative sample.",
@@ -20,15 +16,8 @@ export const GLOSSARY_EN: GlossaryTranslations = {
     definition:
       "Method by which an ETF holds a basket of other securities and receives the index performance through an exchange contract (swap) with a bank. It adds a counterparty risk, governed by regulation.",
   },
-  capitalisation_distribution: {
-    term: "Accumulating / distributing",
-    definition: "An accumulating fund reinvests the dividends it receives; a distributing fund pays them out periodically to holders.",
-  },
-  overlap: {
-    term: "Overlap",
-    definition:
-      "Share of the companies held in common by two funds. A strong overlap means that holding both adds little extra diversification. This measure must be dated, as fund compositions change.",
-  },
+  capitalisation_distribution: { term: "Accumulating / distributing", definition: "An accumulating fund reinvests income according to its policy; a distributing fund may pay it to holders. A distribution is not guaranteed." },
+  overlap: { term: "Overlap", definition: "Weighted share of common positions in two funds: for each common security, the smaller of the two weights is added. A strong overlap may limit additional diversification; it does not necessarily mean a duplicate to remove. A partial list gives only an observed lower bound. For a synthetic ETF, the actual holdings and the index exposure may differ." },
   liquidite: {
     term: "Liquidity",
     definition:
@@ -44,15 +33,8 @@ export const GLOSSARY_EN: GlossaryTranslations = {
     definition:
       "Order that sets the maximum price accepted when buying or the minimum price accepted when selling. It protects against execution at an unexpected price, but may not be executed, or only in part.",
   },
-  ordre_marche: {
-    term: "Market order",
-    definition: "Order executed at the best price available when it arrives. On an illiquid security, that price can be far from the last price shown.",
-  },
-  horizon: {
-    term: "Horizon",
-    definition:
-      "How long a sum can stay invested without being needed. Short, medium or long term: the shorter the horizon, the less time a temporary fall has to be recovered.",
-  },
+  ordre_marche: { term: "Market order", definition: "Order prioritising execution at available prices, without a price limit. It may execute at several prices, partially, or not at all; the last quote does not guarantee the execution price." },
+  horizon: { term: "Horizon", definition: "How long a sum can remain invested without being needed. A long horizon gives more time for price movements, but losses can be permanent." },
   perte_capital: {
     term: "Capital loss",
     definition: "Situation in which the value of an investment becomes lower than the amount invested. It can be temporary or permanent.",
@@ -66,24 +48,13 @@ export const GLOSSARY_EN: GlossaryTranslations = {
     definition:
       "Mechanism by which reinvested gains in turn produce gains. Theoretical example: €1,000 at a fictitious rate of 5% a year is worth €1,050 after one year, then €1,102.50 after two years.",
   },
-  epargne_precaution: {
-    term: "Emergency fund",
-    definition:
-      "Reserve available immediately, held in a product whose value does not fluctuate, to cope with the unexpected without having to sell investments at a bad time.",
-  },
-  etf: {
-    term: "ETF (exchange-traded fund)",
-    definition: "Fund listed on a stock exchange that seeks to replicate how an index moves (for example a global or European equity index).",
-  },
+  epargne_precaution: { term: "Emergency fund", definition: "Readily available savings set apart from risky investments for unexpected expenses. Capital protection, withdrawal times and loss of purchasing power through inflation are distinct issues." },
+  etf: { term: "ETF (exchange-traded fund)", definition: "Fund whose units trade on an exchange. Index ETFs seek to replicate an index; active ETFs follow a managed strategy. Capital is not guaranteed." },
   indice: {
     term: "Stock market index",
     definition: "Basket of shares whose movement summarises that of a market or sector (CAC 40, S&P 500…). An index cannot be held directly: it can be approached through a fund.",
   },
-  pea: {
-    term: "PEA (French equity savings plan)",
-    definition:
-      "French tax-advantaged account reserved for eligible European shares and funds holding at least 75% of them. Tax advantage subject to a holding period (5 years). Rules to be checked on service-public.gouv.fr or with your provider.",
-  },
+  pea: { term: "PEA (French equity savings plan)", definition: "French tax-advantaged account for securities and funds meeting eligibility requirements. The five-year period starts when the plan opens, on the first payment, not on each purchase. Withdrawal and tax conditions can be checked with Service-Public or the account provider." },
   sgi: {
     term: "SGI (management and intermediation company)",
     definition: "Intermediary approved by the AMF-UMOA, the only one authorised to transmit stock market orders on the BRVM and to keep investors' securities accounts.",
@@ -103,18 +74,28 @@ export const GLOSSARY_EN: GlossaryTranslations = {
     definition:
       "Currency of the eight WAEMU countries and of the BRVM. Fixed parity with the euro: 1 EUR = 655.957 XOF, an indicative, non-contractual reference (exchange fees and bank conditions not included).",
   },
-  per: {
-    term: "P/E ratio (price-to-earnings, PER in French)",
-    definition: "Ratio between a share's price and its earnings per share. It is compared within the same sector and over time; on its own, it does not say whether a security is “expensive”.",
-  },
+  per: { term: "P/E ratio (price-to-earnings, PER in French)", definition: "Ratio between a share's price and its earnings per share. Zero or negative earnings make the ratio hard to interpret. It can be compared over time and within the same sector; alone, it does not establish a fair value." },
+  action: { term: "Share", definition: "Security representing a part of a company's capital. Its value changes and any dividend is not guaranteed." },
+  obligation: { term: "Bond", definition: "Debt security: under the contract, the issuer undertakes to repay principal and may pay interest. Default, a sale at a loss or rising interest rates may result in loss." },
+  cto: { term: "CTO (ordinary securities account)", definition: "An account designed to hold financial securities. The available products, fees and tax rules depend on the broker, product and individual situation." },
+  trading: { term: "Trading", definition: "Buying and selling securities, often more frequently than in long-term investing, to try to benefit from price swings. Losses and costs can be significant." },
+  cours: { term: "Market quote", definition: "Observed market price of a security at a particular time. Quotes may be real-time, delayed or closing prices; they do not necessarily equal the actual transaction price." },
+  dividende: { term: "Dividend", definition: "A possible payment by a company or fund to its security holders. Payment, amount and tax consequences are not guaranteed." },
+  performance: { term: "Performance", definition: "Change in value over a period, accounting for income and fees according to the method used. Performance differs from the sum of contributions and from current portfolio value." },
+  budget: { term: "Budget", definition: "A record of income and expenses over a period. It shows cash flows, not the value of all assets." },
+  patrimoine: { term: "Net wealth", definition: "Estimated value of assets minus debts, at a given date and in the same currency." },
+  inflation: { term: "Inflation", definition: "General increase in prices over a period. An unchanged sum of money may therefore lose purchasing power." },
+  taeg: { term: "APR (TAEG in France)", definition: "Annual measure of borrowing cost, including interest and certain compulsory fees. It does not necessarily equal the nominal interest rate." },
+  diversification: { term: "Diversification", definition: "Spreading exposure across different investments to reduce some concentration risks. It does not remove broad market risk." },
+  allocation: { term: "Allocation", definition: "The split between different investment categories or asset classes. It is not in itself a recommendation." },
+  assurance_vie: { term: "Assurance vie (French life insurance contract)", definition: "French contract that can contain different investment options. Access, possible capital protection, fees and taxation depend on its terms." },
+  per_retraite: { term: "PER (French retirement savings plan)", definition: "Retirement savings wrapper, generally locked until retirement except in legally defined cases. Different from the French acronym PER for the P/E ratio." },
+  scpi: { term: "SCPI (French real estate investment company)", definition: "Collective property investment whose units provide exposure to a portfolio of buildings. Income and resale are not guaranteed." },
+  psfp: { term: "PSFP (European crowdfunding service provider)", definition: "European status for crowdfunding investment services within its scope. Permission to operate in France may come from French authorisation or a European passport." },
 };
 
 export const GLOSSARY_ES: GlossaryTranslations = {
-  ter: {
-    term: "TER (gastos corrientes)",
-    definition:
-      "Total de gastos anuales de un fondo o de un ETF, expresado en porcentaje. Se descuentan directamente del valor del fondo, no se facturan aparte. Un TER del 0,20 % corresponde a unos 2 € al año por cada 1.000 € invertidos.",
-  },
+  ter: { term: "TER (gastos corrientes)", definition: "Ratio de gastos corrientes anuales de un fondo o ETF, expresado en porcentaje. Se refleja en el valor del fondo y no incluye todos los costes (intermediación, diferencial, cambio o posibles gastos de transacción). Un TER del 0,20 % representa unos 2 € al año sobre un valor medio de 1.000 €." },
   replication_physique: {
     term: "Réplica física",
     definition: "Método por el cual un ETF posee realmente los títulos del índice que sigue, en su totalidad o mediante una muestra representativa.",
@@ -124,15 +105,8 @@ export const GLOSSARY_ES: GlossaryTranslations = {
     definition:
       "Método por el cual un ETF posee una cesta de otros títulos y recibe la rentabilidad del índice mediante un contrato de permuta (swap) con un banco. Añade un riesgo de contraparte, regulado por la normativa.",
   },
-  capitalisation_distribution: {
-    term: "Acumulación / distribución",
-    definition: "Un fondo de acumulación reinvierte los dividendos recibidos; un fondo de distribución los abona periódicamente a los partícipes.",
-  },
-  overlap: {
-    term: "Solapamiento (overlap)",
-    definition:
-      "Proporción de empresas que dos fondos poseen en común. Un solapamiento fuerte significa que mantener ambos aporta poca diversificación adicional. Este indicador debe estar fechado, porque la composición de los fondos evoluciona.",
-  },
+  capitalisation_distribution: { term: "Acumulación / distribución", definition: "Un fondo de acumulación reinvierte los ingresos según su política; uno de distribución puede abonarlos a los partícipes. Una distribución no está garantizada." },
+  overlap: { term: "Solapamiento (overlap)", definition: "Proporción ponderada de las posiciones comunes de dos fondos: para cada título común se suma el menor de los dos pesos. Un solapamiento alto puede limitar la diversificación adicional; no es necesariamente un duplicado que se deba eliminar. Una lista parcial solo da un mínimo observado. En un ETF sintético, los títulos realmente poseídos y la exposición al índice pueden diferir." },
   liquidite: {
     term: "Liquidez",
     definition:
@@ -148,15 +122,8 @@ export const GLOSSARY_ES: GlossaryTranslations = {
     definition:
       "Orden que fija el precio máximo aceptado en la compra o el precio mínimo aceptado en la venta. Protege frente a una ejecución a un precio inesperado, pero puede no ejecutarse, o hacerlo solo en parte.",
   },
-  ordre_marche: {
-    term: "Orden de mercado",
-    definition: "Orden ejecutada al mejor precio disponible en el momento de su llegada. En un título poco líquido, ese precio puede estar lejos de la última cotización mostrada.",
-  },
-  horizon: {
-    term: "Horizonte",
-    definition:
-      "Tiempo durante el cual una cantidad puede permanecer invertida sin necesitarla. Corto, medio o largo plazo: cuanto más corto es el horizonte, menos tiempo tiene una caída temporal para compensarse.",
-  },
+  ordre_marche: { term: "Orden de mercado", definition: "Orden que prioriza la ejecución a los precios disponibles, sin límite de precio. Puede ejecutarse a varios precios, parcialmente o no ejecutarse; la última cotización no garantiza el precio de la operación." },
+  horizon: { term: "Horizonte", definition: "Tiempo durante el que una cantidad puede permanecer invertida sin necesitarla. Un horizonte largo da más tiempo para las variaciones de precios, pero las pérdidas pueden ser definitivas." },
   perte_capital: {
     term: "Pérdida de capital",
     definition: "Situación en la que el valor de una inversión queda por debajo de la cantidad invertida. Puede ser temporal o definitiva.",
@@ -170,24 +137,13 @@ export const GLOSSARY_ES: GlossaryTranslations = {
     definition:
       "Mecanismo por el cual las ganancias reinvertidas generan a su vez ganancias. Ejemplo teórico: 1.000 € a un tipo ficticio del 5 % anual valen 1.050 € al cabo de un año y luego 1.102,50 € al cabo de dos años.",
   },
-  epargne_precaution: {
-    term: "Fondo de emergencia",
-    definition:
-      "Reserva disponible de inmediato, en un producto cuyo valor no varía, para afrontar imprevistos sin tener que vender inversiones en un mal momento.",
-  },
-  etf: {
-    term: "ETF (fondo cotizado)",
-    definition: "Fondo que cotiza en bolsa y busca reproducir la evolución de un índice (por ejemplo, un índice de acciones mundiales o europeas).",
-  },
+  epargne_precaution: { term: "Fondo de emergencia", definition: "Reserva fácilmente disponible, separada de inversiones arriesgadas y destinada a imprevistos. La protección del capital, los plazos de retirada y la pérdida de poder adquisitivo por la inflación son cuestiones distintas." },
+  etf: { term: "ETF (fondo cotizado)", definition: "Fondo cuyas participaciones cotizan en bolsa. Los ETF indexados intentan replicar un índice; los ETF activos siguen una estrategia gestionada. El capital no está garantizado." },
   indice: {
     term: "Índice bursátil",
     definition: "Cesta de acciones cuya evolución resume la de un mercado o un sector (CAC 40, S&P 500…). Un índice no puede poseerse directamente: puede seguirse mediante un fondo.",
   },
-  pea: {
-    term: "PEA (plan de ahorro en acciones francés)",
-    definition:
-      "Cuenta fiscal francesa reservada a las acciones europeas elegibles y a los fondos que poseen al menos un 75 % de ellas. Ventaja fiscal sujeta a un plazo de permanencia (5 años). Reglas que deben comprobarse en service-public.gouv.fr o con su entidad.",
-  },
+  pea: { term: "PEA (plan de ahorro en acciones francés)", definition: "Cuenta francesa con ventajas fiscales para títulos y fondos que cumplen las condiciones de admisión. El plazo de cinco años empieza al abrir el plan, con la primera aportación, no con cada compra. Las condiciones de retirada y fiscales se pueden consultar en Service-Public o en la entidad." },
   sgi: {
     term: "SGI (sociedad de gestión e intermediación)",
     definition: "Intermediario autorizado por la AMF-UMOA, el único habilitado para transmitir órdenes de bolsa en la BRVM y llevar las cuentas de valores de los inversores.",
@@ -207,8 +163,22 @@ export const GLOSSARY_ES: GlossaryTranslations = {
     definition:
       "Divisa de los ocho países de la UEMOA y de la BRVM. Paridad fija con el euro: 1 EUR = 655,957 XOF, referencia indicativa y no contractual (comisiones de cambio y condiciones bancarias no incluidas).",
   },
-  per: {
-    term: "PER (price earnings ratio)",
-    definition: "Relación entre la cotización de una acción y el beneficio por acción. Se compara dentro de un mismo sector y en el tiempo; por sí solo, no indica si un título está «caro».",
-  },
+  per: { term: "PER (ratio precio-beneficio)", definition: "Relación entre la cotización de una acción y el beneficio por acción. Con beneficios nulos o negativos resulta difícil de interpretar. Se compara dentro del mismo sector y a lo largo del tiempo; por sí solo no establece un valor justo." },
+  action: { term: "Acción", definition: "Título que representa una parte del capital de una sociedad. Su valor cambia y los posibles dividendos no están garantizados." },
+  obligation: { term: "Obligación (bono)", definition: "Título de deuda: según el contrato, el emisor se compromete a devolver el capital y puede pagar intereses. Un impago, una venta con pérdidas o una subida de tipos puede provocar pérdidas." },
+  cto: { term: "CTO (cuenta de valores ordinaria)", definition: "Cuenta destinada a mantener títulos financieros. Los productos disponibles, gastos y normas fiscales dependen de la entidad, el producto y la situación." },
+  trading: { term: "Trading", definition: "Compras y ventas de títulos, a menudo con más frecuencia que en la inversión a largo plazo, para intentar aprovechar las variaciones de precios. Las pérdidas y los gastos pueden ser importantes." },
+  cours: { term: "Cotización", definition: "Precio de un título observado en un mercado en un instante determinado. Puede estar en tiempo real, diferido o ser de cierre; no equivale necesariamente al precio de la operación." },
+  dividende: { term: "Dividendo", definition: "Importe que una empresa o un fondo puede distribuir a los tenedores de títulos. No están garantizados el pago, el importe ni las consecuencias fiscales." },
+  performance: { term: "Rentabilidad", definition: "Variación del valor durante un periodo, teniendo en cuenta los ingresos y gastos según el método utilizado. La rentabilidad no equivale a la suma de las aportaciones ni al valor actual de la cartera." },
+  budget: { term: "Presupuesto", definition: "Registro de ingresos y gastos durante un periodo. Muestra los flujos de dinero, no el valor de todos los bienes." },
+  patrimoine: { term: "Patrimonio neto", definition: "Valor estimado de los bienes y activos menos las deudas, en una fecha determinada y una misma divisa." },
+  inflation: { term: "Inflación", definition: "Aumento general de los precios durante un periodo. Una cantidad de dinero constante puede perder poder adquisitivo." },
+  taeg: { term: "TAE (TAEG en Francia)", definition: "Indicador anual del coste del crédito, incluidos los intereses y ciertos gastos obligatorios. No equivale necesariamente al tipo nominal." },
+  diversification: { term: "Diversificación", definition: "Reparto entre varias exposiciones para reducir ciertos riesgos de concentración. No elimina el riesgo de caída general." },
+  allocation: { term: "Asignación", definition: "Reparto entre distintas categorías de inversión o clases de activos. Por sí sola no constituye una recomendación." },
+  assurance_vie: { term: "Assurance vie (seguro de vida francés)", definition: "Contrato francés que puede contener diversos soportes. La disponibilidad, la posible protección del capital, los gastos y la fiscalidad dependen de sus condiciones." },
+  per_retraite: { term: "PER (plan de ahorro para la jubilación francés)", definition: "Cuenta de ahorro para jubilación, en principio inmovilizada hasta entonces salvo casos previstos por la ley. No debe confundirse con el ratio bursátil PER." },
+  scpi: { term: "SCPI (sociedad francesa de inversión inmobiliaria)", definition: "Inversión inmobiliaria colectiva cuyas participaciones dan exposición a una cartera de inmuebles. No están garantizados los ingresos ni la reventa." },
+  psfp: { term: "PSFP (proveedor europeo de servicios de financiación participativa)", definition: "Estatuto europeo para los servicios de inversión participativa comprendidos en su ámbito. La habilitación en Francia puede proceder de una autorización francesa o un pasaporte europeo." },
 };

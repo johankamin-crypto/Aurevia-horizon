@@ -57,7 +57,7 @@ export const LESSONS_FR_3: IntensiveLesson[] = [
     sections: [
       {
         heading: "Un contrat, pas un placement unique",
-        body: "L'assurance vie est un contrat dans lequel l'épargnant verse des sommes qui sont investies sur un ou plusieurs supports. L'argent reste disponible : un retrait (appelé rachat) est possible à tout moment, même si le délai de versement peut prendre quelques jours. Le contrat permet aussi de désigner des bénéficiaires qui recevront le capital en cas de décès, avec un cadre fiscal particulier.",
+        body: "L'assurance vie est un contrat dans lequel l'épargnant verse des sommes qui sont investies sur un ou plusieurs supports. L'argent reste disponible : un retrait (appelé rachat) est possible à tout moment, sous réserve des conditions applicables ; en France le délai de versement après demande de rachat peut atteindre deux mois. Le contrat permet aussi de désigner des bénéficiaires qui recevront le capital en cas de décès, avec un cadre fiscal particulier.",
       },
       {
         heading: "Fonds en euros et unités de compte",
@@ -65,14 +65,14 @@ export const LESSONS_FR_3: IntensiveLesson[] = [
       },
       {
         heading: "Frais et fiscalité",
-        body: "Les frais à examiner sont les frais sur versement, les frais de gestion annuels du contrat, les frais propres à chaque unité de compte et les éventuels frais d'arbitrage. Sur la durée, quelques dixièmes de point d'écart pèsent lourd. La fiscalité des gains devient plus favorable après huit ans de détention du contrat. Les sommes sont protégées par le Fonds de garantie des assurances de personnes jusqu'à 70 000 € par assuré et par assureur.",
+        body: "Les frais à examiner sont les frais sur versement, les frais de gestion annuels du contrat, les frais propres à chaque unité de compte et les éventuels frais d'arbitrage. Sur la durée, quelques dixièmes de point d'écart pèsent lourd. La fiscalité des gains devient plus favorable après huit ans de détention du contrat. Le FGAP peut intervenir en cas de défaillance d'un assureur éligible, généralement jusqu'à 70 000 € par assuré, souscripteur ou bénéficiaire et par assureur. Ce n'est pas une protection contre les pertes de marché.",
       },
     ],
     example:
       "Exemple fictif : 20 000 € sont versés, 70 % sur le fonds en euros et 30 % sur une unité de compte actions. Si les actions baissent de 20 % la même année et que le fonds en euros sert 2,5 % net, le contrat vaut environ 14 350 + 4 800 = 19 150 €.",
     keyPoints: [
       "L'assurance vie est un contrat ; l'argent reste disponible par rachat.",
-      "Fonds en euros : capital protégé par l'assureur, net de frais.",
+      "Fonds en euros : vérifier l'étendue de la garantie du capital et les frais selon le contrat.",
       "Unités de compte : aucune protection du capital, valeur variable.",
       "La fiscalité des gains devient plus favorable après huit ans.",
     ],
@@ -80,10 +80,10 @@ export const LESSONS_FR_3: IntensiveLesson[] = [
       "Le rendement passé d'un fonds en euros ne dit rien de son rendement futur.",
       "Les règles fiscales évoluent ; elles sont à vérifier sur impots.gouv.fr ou auprès d'un professionnel.",
     ],
-    sources: [AMF, { label: "Fonds de garantie des assurances de personnes", url: "https://www.fgap.fr" }, IEFP],
+    sources: [AMF, { label: "FGAP — conditions de garantie", url: "https://www.fgap.fr/?page_id=69" }, { label: "Service-Public — assurance vie", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F15274" }, IEFP],
     quiz: [
       q("I10-1", "Retirer de l'argent d'une assurance vie s'appelle :", ["Un arbitrage", "Un rachat", "Un versement libre"], "b", "Le retrait est appelé rachat ; il est possible à tout moment."),
-      q("I10-2", "Sur le fonds en euros :", ["Le capital versé, net de frais, est protégé", "Le capital suit les variations de la bourse", "Le rendement est fixé pour toute la durée"], "a", "L'assureur s'engage sur la valeur du capital, net de frais."),
+      q("I10-2", "Sur le fonds en euros :", ["Le contrat prévoit une garantie du capital dont l'étendue peut varier", "Le capital suit les variations de la bourse", "Le rendement est fixé pour toute la durée"], "a", "L'assureur s'engage sur la valeur du capital, net de frais."),
       q("I10-3", "Les unités de compte :", ["Sont protégées par l'assureur, comme le fonds en euros", "Ont un rendement connu à l'avance chaque année", "Peuvent perdre de la valeur"], "c", "Leur valeur suit les marchés, à la hausse comme à la baisse."),
       q("I10-4", "La fiscalité des gains d'une assurance vie devient plus favorable après :", ["4 ans", "8 ans", "12 ans"], "b", "Le seuil de huit ans de détention du contrat est le repère clé."),
       q("I10-5", "Dans l'exemple, pourquoi le contrat vaut-il moins que 20 000 € ?", ["La baisse des actions dépasse le gain du fonds en euros", "Le fonds en euros a perdu de la valeur cette année", "Les frais d'entrée prélevés à la souscription ont absorbé 850 €"], "a", "6 000 € d'actions baissent de 1 200 € ; 14 000 € en euros gagnent 350 € : 19 150 € au total."),

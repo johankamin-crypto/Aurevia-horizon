@@ -179,7 +179,7 @@ test("quiz express : suggestions dans la langue du membre", () => {
   assert.equal(localizedBlocks("en")[3]!.title, "Block C — BRVM and West Africa");
 });
 
-test("glossaire : 22 termes en fr, en et es, mêmes identifiants, définitions non vides", () => {
+test("glossaire : mêmes termes en fr, en et es, mêmes identifiants, définitions non vides", () => {
   const ids = GLOSSARY.map((g) => g.id).sort();
   for (const tr of [GLOSSARY_EN, GLOSSARY_ES]) assert.deepEqual(Object.keys(tr).sort(), ids);
   for (const locale of LOCALES) {

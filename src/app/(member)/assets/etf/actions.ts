@@ -10,7 +10,7 @@ import { bumpNamespace, CACHE_NAMESPACES } from "@/lib/connectors/cache";
 import { captureError } from "@/lib/connectors/monitoring";
 
 const idSchema = z.uuid();
-const backSchema = z.string().max(300).regex(/^\/assets\/etf(\?[^\s]*)?$/);
+const backSchema = z.string().max(300).regex(/^\/assets\/etf(?:\/[0-9a-f-]{36})?(?:\?[^\s#]*)?$/i);
 
 /**
  * « Ajouter au journal » depuis le référentiel : la base vérifie l'accès payant,

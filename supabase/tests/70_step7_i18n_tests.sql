@@ -105,7 +105,7 @@ update public.asset_details set thesis_summary = null where asset_id = '00000000
 
 -- Inventaire exact du schéma final et RLS, sans effacer le contrôle historique.
 do $$
-declare expected text[]:=array['admin_audit_logs','agent_messages','agent_usage_events','alerts_log','anomaly_reports','asset_details','assets','billing_checkout_intents','billing_events','billing_state_observations','intensive_enrollments','intensive_progress','investment_journal_entries','journal_reviews','learning_profiles','learning_progress','profiles','real_estate_projects','reference_instruments','withdrawal_requests'];
+declare expected text[]:=array['admin_audit_logs','agent_messages','agent_usage_events','alerts_log','anomaly_reports','asset_details','assets','billing_checkout_intents','billing_events','billing_state_observations','intensive_enrollments','intensive_progress','investment_journal_entries','journal_reviews','learning_profiles','learning_progress','portfolio_manual_quotes','portfolio_transactions','profiles','real_estate_projects','reference_instruments','tracked_portfolios','withdrawal_requests'];
   actual text[];
   locales text[];
 begin
@@ -120,7 +120,7 @@ begin
   if exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and not c.relrowsecurity) then
     raise exception 'ÉCHEC table publique sans RLS';
   end if;
-  raise notice 'OK inventaire exact 20 tables, toutes RLS';
+  raise notice 'OK inventaire exact 23 tables, toutes RLS';
 end $$;
 
 \echo '=== Tests Étape 7 : OK ==='

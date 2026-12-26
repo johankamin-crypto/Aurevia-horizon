@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { beginnerGuide } from "@/lib/learn/beginner";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth/session";
 import { hasPaidAccess } from "@/lib/auth/entitlements";
@@ -21,6 +22,7 @@ export default async function LearnPage() {
   const { profile } = await requireUser("/learn");
   const { t, locale } = await getI18n();
   const L = t.learn.index;
+  const B = beginnerGuide(locale);
   const courses = localizedCourses(locale);
   const progress = await getMyProgress(profile.id);
   const completed = new Set([...progress.values()].filter((p) => p.completed).map((p) => p.course_code));
@@ -53,6 +55,11 @@ export default async function LearnPage() {
         <p className="max-w-2xl text-sm text-ink-soft">{L.intro}</p>
         <LearningDisclaimer />
       </div>
+
+      <Link href="/debuter" className="card block border-gold">
+        <span className="font-semibold">{B.shortLink}</span>
+        <span className="mt-1 block text-sm text-ink-soft">{B.intro}</span>
+      </Link>
 
       <section className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <div className="card space-y-4">

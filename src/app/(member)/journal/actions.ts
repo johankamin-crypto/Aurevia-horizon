@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { searchPublishedAssetOptions } from "@/lib/journal/queries";
 import { checkFeature, requireUser } from "@/lib/auth/session";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { rateLimit } from "@/lib/connectors/rate-limit";
@@ -154,4 +155,17 @@ export async function deleteJournalReview(reviewId: string, entryId: string): Pr
   const supabase = await createSupabaseServerClient();
   await supabase.from("journal_reviews").delete().eq("id", reviewId);
   revalidatePath(`/journal/${entryId}`);
+}
+
+/** Authenticated, rate-limited catalogue search; no writes, no external calls. */
+export async function searchJournalOptions(raw: string, selectedId: string): Promise<
+  { ok: true; items: import("@/lib/db/types").AssetOptionRow[]; total: number } |
+  { ok: false }
+> {
+  const parsed = z.object({ raw: z.string().max(80), selectedId: z.string().max(36) }).safeParse({ raw, selectedId });
+  if (!parsed.success) return { ok: false };
+  const check = await checkFeature("journal");
+  if (!check.ok || !(await rateLimit("search", check.ctx.userId)).allowed) return { ok: false };
+  try { return { ok: true, ...(await searchPublishedAssetOptions(parsed.data.raw, parsed.data.selectedId)) }; }
+  catch { return { ok: false }; }
 }

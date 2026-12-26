@@ -62,14 +62,14 @@ export const ES_A: Record<number, LessonTranslation> = {
     sections: [
       { heading: "¿Para qué sirve?", body: "El fondo de emergencia es una reserva destinada a los imprevistos: avería del coche, gastos médicos, pérdida de ingresos, reparación urgente. Sin él, un imprevisto suele financiarse con un descubierto o un préstamo, que cuestan intereses. No está pensado para rendir mucho: su cualidad principal es estar disponible de inmediato y no perder valor nominal en el momento en que se necesita." },
       { heading: "¿Qué importe?", body: "La referencia que suele citarse es de tres a seis meses de gastos corrientes. Se ajusta según la situación: ingresos irregulares, empleo precario, hijos a cargo o un vehículo imprescindible aconsejan una reserva mayor; un empleo estable y dos ingresos en el hogar pueden permitir una reserva más modesta. Se constituye poco a poco, con aportaciones periódicas, más que de una sola vez." },
-      { heading: "¿Dónde se coloca?", body: "En Francia suele colocarse en libretas reguladas (Livret A, LDDS y LEP bajo condiciones de ingresos): capital disponible en todo momento, intereses exentos de impuestos y de cotizaciones sociales, tipo fijado por los poderes públicos. Los depósitos bancarios están cubiertos por el fondo de garantía de depósitos (FGDR) hasta 100.000 € por depositante y por banco. Invertida en bolsa, esta reserva podría bajar justo cuando se necesita." },
+      { heading: "¿Dónde se coloca?", body: "En Francia suele colocarse en libretas reguladas (Livret A, LDDS y LEP bajo condiciones de ingresos): capital disponible en todo momento, intereses exentos de impuestos y de cotizaciones sociales, tipo fijado por los poderes públicos. En caso de quiebra bancaria, los depósitos admisibles están generalmente cubiertos hasta 100.000 € por cliente y entidad. Livret A, LDDS y LEP tienen una garantía estatal separada, gestionada por el FGDR. Estas garantías no cubren las pérdidas de mercado. Invertida en bolsa, esta reserva podría bajar justo cuando se necesita." },
     ],
     example: "Ejemplo ficticio: los gastos corrientes de Léa son de 1.400 € al mes. Una reserva de tres a seis meses supone entre 4.200 € y 8.400 €. Aportando 200 € al mes, alcanza el mínimo de la horquilla en 21 meses.",
     keyPoints: [
       "El fondo de emergencia financia los imprevistos sin recurrir al crédito.",
       "La referencia habitual es de tres a seis meses de gastos, ajustada a cada situación.",
       "Su cualidad principal es la disponibilidad, no la rentabilidad.",
-      "Las libretas reguladas y la garantía de depósitos de hasta 100.000 € por banco son las referencias habituales en Francia.",
+      "Los depósitos admisibles y las libretas Livret A, LDDS y LEP tienen garantías distintas en Francia.",
     ],
     limits: [
       "El tipo de las libretas reguladas cambia: puede ser inferior a la inflación en algunos periodos.",
@@ -114,13 +114,13 @@ export const ES_A: Record<number, LessonTranslation> = {
     title: "Entender un préstamo: tipo, TAE y coste total",
     objective: "Saber leer una oferta de préstamo: capital, plazo, tipo nominal, TAE (TAEG en Francia), cuota y coste total.",
     sections: [
-      { heading: "Los elementos de un préstamo", body: "Un préstamo combina un capital prestado, un plazo y un tipo de interés. La cuota devuelve a la vez una parte del capital y los intereses. En un préstamo amortizable clásico, las primeras cuotas contienen sobre todo intereses y luego la parte de capital aumenta con el tiempo. El cuadro de amortización, entregado con la oferta, detalla este reparto cuota a cuota." },
+      { heading: "Los elementos de un préstamo", body: "Un préstamo combina un capital prestado, un plazo y un tipo de interés. La cuota devuelve a la vez una parte del capital y los intereses. En un préstamo amortizable clásico, a tipo fijo y cuota constante, la parte de intereses es mayor al principio que al final, y la parte de capital aumenta conforme se devuelve la deuda. El cuadro de amortización, entregado con la oferta, detalla este reparto cuota a cuota." },
       { heading: "Tipo nominal y TAE", body: "El tipo nominal sirve para calcular los intereses. La TAE (en Francia, TAEG, tasa anual efectiva global) es más completa: incluye intereses, gastos de apertura, gastos de garantía y el seguro cuando es obligatorio. Es el indicador legal para comparar ofertas. No puede superar el tipo de usura, techo publicado periódicamente por el Banco de Francia según el tipo y el plazo del préstamo." },
-      { heading: "Plazo y coste total", body: "Alargar el plazo reduce la cuota pero aumenta el coste total, porque los intereses corren durante más tiempo. El coste total del crédito es todo lo que se paga además del capital. Comparar dos ofertas solo por la cuota puede llevar a error. En un crédito al consumo, quien pide el préstamo dispone de un plazo de desistimiento de 14 días tras la firma." },
+      { heading: "Plazo y coste total", body: "Alargar el plazo reduce la cuota pero aumenta el coste total, porque los intereses corren durante más tiempo. El coste total del crédito es todo lo que se paga además del capital. Comparar dos ofertas solo por la cuota puede llevar a error. El plazo general de desistimiento del crédito al consumo es de 14 días naturales; la reforma del 20 de noviembre de 2026 prevé, entre otras cosas, ampliaciones cuando falta información obligatoria." },
     ],
-    example: "Ejemplo ficticio: para 10.000 € prestados al 6 % (tipo nominal, sin gastos ni seguro, por lo que la TAE es la misma), la cuota es de unos 304 € a 3 años (coste total ≈ 950 €) y de unos 193 € a 5 años (coste total ≈ 1.600 €). La cuota baja, el coste total sube.",
+    example: "Ejemplo ficticio: para 10.000 € prestados al 6 % (tipo nominal, sin gastos ni seguro, tipo mensual del 0,5 %; tipo anual efectivo aproximado del 6,17 %), la cuota es de unos 304 € a 3 años (coste total ≈ 950 €) y de unos 193 € a 5 años (coste total ≈ 1.600 €). La cuota baja, el coste total sube.",
     keyPoints: [
-      "La cuota devuelve capital e intereses; al principio, sobre todo intereses.",
+      "La cuota devuelve capital e intereses; a tipo fijo, la parte de intereses disminuye con el tiempo.",
       "La TAE incluye intereses, gastos y seguro obligatorio: es la que sirve para comparar.",
       "El tipo de usura limita la TAE permitida.",
       "Un plazo más largo reduce la cuota pero aumenta el coste total.",
@@ -133,8 +133,8 @@ export const ES_A: Record<number, LessonTranslation> = {
       { prompt: "¿Qué indicador permite comparar ofertas de préstamo?", options: ["El tipo nominal", "La TAE (TAEG)", "El importe de la cuota"], explanation: "La TAE incluye intereses, gastos y seguro obligatorio: es el indicador legal de comparación." },
       { prompt: "Alargar el plazo de un préstamo, con el mismo tipo:", options: ["Reduce la cuota y aumenta el coste total", "Reduce a la vez la cuota y el coste total", "Aumenta a la vez la cuota y el coste total"], explanation: "Los intereses corren más tiempo: cada cuota es menor pero el total pagado aumenta." },
       { prompt: "El tipo de usura es:", options: ["El tipo mínimo que debe ofrecer un banco", "El tipo medio de los préstamos del trimestre", "El techo legal de la TAE"], explanation: "Lo publica el Banco de Francia y un préstamo no puede superarlo." },
-      { prompt: "Al inicio de un préstamo amortizable clásico, las cuotas contienen sobre todo:", options: ["Capital", "Intereses", "Gastos de apertura"], explanation: "La parte de intereses es alta al principio y luego disminuye en favor del capital." },
-      { prompt: "El plazo de desistimiento de un crédito al consumo es de:", options: ["14 días", "7 días", "30 días"], explanation: "Se dispone de 14 días tras la firma para desistir." },
+      { prompt: "Con tipo fijo y cuotas constantes, ¿qué parte es mayor al inicio que al final del préstamo?", options: ["Capital", "Intereses", "Gastos de apertura"], explanation: "La parte de intereses es alta al principio y luego disminuye en favor del capital." },
+      { prompt: "El plazo general de desistimiento de un crédito al consumo es de:", options: ["14 días", "7 días", "30 días"], explanation: "En general, 14 días naturales; hay excepciones y ampliaciones según las circunstancias." },
     ],
   },
   6: {
@@ -180,7 +180,7 @@ export const ES_A: Record<number, LessonTranslation> = {
       "El expediente de sobreendeudamiento se presenta gratis ante el Banco de Francia.",
     ],
     limits: [
-      "Las condiciones concretas del procedimiento dependen de cada situación y las valora la comisión.",
+      "El procedimiento depende de la situación. Los empresarios individuales se rigen por normas particulares y pueden tener que recurrir al tribunal competente incluso por deudas personales.",
       "Este curso no sustituye el acompañamiento de un servicio de asesoría presupuestaria o de una asociación especializada.",
     ],
     quiz: [
@@ -249,14 +249,14 @@ export const ES_A: Record<number, LessonTranslation> = {
     title: "El seguro de vida francés: fondo en euros y unidades de cuenta",
     objective: "Entender el funcionamiento de un contrato de assurance vie, sus dos grandes familias de soportes y sus gastos.",
     sections: [
-      { heading: "Un contrato, no una inversión única", body: "La assurance vie es un contrato en el que el ahorrador aporta cantidades que se invierten en uno o varios soportes. El dinero sigue disponible: un rescate es posible en cualquier momento, aunque el pago puede tardar unos días. El contrato permite además designar beneficiarios que recibirán el capital en caso de fallecimiento, con un marco fiscal particular." },
+      { heading: "Un contrato, no una inversión única", body: "La assurance vie es un contrato en el que el ahorrador aporta cantidades que se invierten en uno o varios soportes. El dinero sigue disponible: un rescate es posible en cualquier momento, sujeto a las condiciones aplicables; en Francia, el pago tras una solicitud de rescate puede tardar hasta dos meses. El contrato permite además designar beneficiarios que recibirán el capital en caso de fallecimiento, con un marco fiscal particular." },
       { heading: "Fondo en euros y unidades de cuenta", body: "El fondo en euros protege en general el capital aportado, neto de gastos: la aseguradora se compromete sobre su valor, y en la mayoría de contratos los intereses de cada año quedan definitivamente adquiridos. Su rentabilidad se conoce cada año, a posteriori. Las unidades de cuenta (fondos de acciones, de bonos, inmobiliarios, ETF) no ofrecen ninguna protección del capital: su valor sube y baja con los mercados. Muchos contratos combinan ambos." },
-      { heading: "Gastos y fiscalidad", body: "Los gastos que conviene examinar son los gastos sobre aportaciones, los gastos de gestión anuales del contrato, los gastos propios de cada unidad de cuenta y los posibles gastos de traspaso. Con el tiempo, unas décimas de punto de diferencia pesan mucho. La fiscalidad de las ganancias es más favorable tras ocho años de contrato. Las cantidades están protegidas por el fondo de garantía de seguros de personas (FGAP) hasta 70.000 € por asegurado y por aseguradora." },
+      { heading: "Gastos y fiscalidad", body: "Los gastos que conviene examinar son los gastos sobre aportaciones, los gastos de gestión anuales del contrato, los gastos propios de cada unidad de cuenta y los posibles gastos de traspaso. Con el tiempo, unas décimas de punto de diferencia pesan mucho. La fiscalidad de las ganancias es más favorable tras ocho años de contrato. El FGAP puede intervenir si quiebra una aseguradora cubierta, normalmente hasta 70.000 € por asegurado, tomador o beneficiario y aseguradora. No protege frente a pérdidas de mercado." },
     ],
     example: "Ejemplo ficticio: se aportan 20.000 €, un 70 % al fondo en euros y un 30 % a una unidad de cuenta de acciones. Si las acciones bajan un 20 % el mismo año y el fondo en euros da un 2,5 % neto, el contrato vale unos 14.350 + 4.800 = 19.150 €.",
     keyPoints: [
       "La assurance vie es un contrato; el dinero sigue disponible mediante rescate.",
-      "Fondo en euros: capital protegido por la aseguradora, neto de gastos.",
+      "Fondo en euros: alcance de la protección del capital y gastos según el contrato.",
       "Unidades de cuenta: ninguna protección del capital, valor variable.",
       "La fiscalidad de las ganancias es más favorable tras ocho años.",
     ],
@@ -266,7 +266,7 @@ export const ES_A: Record<number, LessonTranslation> = {
     ],
     quiz: [
       { prompt: "Retirar dinero de una assurance vie se llama:", options: ["Un traspaso", "Un rescate", "Una aportación"], explanation: "La retirada se llama rescate y es posible en cualquier momento." },
-      { prompt: "En el fondo en euros:", options: ["El capital aportado, neto de gastos, está protegido", "El capital sigue las variaciones de la bolsa", "La rentabilidad está fijada para toda la duración"], explanation: "La aseguradora se compromete sobre el valor del capital, neto de gastos." },
+      { prompt: "En el fondo en euros:", options: ["El contrato ofrece protección del capital cuyo alcance puede variar", "El capital sigue las variaciones de la bolsa", "La rentabilidad está fijada para toda la duración"], explanation: "La aseguradora se compromete sobre el valor del capital, neto de gastos." },
       { prompt: "Las unidades de cuenta:", options: ["Están protegidas por la aseguradora, como el fondo en euros", "Tienen una rentabilidad conocida de antemano cada año", "Pueden perder valor"], explanation: "Su valor sigue a los mercados, al alza y a la baja." },
       { prompt: "La fiscalidad de las ganancias de una assurance vie es más favorable tras:", options: ["4 años", "8 años", "12 años"], explanation: "El umbral de ocho años de contrato es la referencia clave." },
       { prompt: "En el ejemplo, ¿por qué el contrato vale menos de 20.000 €?", options: ["La caída de las acciones supera la ganancia del fondo en euros", "El fondo en euros perdió valor este año", "Los gastos de entrada cobrados al suscribir absorbieron 850 €"], explanation: "6.000 € en acciones pierden 1.200 €; 14.000 € en euros ganan 350 €: 19.150 € en total." },

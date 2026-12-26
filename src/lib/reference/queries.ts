@@ -1,7 +1,7 @@
 import "server-only";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { cachedInNamespace, CACHE_NAMESPACES } from "@/lib/connectors/cache";
-import { sanitizeQuery } from "@/lib/assets/catalog-filters";
+import { sameIdentity, safeOfficialUrl, sanitizeReferenceQuery, validReferenceId } from "./identity";
 
 export const REFERENCE_PAGE_SIZE = 30;
 
@@ -22,6 +22,8 @@ export interface ReferenceRow {
   pea_eligible: boolean;
   market: "EU" | "BRVM" | "US";
   source_url: string | null;
+  instrument_type: "etf" | "equity";
+  pea_verified_at: string | null;
 }
 
 export interface ReferenceFilters {
@@ -44,14 +46,14 @@ export function parseReferenceFilters(sp: { m?: string; q?: string; venue?: stri
   const venue = (REFERENCE_VENUES as readonly string[]).includes(sp.venue ?? "") ? (sp.venue as ReferenceVenue) : "all";
   return {
     market,
-    q: sanitizeQuery(sp.q),
+    q: sanitizeReferenceQuery(sp.q),
     venue: market === "eu" ? venue : "all",
     pea: market === "eu" && sp.pea === "1",
     page: Math.max(1, Math.min(10_000, Number.parseInt(sp.page ?? "1", 10) || 1)),
   };
 }
 
-/** Places de la zone euro : cotation en euros, quelle que soit la devise du fonds. */
+/** Places de la zone euro : EUR est la devise par défaut du journal, pas une cotation confirmée. */
 const EURO_VENUES = new Set(["XPAR", "XAMS", "XBRU", "XLIS", "XMIL", "ETLX", "XETA", "ETFP", "XMAD", "XWBO", "XHEL"]);
 const EURONEXT = new Set(["XPAR", "XAMS", "XBRU", "XLIS"]);
 
@@ -70,8 +72,8 @@ export type OfficialSite = "euronextParis" | "euronext" | "frankfurt" | "brvm" |
  * l'adresse de la fiche (Euronext, Deutsche Börse), sinon le registre de l'ESMA ou la BRVM.
  */
 export function officialLink(row: ReferenceRow, locale: string): { href: string; site: OfficialSite } {
-  if (row.market === "BRVM") return { href: row.source_url ?? "https://www.brvm.org/fr/cours-actions/0", site: "brvm" };
-  if (row.market === "US") return { href: row.source_url ?? "https://www.sec.gov/edgar/search/", site: "sec" };
+  if (row.market === "BRVM") return { href: safeOfficialUrl(row.source_url, ["www.brvm.org", "brvm.org"], "https://www.brvm.org/fr/cours-actions/0"), site: "brvm" };
+  if (row.market === "US") return { href: safeOfficialUrl(row.source_url, ["www.sec.gov", "sec.gov"], "https://www.sec.gov/edgar/search/"), site: "sec" };
   const lang = locale === "fr" ? "fr" : "en";
   const isin = encodeURIComponent(row.isin ?? "");
   if (row.venues.includes("XPAR")) return { href: `https://live.euronext.com/${lang}/product/etfs/${isin}-XPAR`, site: "euronextParis" };
@@ -81,7 +83,14 @@ export function officialLink(row: ReferenceRow, locale: string): { href: string;
   return { href: "https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_firds", site: "esma" };
 }
 
-const COLUMNS = "id, isin, ticker, name, currency, venue_mic, venues, first_trade_date, data_as_of, pea_eligible, market, source_url";
+/** Link to the actual register that supplied identity metadata, separate from a trading venue. */
+export function registryUrl(row: ReferenceRow): string {
+  if (row.market === "BRVM") return safeOfficialUrl(row.source_url, ["www.brvm.org","brvm.org"], "https://www.brvm.org/fr/cours-actions/0");
+  if (row.market === "US") return safeOfficialUrl(row.source_url, ["www.sec.gov","sec.gov"], "https://www.sec.gov/edgar/search/");
+  return safeOfficialUrl(row.source_url, ["registers.esma.europa.eu","www.esma.europa.eu"], "https://registers.esma.europa.eu/publication/searchRegister?core=esma_registers_firds");
+}
+
+const COLUMNS = "id, isin, ticker, name, currency, venue_mic, venues, first_trade_date, data_as_of, pea_eligible, market, source_url, instrument_type, pea_verified_at";
 
 /**
  * Page du référentiel (lecture membre, RLS : tout membre connecté). Recherche nettoyée : aucune syntaxe PostgREST possible.
@@ -109,17 +118,17 @@ async function loadReferencePage(f: ReferenceFilters): Promise<ReferencePage> {
     .order("id")
     .range(from, from + REFERENCE_PAGE_SIZE - 1);
   if (f.venue !== "all") query = query.contains("venues", [f.venue]);
-  if (f.pea) query = query.eq("pea_eligible", true);
+  if (f.pea) query = query.eq("pea_eligible", true).not("pea_verified_at", "is", null);
   if (f.q) {
     const like = `"*${f.q}*"`;
-    query = query.or(`name.ilike.${like},isin.ilike.${like},ticker.ilike.${like}`);
+    query = f.q.length === 1 ? query.eq("ticker", f.q.toUpperCase()) : query.or(`name.ilike.${like},isin.ilike.${like},ticker.ilike.${like}`);
   }
   // Les deux lectures partent en parallèle (un seul aller-retour de latence)
   const [{ data, error, count }, { data: latest }] = await Promise.all([
     query,
     supabase.from("reference_instruments").select("data_as_of").eq("market", dbMarket).order("data_as_of", { ascending: false }).limit(1).maybeSingle(),
   ]);
-  if (error) throw new Error(error.message);
+  if (error && error.code !== "PGRST103") throw new Error(error.message);
 
   const total = count ?? 0;
   return {
@@ -128,4 +137,58 @@ async function loadReferencePage(f: ReferenceFilters): Promise<ReferencePage> {
     pageCount: Math.max(1, Math.ceil(total / REFERENCE_PAGE_SIZE)),
     dataAsOf: (latest?.data_as_of as string | undefined) ?? null,
   };
+}
+
+/** Single factual file; no materialization or user data writes on page navigation. */
+export async function getReferenceById(id: string): Promise<ReferenceRow | null> {
+  if (!validReferenceId(id)) return null;
+  const db = await createSupabaseServerClient();
+  // No arbitrary-ID negative cache: malformed/missing identities must not consume Redis.
+  const { data, error } = await db.from("reference_instruments").select(COLUMNS)
+    .eq("id", id).eq("is_active", true).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data as ReferenceRow | null;
+}
+
+type AssetIdentity = { id: string; market: string; isin: string | null; ticker: string | null };
+
+/** Exact symbol + market fallback only when no official ISIN is supplied. No name matching. */
+export async function getLinkedEditorialAsset(ref: ReferenceRow): Promise<AssetIdentity | null> {
+  const db = await createSupabaseServerClient();
+  let query = db.from("assets").select("id, market, isin, ticker")
+    .eq("market", ref.market).eq("published_status", "published").eq("origin", "editorial").eq("is_demo", false);
+  if (ref.isin) query = query.eq("isin", ref.isin);
+  else if (ref.ticker) query = query.eq("ticker", ref.ticker);
+  else return null;
+  const { data, error } = await query.maybeSingle();
+  if (error) throw new Error(error.message);
+  return data && sameIdentity(ref, data as AssetIdentity) ? data as AssetIdentity : null;
+}
+
+export async function getReferenceForAsset(asset: AssetIdentity): Promise<ReferenceRow | null> {
+  const db = await createSupabaseServerClient();
+  let query = db.from("reference_instruments").select(COLUMNS).eq("market", asset.market).eq("is_active", true);
+  if (asset.isin) query = query.eq("isin", asset.isin);
+  else if (asset.ticker) query = query.eq("ticker", asset.ticker).is("isin", null);
+  else return null;
+  const { data, error } = await query.maybeSingle();
+  if (error) throw new Error(error.message);
+  // A US/BRVM record may not provide an ISIN whereas the editorial file does.
+  if (!data && asset.ticker && asset.isin) {
+    const second = await db.from("reference_instruments").select(COLUMNS).eq("market", asset.market)
+      .eq("ticker", asset.ticker).is("isin", null).eq("is_active", true).maybeSingle();
+    if (second.error) throw new Error(second.error.message);
+    return second.data && sameIdentity(second.data as ReferenceRow, asset) ? second.data as ReferenceRow : null;
+  }
+  return data && sameIdentity(data as ReferenceRow, asset) ? data as ReferenceRow : null;
+}
+
+/** Exact count across all three markets, excluding any inactive records. */
+export async function getActiveReferenceCount(): Promise<number> {
+  const db = await createSupabaseServerClient();
+  return cachedInNamespace(CACHE_NAMESPACES.catalog, "reference:active-count:v3", 300, async () => {
+    const { error, count } = await db.from("reference_instruments").select("id", { count: "exact", head: true }).eq("is_active", true);
+    if (error) throw new Error(error.message);
+    return count ?? 0;
+  });
 }

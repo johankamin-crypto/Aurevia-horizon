@@ -16,7 +16,7 @@ export const LESSONS_FR_2: IntensiveLesson[] = [
     sections: [
       {
         heading: "Les éléments d'un crédit",
-        body: "Un crédit associe un capital emprunté, une durée et un taux d'intérêt. La mensualité rembourse à la fois une part du capital et les intérêts. Dans un prêt amortissable classique, les premières mensualités contiennent surtout des intérêts, puis la part de capital augmente au fil du temps. Le tableau d'amortissement, remis avec l'offre, détaille cette répartition échéance par échéance.",
+        body: "Un crédit associe un capital emprunté, une durée et un taux d'intérêt. La mensualité rembourse à la fois une part du capital et les intérêts. Dans un prêt amortissable classique, à taux fixe et mensualités constantes, la part d'intérêts est plus élevée au début qu'à la fin, puis la part de capital augmente avec le remboursement de la dette. Le tableau d'amortissement, remis avec l'offre, détaille cette répartition échéance par échéance.",
       },
       {
         heading: "Taux nominal et TAEG",
@@ -24,13 +24,13 @@ export const LESSONS_FR_2: IntensiveLesson[] = [
       },
       {
         heading: "Durée et coût total",
-        body: "Allonger la durée réduit la mensualité mais augmente le coût total, car les intérêts courent plus longtemps. Le coût total du crédit est la somme de tout ce qui est payé en plus du capital. Comparer deux offres sur la seule mensualité peut donc induire en erreur. Pour un crédit à la consommation, l'emprunteur dispose d'un délai de rétractation de 14 jours après la signature.",
+        body: "Allonger la durée réduit la mensualité mais augmente le coût total, car les intérêts courent plus longtemps. Le coût total du crédit est la somme de tout ce qui est payé en plus du capital. Comparer deux offres sur la seule mensualité peut donc induire en erreur. Le délai de rétractation d'un crédit à la consommation est généralement de 14 jours calendaires ; la réforme du 20 novembre 2026 prévoit notamment des prolongations lorsque les informations obligatoires manquent.",
       },
     ],
     example:
-      "Exemple fictif : pour 10 000 € empruntés à 6 % (taux nominal, sans frais ni assurance, donc TAEG identique), la mensualité est d'environ 304 € sur 3 ans (coût total ≈ 950 €) et d'environ 193 € sur 5 ans (coût total ≈ 1 600 €). La mensualité baisse, le coût total augmente.",
+      "Exemple fictif : pour 10 000 € empruntés à 6 % (taux nominal, sans frais ni assurance, calcul mensuel au taux de 0,5 % ; taux annuel effectif d'environ 6,17 %), la mensualité est d'environ 304 € sur 3 ans (coût total ≈ 950 €) et d'environ 193 € sur 5 ans (coût total ≈ 1 600 €). La mensualité baisse, le coût total augmente.",
     keyPoints: [
-      "La mensualité rembourse du capital et des intérêts ; au début, surtout des intérêts.",
+      "La mensualité rembourse du capital et des intérêts ; à taux fixe, la part des intérêts diminue au fil des remboursements.",
       "Le TAEG inclut intérêts, frais et assurance exigée : c'est lui qui sert à comparer.",
       "Le taux d'usure plafonne le TAEG autorisé.",
       "Une durée plus longue réduit la mensualité mais augmente le coût total.",
@@ -39,13 +39,13 @@ export const LESSONS_FR_2: IntensiveLesson[] = [
       "Les montants de l'exemple sont arrondis et fictifs ; seule l'offre de prêt fait foi.",
       "Ce cours ne dit pas si un crédit est adapté à une situation donnée.",
     ],
-    sources: [SP_CREDIT, BDF, IEFP],
+    sources: [{ label: "Service-Public — crédit à la consommation", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2451" }, BDF, IEFP],
     quiz: [
       q("I5-1", "Quel indicateur permet de comparer des offres de crédit ?", ["Le taux nominal", "Le TAEG", "Le montant de la mensualité"], "b", "Le TAEG intègre intérêts, frais et assurance exigée : c'est l'indicateur légal de comparaison."),
       q("I5-2", "Allonger la durée d'un crédit, à taux égal :", ["Baisse la mensualité et augmente le coût total", "Baisse à la fois la mensualité et le coût total", "Augmente à la fois la mensualité et le coût total"], "a", "Les intérêts courent plus longtemps : chaque mensualité est plus faible mais le total payé augmente."),
       q("I5-3", "Le taux d'usure est :", ["Le taux minimum qu'une banque doit proposer", "Le taux moyen des crédits du trimestre", "Le plafond légal du TAEG"], "c", "Il est publié par la Banque de France et un prêt ne peut pas le dépasser."),
-      q("I5-4", "Au début d'un prêt amortissable classique, les mensualités contiennent surtout :", ["Du capital", "Des intérêts", "Des frais de dossier"], "b", "La part d'intérêts est élevée au début puis diminue au profit du capital."),
-      q("I5-5", "Le délai de rétractation d'un crédit à la consommation est de :", ["14 jours", "7 jours", "30 jours"], "a", "L'emprunteur dispose de 14 jours après la signature pour se rétracter."),
+      q("I5-4", "À taux fixe et mensualités constantes, quelle part est plus élevée au début qu'à la fin du prêt ?", ["Du capital", "Des intérêts", "Des frais de dossier"], "b", "La part d'intérêts est élevée au début puis diminue au profit du capital."),
+      q("I5-5", "Le délai général de rétractation d'un crédit à la consommation est de :", ["14 jours", "7 jours", "30 jours"], "a", "En principe, 14 jours calendaires ; des exceptions et prolongations existent selon les circonstances."),
     ],
   },
   {
@@ -118,10 +118,10 @@ export const LESSONS_FR_2: IntensiveLesson[] = [
       "Le dossier de surendettement se dépose gratuitement auprès de la Banque de France.",
     ],
     limits: [
-      "Les conditions précises de la procédure de surendettement dépendent de chaque situation et sont appréciées par la commission.",
+      "Les conditions précises de la procédure dépendent de la situation. Un entrepreneur individuel relève de règles particulières et peut devoir s'adresser au tribunal compétent, même pour des dettes personnelles.",
       "Ce cours ne remplace pas l'accompagnement d'un point conseil budget ou d'une association spécialisée.",
     ],
-    sources: [BDF_SUR, SP_CREDIT, BDF],
+    sources: [BDF_SUR, { label: "Service-Public — cas de l'entrepreneur individuel", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F21680" }, { label: "Service-Public — réforme du crédit à la consommation", url: "https://www.service-public.gouv.fr/particuliers/actualites/A18451" }, BDF],
     quiz: [
       q("I7-1", "Le crédit affecté est :", ["Lié à l'achat d'un bien précis", "Une réserve d'argent qui se reconstitue", "Un prêt sans objet défini, à mensualités fixes"], "a", "Il finance un bien précis ; si la vente est annulée, le crédit l'est aussi."),
       q("I7-2", "Le paiement en plusieurs fois :", ["N'est jamais considéré comme un crédit", "Est aussi une forme de crédit", "Est réservé aux achats de plus de 1 000 €"], "b", "Fractionner un paiement revient à emprunter, parfois avec des frais."),

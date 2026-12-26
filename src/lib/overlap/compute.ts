@@ -9,6 +9,8 @@
  * calculés sur des données datées, avec leur statut de fiabilité.
  */
 import type { HoldingItem } from "../assets/content.ts";
+import { dedupeHoldings, normalizeHoldingKey } from "../assets/holding-identity.ts";
+export { normalizeHoldingKey };
 
 export type OverlapStatus = "available" | "partial" | "unavailable";
 
@@ -74,35 +76,19 @@ export const OVERLAP_LIMITS = {
 const DAY_MS = 86_400_000;
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
-export function normalizeHoldingKey(h: HoldingItem): string {
-  if (h.isin) return `isin:${h.isin}`;
-  return `name:${h.name
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim()}`;
-}
-
 function daysBetween(a: string, b: string): number {
   return Math.abs(Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / DAY_MS;
 }
 
-/** Fusionne les doublons éventuels d'une composition (même clé => poids additionnés). */
+/** No double counting: ambiguous repeated weights remain unknown. */
 function indexHoldings(holdings: HoldingItem[]): Map<string, { name: string; weight: number | null }> {
-  const map = new Map<string, { name: string; weight: number | null }>();
-  for (const h of holdings) {
-    const key = normalizeHoldingKey(h);
-    const prev = map.get(key);
-    if (!prev) map.set(key, { name: h.name, weight: h.weight_pct });
-    else prev.weight = prev.weight === null || h.weight_pct === null ? null : prev.weight + h.weight_pct;
-  }
-  return map;
+  return new Map(dedupeHoldings(holdings).items.map((h) => [normalizeHoldingKey(h), { name: h.name, weight: h.weight_pct }]));
 }
 
 export function diagnose(etf: EtfComposition, now: Date): EtfDiagnostics {
   const reasons: string[] = [];
-  const known = etf.holdings.filter((h) => h.weight_pct !== null);
+  const unique = dedupeHoldings(etf.holdings);
+  const known = unique.items.filter((h) => h.weight_pct !== null);
   const coverage = known.length ? round1(known.reduce((s, h) => s + (h.weight_pct ?? 0), 0)) : null;
   let status: OverlapStatus = "available";
 
@@ -113,17 +99,29 @@ export function diagnose(etf: EtfComposition, now: Date): EtfDiagnostics {
     status = "unavailable";
     reasons.push("Composition sans date de référence");
   } else {
-    if (coverage === null || known.length < etf.holdings.length) {
+    if (coverage === null || known.length < unique.items.length) {
       status = "partial";
       reasons.push("Poids manquants pour certaines positions");
+    }
+    if (unique.duplicateCount) {
+      status = "partial";
+      reasons.push("Positions dupliquées : données à vérifier.");
+    }
+    if (coverage !== null && coverage > 100.5) {
+      status = "unavailable";
+      reasons.push("Somme des poids incohérente : données à vérifier.");
     }
     if (coverage !== null && coverage < OVERLAP_LIMITS.fullCoverageMinPct) {
       status = "partial";
       reasons.push(`Seules les principales positions sont publiées (${String(coverage).replace(".", ",")} % du fonds)`);
     }
     const age = (now.getTime() - Date.parse(`${etf.asOf}T00:00:00Z`)) / DAY_MS;
+    if (!Number.isFinite(age) || age < 0) {
+      status = "unavailable";
+      reasons.push("Date de composition invalide ou future.");
+    }
     if (age > OVERLAP_LIMITS.staleAfterDays) {
-      status = "partial";
+      if (status !== "unavailable") status = "partial";
       reasons.push(`Composition datée de plus de ${OVERLAP_LIMITS.staleAfterDays} jours`);
     }
   }
@@ -132,7 +130,7 @@ export function diagnose(etf: EtfComposition, now: Date): EtfDiagnostics {
     name: etf.name,
     isDemo: etf.isDemo,
     asOf: etf.asOf,
-    holdingsCount: etf.holdings.length,
+    holdingsCount: unique.items.length,
     coveragePct: coverage,
     status,
     reasons,

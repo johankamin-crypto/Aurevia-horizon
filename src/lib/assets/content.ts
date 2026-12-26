@@ -1,3 +1,4 @@
+import { dedupeHoldings } from "./holding-identity.ts";
 import { DATA_STATUSES, type DataStatus } from "../domain/enums.ts";
 
 /**
@@ -150,7 +151,9 @@ export function parseHoldingLines(text: string | null | undefined): LinesResult<
     if (code && !ISIN_RE.test(code)) return void errors.push(`Position ligne ${n} : ISIN au format invalide`);
     items.push({ name: name.slice(0, 120), weight_pct: w, ...(code ? { isin: code } : {}) });
   });
-  const total = items.reduce((sum, h) => sum + (h.weight_pct ?? 0), 0);
+  const deduped = dedupeHoldings(items);
+  if (deduped.duplicateCount) errors.push("Positions dupliquées : données à vérifier.");
+  const total = deduped.items.reduce((sum, h) => sum + (h.weight_pct ?? 0), 0);
   if (total > 100.5) errors.push(`Somme des poids supérieure à 100 % (${Math.round(total * 10) / 10} %)`);
   return { items, errors };
 }

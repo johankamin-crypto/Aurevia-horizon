@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCatalogPage } from "@/lib/assets/queries";
+import { getActiveReferenceCount } from "@/lib/reference/queries";
 import {
   CLASS_FILTERS,
   DISTRIBUTION_FILTERS,
@@ -58,7 +59,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
     searchLimited = true;
     filters = { ...filters, q: null };
   }
-  const { items, total, page, pageCount } = await getCatalogPage(filters);
+  const [{ items, total, page, pageCount }, referenceCount] = await Promise.all([getCatalogPage(filters), getActiveReferenceCount()]);
   const { t, locale } = await getI18n();
   const C = t.assets.catalog;
   const L = t.labels;
@@ -76,6 +77,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
       <Link href="/assets/etf" className="card flex items-center justify-between gap-3 text-ink">
         <span className="flex flex-col gap-1">
           <span className="font-semibold">{t.reference.catalogLink}</span>
+          <span className="text-sm text-ink-soft">{fmt(t.reference.allIdentities, { n: referenceCount.toLocaleString(INTL_TAG[locale]) })}</span>
           <span className="text-sm text-ink-soft">{t.reference.catalogLinkHint}</span>
         </span>
         <span aria-hidden="true" className="text-xl text-gold">→</span>

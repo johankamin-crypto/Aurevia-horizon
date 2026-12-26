@@ -2,6 +2,7 @@ import "server-only";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { cachedInNamespace, CACHE_NAMESPACES } from "@/lib/connectors/cache";
 import { decodeCursor, encodeCursor, keysetFilter } from "@/components/pagination";
+import { sanitizeReferenceQuery, validReferenceId } from "@/lib/reference/identity";
 import type { AssetOptionRow, JournalEntryRow, JournalReviewRow, JournalTotalRow } from "@/lib/db/types";
 import { totalsParams, type JournalFilters } from "./filters";
 
@@ -17,19 +18,37 @@ const ENTRY_COLUMNS =
  * tous les membres (et ne contient jamais de brouillon même si un admin remplit le cache),
  * donc il peut être partagé via le cache Redis (TTL 5 min, invalidé à chaque action éditoriale).
  */
-export async function getPublishedAssetOptions(): Promise<AssetOptionRow[]> {
-  const supabase = await createSupabaseServerClient();
-  return cachedInNamespace(CACHE_NAMESPACES.catalog, "journal-options", 300, async () => {
-    const { data, error } = await supabase
-      .from("assets")
-      .select("id, name, ticker, asset_class, market, currency, pea_eligible, data_as_of, is_demo")
-      .eq("published_status", "published")
-      .in("lifecycle_status", ["announced", "active"])
-      .order("name")
-      .limit(500);
+const OPTION_COLUMNS = "id, name, ticker, asset_class, market, currency, pea_eligible, data_as_of, is_demo";
+const OPTION_PAGE_SIZE = 40;
+
+/** Server search traverses the full database; the selected ID is fetched separately.
+ * Do not return thousands of options or silently drop a preselected option past rank 500.
+ */
+export async function searchPublishedAssetOptions(raw?: string, selectedId?: string): Promise<{ items: AssetOptionRow[]; total: number }> {
+  const db = await createSupabaseServerClient();
+  const q = sanitizeReferenceQuery(raw);
+  const load = async () => {
+    let query = db.from("assets").select(OPTION_COLUMNS, { count: "exact" })
+      .eq("published_status", "published").in("lifecycle_status", ["announced", "active"])
+      .order("name").order("id").limit(OPTION_PAGE_SIZE);
+    if (q) {
+      const match = `"*${q}*"`;
+      query = q.length === 1 ? query.eq("ticker", q.toUpperCase()) : query.or(`name.ilike.${match},isin.ilike.${match},ticker.ilike.${match}`);
+    }
+    const { data, error, count } = await query;
     if (error) throw new Error(error.message);
-    return (data ?? []) as AssetOptionRow[];
-  });
+    return { items: (data ?? []) as AssetOptionRow[], total: count ?? 0 };
+  };
+  const page = q ? await load() : await cachedInNamespace(CACHE_NAMESPACES.catalog, "journal-options:v3", 300, load);
+  if (!validReferenceId(selectedId) || page.items.some((a) => a.id === selectedId)) return page;
+  const { data, error } = await db.from("assets").select(OPTION_COLUMNS).eq("id", selectedId)
+    .eq("published_status", "published").in("lifecycle_status", ["announced", "active"]).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data ? { ...page, items: [data as AssetOptionRow, ...page.items] } : page;
+}
+
+export async function getPublishedAssetOptions(selectedId?: string): Promise<AssetOptionRow[]> {
+  return (await searchPublishedAssetOptions(undefined, selectedId)).items;
 }
 
 export async function listJournalEntries(cursor?: string, filters: Partial<JournalFilters> = {}) {

@@ -13,6 +13,8 @@ import {
   unlockedCount,
 } from "@/lib/intensive/catalog";
 import { toPublic } from "@/lib/learn/grading";
+import { localizedGlossary } from "@/lib/learn/catalog";
+import { intensiveGlossaryIds } from "@/lib/learn/intensive-glossary";
 import { getI18n } from "@/lib/i18n/server";
 import { fmt } from "@/lib/i18n/config";
 import { formatIsoDate } from "@/lib/domain/dates";
@@ -65,6 +67,7 @@ export default async function IntensiveLessonPage({ params }: { params: Promise<
   const lesson = lessonByNumber(n, locale);
   if (!lesson) notFound();
   const p = progress.get(n);
+  const terms = localizedGlossary(locale).filter((g) => intensiveGlossaryIds(n).some((id) => id === g.id));
 
   return (
     <article className="space-y-6">
@@ -116,6 +119,21 @@ export default async function IntensiveLessonPage({ params }: { params: Promise<
                 ))}
               </ul>
             </section>
+
+            {terms.length > 0 && (
+              <section className="card space-y-2">
+                <h2 className="font-semibold">{C.glossary}</h2>
+                <dl className="space-y-2 text-sm">
+                  {terms.map((g) => (
+                    <div key={g.id}>
+                      <dt className="font-medium"><Link href={`/glossaire#${g.id}`} className="underline underline-offset-2">{g.term}</Link></dt>
+                      <dd className="text-ink-soft">{g.definition}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Link href="/glossaire" className="text-xs text-gold underline">{C.fullGlossary}</Link>
+              </section>
+            )}
 
             <section className="card space-y-2 border-amber-200">
               <h2 className="font-semibold">{T.limits}</h2>

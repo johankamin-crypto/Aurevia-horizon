@@ -148,7 +148,7 @@ export const LESSONS_FR_6: IntensiveLesson[] = [
       },
       {
         heading: "Écrire, appliquer, réviser",
-        body: "Une méthode écrite précise : quoi, combien, à quelle fréquence, dans quelle enveloppe, et à quelles occasions elle sera révisée (changement de situation, revue annuelle). Elle peut être suivie dans le journal d'Aurevia Horizon. Pour une recommandation personnalisée, seul un professionnel habilité peut intervenir : un conseiller en investissements financiers immatriculé à l'ORIAS, après analyse complète de la situation.",
+        body: "Une méthode écrite précise : quoi, combien, à quelle fréquence, dans quelle enveloppe, et à quelles occasions elle sera révisée (changement de situation, revue annuelle). Elle peut être suivie dans le journal d'Aurevia Horizon. Pour une recommandation personnalisée, seul un professionnel habilité peut intervenir : par exemple un conseiller en investissements financiers (CIF) immatriculé à l'ORIAS ou un prestataire de services d'investissement habilité, après analyse de la situation.",
       },
     ],
     example:
@@ -157,7 +157,7 @@ export const LESSONS_FR_6: IntensiveLesson[] = [
       "Situation, budget, réserve, dettes, puis placements : un ordre qui évite les situations fragiles.",
       "Chaque objectif a un montant, un horizon et des contraintes.",
       "Une méthode écrite précise quoi, combien, quand et quand la réviser.",
-      "Une recommandation personnalisée relève d'un professionnel immatriculé à l'ORIAS.",
+      "Une recommandation personnalisée relève d'un professionnel habilité pour l'activité concernée.",
     ],
     limits: [
       "Cette formation est éducative : elle ne dit à personne quoi faire de son argent.",

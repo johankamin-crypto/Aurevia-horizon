@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "scannedAt": "2026-12-26T04:25:12.011Z",
+  "cursor": 5,
+  "succeeded": 5,
+  "failed": 0,
+  "filings": [
+    {
+      "ticker": "KO",
+      "company": "COCA COLA CO",
+      "cik": "0000021344",
+      "accession": "0001552781-26-000573",
+      "form": "8-K",
+      "filed": "2026-12-14",
+      "reported": "2026-12-09",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278126000573/0001552781-26-000573-index.htm"
+    },
+    {
+      "ticker": "MSFT",
+      "company": "MICROSOFT CORP",
+      "cik": "0000789019",
+      "accession": "0001193125-26-492053",
+      "form": "8-K",
+      "filed": "2026-12-09",
+      "reported": "2026-12-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/0001193125-26-492053-index.htm"
+    },
+    {
+      "ticker": "NVDA",
+      "company": "NVIDIA CORP",
+      "cik": "0001045810",
+      "accession": "0001045810-26-000101",
+      "form": "10-Q",
+      "filed": "2026-12-09",
+      "reported": "2026-10-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/0001045810-26-000101-index.htm"
+    },
+    {
+      "ticker": "NVDA",
+      "company": "NVIDIA CORP",
+      "cik": "0001045810",
+      "accession": "0001045810-26-000100",
+      "form": "8-K",
+      "filed": "2026-12-09",
+      "reported": "2026-12-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/0001045810-26-000100-index.htm"
+    },
+    {
+      "ticker": "KO",
+      "company": "COCA COLA CO",
+      "cik": "0000021344",
+      "accession": "0001552781-26-000567",
+      "form": "8-K",
+      "filed": "2026-11-23",
+      "reported": "2026-11-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278126000567/0001552781-26-000567-index.htm"
+    },
+    {
+      "ticker": "NVDA",
+      "company": "NVIDIA CORP",
+      "cik": "0001045810",
+      "accession": "0001045810-26-000090",
+      "form": "8-K",
+      "filed": "2026-11-23",
+      "reported": "2026-11-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/0001045810-26-000090-index.htm"
+    },
+    {
+      "ticker": "NVDA",
+      "company": "NVIDIA CORP",
+      "cik": "0001045810",
+      "accession": "0001045810-26-000088",
+      "form": "8-K",
+      "filed": "2026-11-17",
+      "reported": "2026-11-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/0001045810-26-000088-index.htm"
+    },
+    {
+      "ticker": "AAPL",
+      "company": "Apple Inc.",
+      "cik": "0000320193",
+      "accession": "0001140361-26-042798",
+      "form": "8-K",
+      "filed": "2026-11-09",
+      "reported": "2026-11-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126042798/0001140361-26-042798-index.htm"
+    },
+    {
+      "ticker": "MSFT",
+      "company": "MICROSOFT CORP",
+      "cik": "0000789019",
+      "accession": "0001193125-26-448357",
+      "form": "8-K",
+      "filed": "2026-11-05",
+      "reported": "2026-11-04",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526448357/0001193125-26-448357-index.htm"
+    },
+    {
+      "ticker": "MSFT",
+      "company": "MICROSOFT CORP",
+      "cik": "0000789019",
+      "accession": "0001193125-26-447173",
+      "form": "8-K",
+      "filed": "2026-11-04",
+      "reported": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526447173/0001193125-26-447173-index.htm"
+    },
+    {
+      "ticker": "AAPL",
+      "company": "Apple Inc.",
+      "cik": "0000320193",
+      "accession": "0000320193-26-000026",
+      "form": "10-K",
+      "filed": "2026-11-03",
+      "reported": "2026-09-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+    },
+    {
+      "ticker": "AAPL",
+      "company": "Apple Inc.",
+      "cik": "0000320193",
+      "accession": "0000320193-26-000024",
+      "form": "8-K",
+      "filed": "2026-11-02",
+      "reported": "2026-11-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000024/0000320193-26-000024-index.htm"
+    },
+    {
+      "ticker": "KO",
+      "company": "COCA COLA CO",
+      "cik": "0000021344",
+      "accession": "0001628280-26-067844",
+      "form": "10-Q",
+      "filed": "2026-10-28",
+      "reported": "2026-10-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/0001628280-26-067844-index.htm"
+    },
+    {
+      "ticker": "MSFT",
+      "company": "MICROSOFT CORP",
+      "cik": "0000789019",
+      "accession": "0001193125-26-436149",
+      "form": "8-K",
+      "filed": "2026-10-28",
+      "reported": "2026-10-28",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436149/0001193125-26-436149-index.htm"
+    },
+    {
+      "ticker": "KO",
+      "company": "COCA COLA CO",
+      "cik": "0000021344",
+      "accession": "0001628280-26-067403",
+      "form": "8-K",
+      "filed": "2026-10-27",
+      "reported": "2026-10-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026067403/0001628280-26-067403-index.htm"
+    },
+    {
+      "ticker": "AAPL",
+      "company": "Apple Inc.",
+      "cik": "0000320193",
+      "accession": "0001140361-26-035325",
+      "form": "8-K/A",
+      "filed": "2026-09-01",
+      "reported": "2026-04-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000114036126035325/0001140361-26-035325-index.htm"
+    }
+  ]
+}

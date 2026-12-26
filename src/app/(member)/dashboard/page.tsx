@@ -1,3 +1,7 @@
+import { portfoliosEnabled } from "@/lib/portfolios/enabled";
+import { listPortfolioSummaries } from "@/lib/portfolios/queries";
+import { portfolioLabels } from "@/lib/portfolios/labels";
+import { PortfolioCard } from "@/lib/portfolios/summary-cards";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth/session";
@@ -34,6 +38,8 @@ export default async function DashboardPage() {
   const { profile } = await requireUser("/dashboard");
   const { t, locale } = await getI18n();
   const D = t.dashboard;
+  const portfolioT = portfolioLabels(locale);
+  const showPortfolios = portfoliosEnabled();
 
   const journalFull = canUseFeature(profile, "journal");
   const intensiveAllowed = canUseFeature(profile, "intensive_program");
@@ -44,7 +50,7 @@ export default async function DashboardPage() {
   // Sous forte charge, une section qui échoue est remplacée par une valeur vide (page partielle
   // signalée), au lieu de faire tomber tout le tableau de bord.
   const report = (section: string) => (error: unknown) => captureError(error, { page: "dashboard", section });
-  const [entriesR, reviewsR, reviewedR, eventsR, progressR, learningR, intensiveR] = await Promise.all([
+  const [entriesR, reviewsR, reviewedR, eventsR, progressR, learningR, intensiveR, portfoliosR] = await Promise.all([
     settle(() => listDashboardEntries(), [], report("entries")),
     settle(() => listLatestReviews(3), [], report("reviews")),
     settle(() => reviewedEntryIds(period), new Set<string>(), report("reviewed")),
@@ -52,6 +58,7 @@ export default async function DashboardPage() {
     settle(() => getMyProgress(profile.id), new Map(), report("progress")),
     settle(() => getLearningProfileRow(), null, report("learning")),
     intensiveAllowed ? settle(() => getMyIntensiveState(profile.id), null, report("intensive")) : Promise.resolve({ value: null, failed: false }),
+    showPortfolios ? settle(() => listPortfolioSummaries(), [], report("portfolios")) : Promise.resolve({ value: [], failed: false }),
   ]);
   const entries = entriesR.value;
   const reviews = reviewsR.value;
@@ -180,6 +187,17 @@ export default async function DashboardPage() {
           </>
         )}
       </section>
+
+      {showPortfolios && <section aria-labelledby="portfolios-title" className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="portfolios-title" className="text-xl">{portfolioT.title}</h2>
+          <Link className="btn-secondary" href="/portefeuilles">{portfolioT.all}</Link>
+        </div>
+        <p className="text-sm text-ink-soft">{portfolioT.currencyNote} {portfolioT.onlyManual}</p>
+        {portfoliosR.failed?<p role="status">{portfolioT.unavailable}</p>:portfoliosR.value.length
+          ?<div className="grid gap-4 sm:grid-cols-2">{portfoliosR.value.map(account=><PortfolioCard key={account.id} account={account} locale={locale}/>)}</div>
+          :<p>{portfolioT.noPortfolios}</p>}
+      </section>}
 
       <section aria-labelledby="progress-title" className="space-y-4">
         <h2 id="progress-title" className="text-xl">
